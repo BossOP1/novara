@@ -27,14 +27,16 @@ if (!$isStatic && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST[
     $phone   = trim(strip_tags($_POST['phone'] ?? ''));
     $email   = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
     $message = trim(strip_tags($_POST['message'] ?? ''));
+    $location = trim(strip_tags($_POST['location'] ?? ''));
+    $service  = trim(strip_tags($_POST['service'] ?? ''));
     $honey   = $_POST['website'] ?? '';
 
     if ($honey !== '') {
         $formStatus = 'success'; // silently drop bots
-    } elseif ($first === '' || !$email || $message === '') {
+    } elseif ($first === '' || !$email || $message === '' || $location === '' || $service === '') {
         $formStatus = 'error';
     } else {
-        $body = "Name: $first $last\nPhone: $phone\nEmail: $email\n\n$message";
+        $body = "Name: $first $last\nPhone: $phone\nEmail: $email\nPreferred location: $location\nService of interest: $service\n\n$message";
         $headers = 'From: ' . $site['email'] . "\r\nReply-To: $email";
         $formStatus = @mail($site['email'], 'New website enquiry — ' . "$first $last", $body, $headers) ? 'success' : 'error';
     }
@@ -56,20 +58,22 @@ $services = [
     [
         'title'  => 'Transcranial Magnetic Stimulation (TMS)',
         'text'   => 'Focused magnetic pulses to the brain areas linked to mood, for depression that hasn’t improved with medication or therapy. Non-invasive, with no sedation.',
-        'img'    => 'https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-1024x640.jpg',
-        'srcset' => 'https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-768x480.jpg 768w, https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-1024x640.jpg 1024w, https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-1536x961.jpg 1536w',
-        'pos'    => '62% center',
-        'alt'    => 'Patient receiving TMS therapy with a clinician at Novara Healthcare',
+        // Apollo TMS system (the device Novara uses). Image: neurocare group, manufacturer.
+        'img'    => '/assets/img/apollo-tms-patient.jpg',
+        'srcset' => '/assets/img/apollo-tms-patient-800.jpg 800w, /assets/img/apollo-tms-patient.jpg 1170w',
+        'pos'    => '38% 20%',
+        'alt'    => 'Patient seated in the Apollo TMS therapy chair with the magnetic coil positioned on his head',
         'href'   => 'https://novarahc.com/healthcare-services/tms-therapy/',
         'tags'   => ['Depression', 'No sedation', 'FDA-cleared'],
     ],
     [
         'title'  => 'Magnetic eResonance Therapy (MeRT)',
         'text'   => 'An evolution of TMS that uses your EEG to deliver precisely tuned magnetic pulses to the areas of the brain that need support.',
-        'img'    => 'https://novarahc.com/wp-content/uploads/2026/06/TMS-Therapy-1024x683.jpg',
-        'srcset' => 'https://novarahc.com/wp-content/uploads/2026/06/TMS-Therapy-768x512.jpg 768w, https://novarahc.com/wp-content/uploads/2026/06/TMS-Therapy-1024x683.jpg 1024w, https://novarahc.com/wp-content/uploads/2026/06/TMS-Therapy.jpg 1536w',
-        'pos'    => '35% center',
-        'alt'    => 'Clinician fitting an EEG cap to map brainwave activity before MeRT treatment',
+        // Real photo from the clinic: Apollo system, coil and clinician during a session
+        'img'    => '/assets/img/mert-apollo-device.jpg',
+        'srcset' => '/assets/img/mert-apollo-device-800.jpg 800w, /assets/img/mert-apollo-device.jpg 1600w',
+        'pos'    => '40% 30%',
+        'alt'    => 'Novara clinician positioning the Apollo magnetic coil during a treatment session',
         'href'   => 'https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/',
         'tags'   => ['Autism', 'Depression', 'PTSD', 'TBI'],
     ],
@@ -396,7 +400,7 @@ $schema = [
                 <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
             </a>
             <a href="#contact" class="nav-cta group hidden items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-sm font-bold sm:inline-flex">
-                <span class="xl:hidden 2xl:inline">Book a consultation</span><span class="hidden xl:inline 2xl:hidden">Book now</span>
+                <span class="xl:hidden 2xl:inline">Book a Consultation</span><span class="hidden xl:inline 2xl:hidden">Book Now</span>
                 <span class="nav-cta-dot flex h-8 w-8 items-center justify-center rounded-full transition group-hover:translate-x-0.5">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
                 </span>
@@ -428,7 +432,7 @@ $schema = [
         </ul>
         <div class="mt-2 grid grid-cols-2 gap-2 border-t border-brand-100 p-2 pt-4">
             <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call <?= e($site['phone']) ?></a>
-            <a href="#contact" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Book a consultation</a>
+            <a href="#contact" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Book a Consultation</a>
         </div>
     </div>
 </header>
@@ -459,7 +463,7 @@ $schema = [
                 <h1 id="hero-title" class="[text-shadow:0_2px_30px_rgba(6,26,53,.35)]">
                     <span class="hero-in flex items-center gap-4 text-xs font-bold uppercase tracking-[0.28em] text-teal-300 sm:text-sm">
                         <span class="h-px w-10 bg-teal-300" aria-hidden="true"></span>
-                        TMS &amp; MeRT Therapy · Sugar Land &amp; Houston, TX
+                        Sugar Land, TX, and Gambrills, MD
                     </span>
                     <span class="hero-in mt-7 block font-display text-[2.75rem] font-normal leading-[1.02] tracking-[-0.02em] text-white [animation-delay:.1s] sm:text-6xl lg:text-[5.25rem]">
                         Every brain has<br class="hidden sm:block"> its own rhythm.<br>
@@ -473,13 +477,13 @@ $schema = [
 
                 <div class="hero-in mt-10 flex flex-col gap-4 sm:flex-row sm:items-center [animation-delay:.3s]">
                     <a href="#contact" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-7 pr-2 text-base font-bold text-brand-950 transition hover:bg-teal-100">
-                        Book a free consultation
+                        Book a Free Consultation
                         <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5 group-hover:bg-teal-500">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
                         </span>
                     </a>
                     <a href="#tms" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-4 text-base font-semibold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">
-                        Explore TMS therapy
+                        Explore TMS Therapy
                     </a>
                 </div>
 
@@ -550,59 +554,21 @@ $schema = [
 
                 <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <a href="#contact" class="group inline-flex items-center justify-center gap-3 rounded-full bg-brand-700 py-2 pl-7 pr-2 font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
-                        Ask if TMS is right for you
+                        Ask If TMS Is Right for You
                         <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span>
                     </a>
-                    <a href="https://novarahc.com/healthcare-services/tms-therapy/" class="inline-flex items-center justify-center px-4 py-3 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">How TMS works</a>
+                    <a href="https://novarahc.com/healthcare-services/tms-therapy/" class="inline-flex items-center justify-center px-4 py-3 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">How TMS Works</a>
                 </div>
             </div>
 
-            <!-- Animated TMS illustration -->
+            <!-- Apollo TMS system in use (image: neurocare group, manufacturer) -->
             <div class="lg:col-span-6">
-                <div class="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-800 via-brand-900 to-brand-950 p-6 shadow-soft sm:p-10" data-anim="zoom" data-parallax="0.06">
-                    <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-teal-400/20 blur-3xl" aria-hidden="true"></div>
-                    <svg class="relative mx-auto block w-full max-w-[420px]" viewBox="0 0 440 420" fill="none" role="img" aria-labelledby="tms-svg-title">
-                        <title id="tms-svg-title">A TMS coil above the head sends magnetic pulses to the brain’s mood centers</title>
-                        <defs>
-                            <radialGradient id="tmsGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#6cd9c8" stop-opacity=".95"/><stop offset="1" stop-color="#6cd9c8" stop-opacity="0"/></radialGradient>
-                            <linearGradient id="tmsHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity=".02"/></linearGradient>
-                            <linearGradient id="tmsCoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe2f6"/></linearGradient>
-                        </defs>
-                        <!-- Head -->
-                        <circle cx="220" cy="262" r="150" fill="url(#tmsHead)" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>
-                        <!-- Brain (side-on outline with folds) -->
-                        <path d="M146 286c-24 0-34-22-22-40-10-22 8-46 32-40 4-24 32-34 50-22 12-14 40-14 52 0 18-12 46-4 50 20 24-4 40 20 30 40 14 18 2 42-20 42-2 22-26 32-44 22-12 14-38 16-50 2-14 14-40 12-48-6-16 8-34-2-30-18z" fill="#ffffff" fill-opacity=".05" stroke="#a2eadd" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/>
-                        <g stroke="#a2eadd" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" fill="none">
-                            <path d="M222 180c-8 26 6 52-2 80s6 38 0 52"/>
-                            <path d="M150 238q10-14 22-2t24-4"/>
-                            <path d="M160 272q14 10 26-2t20 6"/>
-                            <path d="M240 214q8 14 20 4t22 6"/>
-                            <path d="M246 252q10-12 24-2t20-6"/>
-                            <path d="M236 290q12 8 22-4"/>
-                        </g>
-                        <!-- Target: prefrontal / mood region -->
-                        <circle class="tms-target" cx="220" cy="196" r="42" fill="url(#tmsGlow)"/>
-                        <circle cx="220" cy="196" r="7" fill="#6cd9c8"/>
-                        <!-- Magnetic field pulses -->
-                        <g stroke="#6cd9c8" stroke-width="2.5">
-                            <ellipse class="tms-ring" cx="220" cy="140" rx="70" ry="16"/>
-                            <ellipse class="tms-ring r2" cx="220" cy="140" rx="70" ry="16"/>
-                            <ellipse class="tms-ring r3" cx="220" cy="140" rx="70" ry="16"/>
-                        </g>
-                        <!-- Figure-8 TMS coil -->
-                        <g class="tms-coil">
-                            <rect x="208" y="14" width="24" height="56" rx="12" fill="url(#tmsCoil)"/>
-                            <circle cx="178" cy="92" r="40" fill="url(#tmsCoil)"/>
-                            <circle cx="262" cy="92" r="40" fill="url(#tmsCoil)"/>
-                            <circle cx="178" cy="92" r="24" stroke="#0f4c9a" stroke-opacity=".35" stroke-width="3"/>
-                            <circle cx="262" cy="92" r="24" stroke="#0f4c9a" stroke-opacity=".35" stroke-width="3"/>
-                            <circle cx="178" cy="92" r="11" stroke="#0f4c9a" stroke-opacity=".25" stroke-width="3"/>
-                            <circle cx="262" cy="92" r="11" stroke="#0f4c9a" stroke-opacity=".25" stroke-width="3"/>
-                        </g>
-                    </svg>
-                    <!-- Labels -->
-                    <div class="absolute left-5 top-5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur sm:left-8 sm:top-8">Figure-8 TMS coil</div>
-                    <div class="relative mt-4 grid grid-cols-2 gap-3 text-white">
+                <figure class="reveal relative overflow-hidden rounded-[2rem] bg-brand-950 shadow-soft" data-anim="zoom">
+                    <img src="/assets/img/apollo-tms-session.jpg" srcset="/assets/img/apollo-tms-session-800.jpg 800w, /assets/img/apollo-tms-session.jpg 1170w" sizes="(min-width: 1024px) 45vw, 100vw"
+                         alt="Clinician beside a patient during a TMS session on the Apollo TMS therapy system" width="1170" height="750" loading="lazy" decoding="async"
+                         class="aspect-[3/2] w-full object-cover" style="object-position: 40% center">
+                    <figcaption class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-brand-950 shadow backdrop-blur sm:left-8 sm:top-8">Apollo TMS therapy system</figcaption>
+                    <div class="grid grid-cols-2 gap-3 p-4 text-white sm:p-6">
                         <div class="rounded-2xl bg-white/[.07] p-4 ring-1 ring-white/10">
                             <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-teal-300">Target</p>
                             <p class="mt-1 font-display text-lg leading-snug">Prefrontal cortex, linked to mood</p>
@@ -612,7 +578,7 @@ $schema = [
                             <p class="mt-1 font-display text-lg leading-snug">A gentle tapping on the scalp</p>
                         </div>
                     </div>
-                </div>
+                </figure>
             </div>
         </div>
 
@@ -652,7 +618,7 @@ $schema = [
                 <blockquote class="font-display text-xl leading-[1.4] text-brand-950 sm:text-2xl">“I believe TMS should be considered, in addition to pharmacotherapy and psychotherapy, as a first-line treatment for patients with moderate to severe major depressive disorder.”</blockquote>
                 <figcaption class="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
                     <span class="text-slate-600">Richard A. Bermudes · <cite class="not-italic">Psychiatric News</cite>, Oct 2022</span>
-                    <a href="https://novarahc.com/research/" class="font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-4 hover:text-brand-900">See the research</a>
+                    <a href="https://novarahc.com/research/" class="font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-4 hover:text-brand-900">See the Research</a>
                 </figcaption>
             </figure>
         </div>
@@ -763,7 +729,7 @@ $schema = [
                     <?php endforeach; ?>
                 </ul>
                 <a href="https://novarahc.com/about/" class="group mt-8 inline-flex items-center gap-2 font-bold text-brand-700 hover:text-brand-900">
-                    Read our full story
+                    Read Our Full Story
                     <svg class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
                 </a>
             </div>
@@ -781,7 +747,7 @@ $schema = [
                 Compassion, combined with <em class="text-brand-600">cutting-edge</em> brain technology.
             </h2>
             <a href="https://novarahc.com/healthcare-services/" class="reveal group inline-flex shrink-0 items-center gap-3 font-bold text-brand-800">
-                All treatments
+                All Treatments
                 <span class="flex h-11 w-11 items-center justify-center rounded-full ring-1 ring-brand-900/15 transition group-hover:bg-brand-700 group-hover:text-white group-hover:ring-brand-700">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
                 </span>
@@ -791,7 +757,12 @@ $schema = [
         <div class="mt-14 grid gap-4 sm:gap-5 lg:grid-cols-12 lg:grid-rows-2">
             <?php foreach ($services as $i => $s): $big = $i === 0; ?>
             <a href="<?= e($s['href']) ?>" data-anim="wipe" class="reveal group relative isolate flex overflow-hidden rounded-[2rem] <?= $big ? 'min-h-[460px] lg:col-span-7 lg:row-span-2 lg:min-h-[640px]' : 'min-h-[340px] lg:col-span-5' ?>" style="transition-delay: <?= $i * 80 ?>ms">
-                <img src="<?= e($s['img']) ?>" srcset="<?= e($s['srcset']) ?>" sizes="(min-width: 1024px) <?= $big ? '55vw' : '40vw' ?>, 100vw" alt="<?= e($s['alt']) ?>" width="1024" height="683" loading="lazy" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover transition duration-[1.2s] ease-out group-hover:scale-105" style="object-position: <?= e($s['pos']) ?>">
+                <?php if (($s['fit'] ?? '') === 'device'): ?>
+                <div class="absolute inset-0 -z-30 bg-gradient-to-br from-teal-100 via-brand-50 to-brand-200" aria-hidden="true"></div>
+                <img src="<?= e($s['img']) ?>" alt="<?= e($s['alt']) ?>" width="696" height="608" loading="lazy" decoding="async" class="absolute inset-x-0 top-6 -z-20 mx-auto h-[62%] w-auto max-w-[92%] object-contain drop-shadow-2xl transition duration-[1.2s] ease-out group-hover:scale-105 sm:top-10">
+                <?php else: ?>
+                <img src="<?= e($s['img']) ?>" <?= $s['srcset'] ? 'srcset="' . e($s['srcset']) . '" ' : '' ?>sizes="(min-width: 1024px) <?= $big ? '55vw' : '40vw' ?>, 100vw" alt="<?= e($s['alt']) ?>" width="1024" height="683" loading="lazy" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover transition duration-[1.2s] ease-out group-hover:scale-105" style="object-position: <?= e($s['pos']) ?>">
+                <?php endif; ?>
                 <div class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-950/90 via-brand-950/35 to-brand-950/0 transition duration-500 group-hover:from-brand-950/95 group-hover:via-brand-950/50" aria-hidden="true"></div>
 
                 <div class="flex w-full flex-col justify-between p-6 sm:p-8">
@@ -833,7 +804,7 @@ $schema = [
                     <p>By analyzing your unique brainwave patterns through an EEG, MeRT targets areas of dysregulation with precisely tuned magnetic pulses to encourage neural connectivity and balance — building on decades of research into brainwave modulation.</p>
                 </div>
                 <a href="https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/" class="reveal group mt-10 inline-flex items-center gap-3 rounded-full bg-teal-300 py-2 pl-7 pr-2 font-bold text-brand-950 transition hover:bg-teal-200">
-                    How MeRT works
+                    How MeRT Works
                     <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition group-hover:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span>
                 </a>
             </div>
@@ -877,10 +848,10 @@ $schema = [
         <div class="reveal lg:col-span-5" data-anim="left">
             <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">As seen on TV</p>
             <h2 id="tv-title" class="mt-5 text-balance font-display text-4xl font-normal leading-[1.08] tracking-[-0.01em] text-brand-950 sm:text-5xl">
-                <em class="text-brand-600">“The Doctors”</em> on MeRT as a brain treatment for autism
+                Exploring MeRT and Its Potential Role in <em class="text-brand-600">Autism Care</em>
             </h2>
             <p class="mt-6 text-lg leading-relaxed text-slate-600">Neurologist Dr. Spencer O. Miller, who has worked with MeRT for autism for several years, was interviewed alongside a mother who shares her child’s experience with MeRT treatment.</p>
-            <a href="https://novarahc.com/video-resources/" class="mt-8 inline-flex items-center gap-2 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">More video resources</a>
+            <a href="https://novarahc.com/video-resources/" class="mt-8 inline-flex items-center gap-2 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">More Video Resources</a>
         </div>
         <div class="reveal lg:col-span-7" data-anim="zoom">
             <div class="relative aspect-video overflow-hidden rounded-[2rem] bg-brand-950 shadow-soft">
@@ -891,7 +862,7 @@ $schema = [
                         <span class="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2.4s]"></span>
                         <svg class="relative ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
                     </span>
-                    <span class="absolute bottom-5 left-5 rounded-full bg-brand-950/70 px-4 py-2 text-sm font-semibold text-white backdrop-blur" aria-hidden="true">Watch the episode</span>
+                    <span class="absolute bottom-5 left-5 rounded-full bg-brand-950/70 px-4 py-2 text-sm font-semibold text-white backdrop-blur" aria-hidden="true">Watch the Episode</span>
                 </button>
             </div>
         </div>
@@ -910,7 +881,7 @@ $schema = [
                         Your journey, guided <em class="text-brand-600">every step</em> of the way.
                     </h2>
                     <p class="reveal mt-6 max-w-md text-lg leading-relaxed text-slate-600">From the first call to long-term support, our team stays beside you, with zero pressure and no commitment to start.</p>
-                    <a href="#contact" class="reveal mt-8 inline-flex rounded-full bg-brand-700 px-7 py-4 font-bold text-white shadow-lg shadow-brand-700/25 transition hover:-translate-y-0.5 hover:bg-brand-800">Start with step one</a>
+                    <a href="#contact" class="reveal mt-8 inline-flex rounded-full bg-brand-700 px-7 py-4 font-bold text-white shadow-lg shadow-brand-700/25 transition hover:-translate-y-0.5 hover:bg-brand-800">Start With Step One</a>
                 </div>
             </div>
 
@@ -1061,7 +1032,7 @@ $schema = [
 
             <div class="lg:col-span-7">
                 <div class="rounded-[2rem] bg-white p-6 shadow-2xl shadow-black/20 sm:p-10">
-                    <h3 class="font-display text-2xl text-brand-950 sm:text-3xl">Request a consultation</h3>
+                    <h3 class="font-display text-2xl text-brand-950 sm:text-3xl">Request a Free Consultation</h3>
                     <p class="mt-2 text-slate-500">Tell us a little about what you’re looking for and a patient coordinator will be in touch.</p>
 
                     <?php if ($formStatus === 'success'): ?>
@@ -1092,14 +1063,29 @@ $schema = [
                             <input id="<?= $n ?>" name="<?= $n ?>" type="<?= $t ?>" autocomplete="<?= $ac ?>" <?= $req ? 'required' : '' ?> class="w-full rounded-2xl border-0 bg-sand-50 px-4 py-3.5 text-brand-950 ring-1 ring-inset ring-brand-900/10 transition placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-teal-400">
                         </div>
                         <?php endforeach; ?>
+                        <?php foreach ([
+                            ['location', 'Preferred Location', ['Sugar Land, TX', 'Gambrills, MD']],
+                            ['service', 'Service of Interest', ['TMS Therapy', 'MeRT Therapy', 'Other Services']],
+                        ] as [$n, $l, $opts]): ?>
+                        <div>
+                            <label for="<?= $n ?>" class="mb-2 block text-sm font-semibold text-brand-950"><?= $l ?> <span class="text-teal-600">*</span></label>
+                            <div class="relative">
+                                <select id="<?= $n ?>" name="<?= $n ?>" required class="w-full appearance-none rounded-2xl border-0 bg-sand-50 bg-none py-3.5 pl-4 pr-11 text-brand-950 ring-1 ring-inset ring-brand-900/10 transition focus:bg-white focus:ring-2 focus:ring-teal-400 invalid:text-slate-400">
+                                    <option value="" disabled selected>Select…</option>
+                                    <?php foreach ($opts as $o): ?><option value="<?= e($o) ?>" class="text-brand-950"><?= e($o) ?></option><?php endforeach; ?>
+                                </select>
+                                <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                            </div>
+                        </div>
+                        <?php endforeach; ?>
                         <div class="sm:col-span-2">
                             <label for="message" class="mb-2 block text-sm font-semibold text-brand-950">How can we help? <span class="text-teal-600">*</span></label>
                             <textarea id="message" name="message" rows="4" required class="w-full rounded-2xl border-0 bg-sand-50 px-4 py-3.5 text-brand-950 ring-1 ring-inset ring-brand-900/10 transition focus:bg-white focus:ring-2 focus:ring-teal-400"></textarea>
                         </div>
                         <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
                             <p class="max-w-xs text-xs leading-relaxed text-slate-500">Please don’t include sensitive medical details. See our <a href="https://novarahc.com/privacy-policy/" class="underline">Privacy Policy</a>.</p>
-                            <button type="submit" class="group inline-flex items-center justify-center gap-3 rounded-full bg-brand-700 py-2 pl-7 pr-2 font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
-                                Send request
+                            <button type="submit" class="group inline-flex shrink-0 items-center whitespace-nowrap justify-center gap-3 rounded-full bg-brand-700 py-2 pl-7 pr-2 font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
+                                Request a Free Consultation
                                 <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span>
                             </button>
                         </div>
