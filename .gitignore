@@ -9,3 +9,6 @@ dist/
 # Standalone landing page build
 dist-lp/
 dist-lp.zip
+
+# Full-resolution Apollo originals (≈180 MB). Web versions live in assets/img/apollo/
+assets/apollo-tms/

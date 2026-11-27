@@ -58,22 +58,22 @@ $services = [
     [
         'title'  => 'Transcranial Magnetic Stimulation (TMS)',
         'text'   => 'Focused magnetic pulses to the brain areas linked to mood, for depression that hasn’t improved with medication or therapy. Non-invasive, with no sedation.',
-        // Apollo TMS system (the device Novara uses). Image: neurocare group, manufacturer.
-        'img'    => '/assets/img/apollo-tms-patient.jpg',
-        'srcset' => '/assets/img/apollo-tms-patient-800.jpg 800w, /assets/img/apollo-tms-patient.jpg 1170w',
-        'pos'    => '38% 20%',
-        'alt'    => 'Patient seated in the Apollo TMS therapy chair with the magnetic coil positioned on his head',
+        // Apollo TMS system (the device Novara uses). Official neurocare images, used with permission.
+        'img'    => '/assets/img/apollo/apollo-patient-side-2.jpg',
+        'srcset' => '/assets/img/apollo/apollo-patient-side-2-800.jpg 800w, /assets/img/apollo/apollo-patient-side-2.jpg 1600w',
+        'pos'    => '62% center',
+        'alt'    => 'Patient relaxing in the Apollo TMS therapy chair during a session, with the Apollo unit beside him',
         'href'   => 'https://novarahc.com/healthcare-services/tms-therapy/',
         'tags'   => ['Depression', 'No sedation', 'FDA-cleared'],
     ],
     [
         'title'  => 'Magnetic eResonance Therapy (MeRT)',
         'text'   => 'An evolution of TMS that uses your EEG to deliver precisely tuned magnetic pulses to the areas of the brain that need support.',
-        // Real photo from the clinic: Apollo system, coil and clinician during a session
-        'img'    => '/assets/img/mert-apollo-device.jpg',
-        'srcset' => '/assets/img/mert-apollo-device-800.jpg 800w, /assets/img/mert-apollo-device.jpg 1600w',
-        'pos'    => '40% 30%',
-        'alt'    => 'Novara clinician positioning the Apollo magnetic coil during a treatment session',
+        // Apollo TMS coil being positioned by a clinician (neurocare, used with permission)
+        'img'    => '/assets/img/apollo/apollo-clinician-coil.jpg',
+        'srcset' => '/assets/img/apollo/apollo-clinician-coil-800.jpg 800w, /assets/img/apollo/apollo-clinician-coil.jpg 1600w',
+        'pos'    => 'center 30%',
+        'alt'    => 'Clinician positioning the Apollo magnetic coil on a seated patient',
         'href'   => 'https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/',
         'tags'   => ['Autism', 'Depression', 'PTSD', 'TBI'],
     ],
@@ -564,9 +564,9 @@ $schema = [
             <!-- Apollo TMS system in use (image: neurocare group, manufacturer) -->
             <div class="lg:col-span-6">
                 <figure class="reveal relative overflow-hidden rounded-[2rem] bg-brand-950 shadow-soft" data-anim="zoom">
-                    <img src="/assets/img/apollo-tms-session.jpg" srcset="/assets/img/apollo-tms-session-800.jpg 800w, /assets/img/apollo-tms-session.jpg 1170w" sizes="(min-width: 1024px) 45vw, 100vw"
-                         alt="Clinician beside a patient during a TMS session on the Apollo TMS therapy system" width="1170" height="750" loading="lazy" decoding="async"
-                         class="aspect-[3/2] w-full object-cover" style="object-position: 40% center">
+                    <img src="/assets/img/apollo/apollo-clinician-session.jpg" srcset="/assets/img/apollo/apollo-clinician-session-800.jpg 800w, /assets/img/apollo/apollo-clinician-session.jpg 1600w" sizes="(min-width: 1024px) 45vw, 100vw"
+                         alt="Clinician adjusting the coil for a patient seated beside the Apollo TMS therapy system" width="1600" height="1067" loading="lazy" decoding="async"
+                         class="aspect-[3/2] w-full object-cover" style="object-position: center">
                     <figcaption class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-brand-950 shadow backdrop-blur sm:left-8 sm:top-8">Apollo TMS therapy system</figcaption>
                     <div class="grid grid-cols-2 gap-3 p-4 text-white sm:p-6">
                         <div class="rounded-2xl bg-white/[.07] p-4 ring-1 ring-white/10">

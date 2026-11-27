@@ -80,6 +80,8 @@ function copy_dir(string $from, string $to): int {
     ) as $item) {
         // Never publish source files or internal documents
         if ($item->getFilename() === '.DS_Store' || preg_match('/\.(php|docx?|md|heic)$/i', $item->getFilename())) continue;
+        // Full-resolution originals (assets/apollo-tms/) stay local; the site uses the compressed copies in assets/img/apollo/
+        if (strpos($item->getPathname(), '/apollo-tms') !== false) continue;
         $target = $to . '/' . substr($item->getPathname(), strlen($from) + 1);
         if ($item->isDir()) {
             is_dir($target) || mkdir($target, 0755, true);
