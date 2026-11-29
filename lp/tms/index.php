@@ -25,13 +25,13 @@ $faqs = [
 ];
 
 // Clinic photos for the gallery: [file (in img/, plus a -800 version), caption, alt text, grid classes].
-// These are Novara's real clinic photos (taken at Sugar Land). Swap in Maryland clinic photos when available.
+// Real photos from Novara's Maryland clinic at 2401 Brandermill Blvd, Gambrills, MD.
 // Empty = the section shows a location map instead.
 $gallery = [
-    ['novara-consult-room',     'Consultation room', 'Private consultation room at Novara Healthcare', 'col-span-1 aspect-[3/4] lg:row-span-2'],
-    ['novara-clinic-lounge',    'Patient lounge',    'Patient lounge with leather sofas at Novara Healthcare', 'col-span-2 aspect-[4/3]'],
-    ['novara-clinic-seating',   'Waiting area',      'Waiting area seating at Novara Healthcare', 'col-span-1 aspect-[3/4] lg:row-span-2'],
-    ['novara-clinic-reception', 'Reception',         'Reception area at Novara Healthcare', 'col-span-2 aspect-[4/3]'],
+    ['novara-consult-room',     'Consultation room', 'Consultation room at Novara Healthcare Gambrills, MD', 'col-span-1 aspect-[3/4] lg:row-span-2'],
+    ['novara-clinic-lounge',    'Patient lounge',    'Patient lounge with leather sofas at Novara Healthcare Gambrills, MD', 'col-span-2 aspect-[4/3]'],
+    ['novara-clinic-seating',   'TMS treatment room', 'TMS treatment room at Novara Healthcare Gambrills, MD', 'col-span-1 aspect-[3/4] lg:row-span-2'],
+    ['novara-clinic-reception', 'Reception',         'Reception area at Novara Healthcare Gambrills, MD', 'col-span-2 aspect-[4/3]'],
 ];
 
 $schema = [
@@ -398,7 +398,7 @@ lp_head($lp, $title, $desc,
                 </div>
             </div>
             <div class="relative min-h-[240px]">
-                <img src="<?= $img ?>novara-clinic-seating-800.jpg" alt="Patient lounge at Novara Healthcare" width="600" height="800" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+                <img src="<?= $img ?>novara-clinic-seating-800.jpg" alt="TMS treatment room at Novara Healthcare Gambrills, MD" width="600" height="800" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
                 <a href="<?= e($lp['maps']) ?>" target="_blank" rel="noopener" class="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/95 p-4 text-brand-950 shadow-lg transition hover:bg-white">
                     <span class="block font-extrabold"><?= e($lp['street']) ?></span>
                     <span class="block text-sm text-slate-500"><?= e($lp['city']) ?> · Get directions ↗</span>
