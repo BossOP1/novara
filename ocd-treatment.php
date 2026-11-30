@@ -88,7 +88,7 @@ $c = [
         ['Will it help my anxiety and depression too?', 'A 2023 meta-analysis found TMS targeting the DLPFC reduced comorbid anxiety and depression symptoms along with OCD severity. Results vary from person to person.'],
         ['Does it hurt? Are there side effects?', 'TMS and MeRT are non-invasive, with no sedation. Most people feel a tapping sensation on the scalp. The most commonly reported side effect is a mild headache at the stimulation site; seizures are very rare. Everyone is screened for safety first.'],
         ['How long does treatment take?', 'Sessions take place five days a week over several weeks. A follow-up qEEG helps track progress, and your clinician will review results with you.'],
-        ['Is it covered by insurance?', 'Coverage depends on your plan and isn’t guaranteed. Our team can help check your benefits. We accept HSA, CareCredit, and credit and debit cards.'],
+        ['Is it covered by insurance?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
     ],
     'cta' => ['Take back your time from <em class="text-teal-300">OCD.</em>', 'Talk to our team in Sugar Land or Gambrills about TMS and MeRT for OCD. We’ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.'],
 ];

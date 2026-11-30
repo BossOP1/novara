@@ -1,0 +1,36 @@
+<?php
+/** Novara Healthcare — Terms of Service (built to /terms/). DRAFT: attorney review needed. Rendered by partials/legal.php. */
+$doc = [
+    'path'  => 'terms/',
+    'h1'    => 'Terms of Service',
+    'title' => 'Terms of Service | Novara Healthcare',
+    'desc'  => 'The terms that apply when you use the Novara Healthcare website, including content, links, communications and limitations of liability.',
+    'intro' => 'These terms govern your use of the Novara Healthcare website. By using the website, you agree to them. If you do not agree, please do not use the website.',
+    'sections' => [
+        ['Using this website',
+            'You may use this website for personal, non-commercial purposes to learn about our services and to contact us. You agree not to misuse the website, interfere with its operation, attempt to gain unauthorized access, or use it for any unlawful purpose.'],
+        ['Medical information',
+            'Content on this website is for general information only and is not medical advice. Please read our <a href="/disclaimer/" class="font-semibold text-brand-700 underline">Disclaimer</a>, which forms part of these terms.'],
+        ['Appointments, pricing and services',
+            'Submitting a form or contacting us is a request for information, not a confirmed appointment. Services, availability, pricing, insurance participation and payment options may change without notice and are confirmed by our team directly. Treatment is provided only after an evaluation and your informed consent.'],
+        ['Communications',
+            'By submitting your contact details, you agree that Novara Healthcare may contact you by phone, text message or email about your inquiry and our services. Message and data rates may apply. You can opt out at any time by replying STOP to texts, using the unsubscribe link in emails, or asking us directly.'],
+        ['Intellectual property',
+            'The website’s content, design, logos and original images belong to Novara Healthcare or its licensors and are protected by law. Some images are licensed stock photos, and some videos and materials belong to their respective owners. You may not copy, reproduce or distribute website content without permission, except for personal, non-commercial use.'],
+        ['Links to other websites',
+            'This website links to third-party websites, including research publishers, patient portals, financing providers, video platforms and social networks. We do not control and are not responsible for their content, policies or practices. Visiting them is at your own risk.'],
+        ['Patient portals',
+            'The SimplePractice patient portal and MeRT treatment portal are operated by third parties and have their own terms and privacy policies, which apply when you use them.'],
+        ['No warranties',
+            'The website is provided “as is” and “as available”. To the fullest extent permitted by law, we make no warranties, express or implied, about the website’s accuracy, completeness, availability or fitness for a particular purpose.'],
+        ['Limitation of liability',
+            'To the fullest extent permitted by law, Novara Healthcare and its owners, clinicians and staff are not liable for any indirect, incidental or consequential damages arising from your use of, or inability to use, this website or its content.'],
+        ['Privacy',
+            'Our <a href="/privacy/" class="font-semibold text-brand-700 underline">Privacy Policy</a> explains how we handle information collected through the website.'],
+        ['Governing law',
+            'These terms are governed by the laws of the State of Texas, without regard to conflict-of-law rules.'],
+        ['Changes to these terms',
+            'We may update these terms from time to time. The “Last updated” date at the top shows when they were last changed. Continued use of the website means you accept the updated terms.'],
+    ],
+];
+require __DIR__ . '/partials/legal.php';

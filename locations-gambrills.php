@@ -74,5 +74,8 @@ $loc = [
     ],
     'ctaLead' => 'Talk to our New Patient Coordinator to learn more about MeRT therapy and how it may help you or your loved one. There is no obligation — just answers to your questions.',
     'other'   => ['Houston / Sugar Land, TX', '/locations/houston-sugar-land-tx/'],
+    'insurance' => ['Humana', 'Aetna', 'Medicare', 'TRICARE / TriEast / VACCN', 'Humana Military'],
+    'book'      => [['TMS consultation', 'https://calendly.com/novarahealthcaretx/15-minutes-tms-consultation-md'], ['MeRT consultation', 'https://calendly.com/novarahealthcaretx/15-minute-mert-consultation-md']],
+    'carecredit'=> 'https://www.carecredit.com/go/586HNV/',
 ];
 require __DIR__ . '/partials/location.php';

@@ -1,0 +1,762 @@
+<?php
+/**
+ * Novara Healthcare — Reviews & patient stories (built to /reviews/ by build.php)
+ * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
+ * Every review, story and video already appears on novarahc.com pages; nothing is invented.
+ */
+
+$site = [
+    'name'      => 'Novara Healthcare',
+    'url'       => 'https://novarahc.com/',
+    'phone'     => '(713) 818-4809',
+    'phone_raw' => '+17138184809',
+    'email'     => 'info@novarahealthtx.com',
+    'logo'      => 'https://novarahc.com/wp-content/uploads/2026/03/Novara-Healthcare-Logo.png',
+    'favicon'   => 'https://novarahc.com/wp-content/uploads/2026/03/cropped-favicon1-192x192.png',
+];
+function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+
+/** Editorial label row used at the top of each section (same as the homepage). */
+function section_label($left, $right = '', $dark = false) {
+    $line = $dark ? 'text-white/50' : 'text-slate-500';
+    $dot  = $dark ? 'bg-teal-300' : 'bg-teal-500';
+    echo '<div class="reveal label-row flex flex-wrap items-center justify-between gap-4 pb-6 text-[11px] font-bold uppercase tracking-[0.24em] ' . $line . '">'
+       . '<p class="flex items-center gap-3"><span class="h-2 w-2 rounded-full ' . $dot . '" aria-hidden="true"></span>' . e($left) . '</p>'
+       . ($right !== '' ? '<p>' . e($right) . '</p>' : '')
+       . '</div>';
+}
+
+/** External links (other domains) open in a new tab. */
+function link_attrs($href) {
+    $ext = preg_match('#^https?://#', $href) && !str_starts_with($href, 'https://novarahc.com');
+    return 'href="' . e($href) . '"' . ($ext ? ' target="_blank" rel="noopener"' : '');
+}
+
+$arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
+
+/* Main navigation — mirrors the homepage / novarahc.com */
+$nav = [
+    ['Home', '/', []],
+    ['About', '/about/', []],
+    ['Treatments', '/healthcare-services/', [
+        ['TMS Therapy', '/healthcare-services/tms-therapy/'],
+        ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
+        ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
+        ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+    ]],
+    ['Conditions', null, [
+        ['Depression', '/healthcare-services/depression-therapy/'],
+        ['Postpartum Depression (PPD)', '/healthcare-services/postpartum-depression-treatment/'],
+        ['PTSD', '/healthcare-services/ptsd-treatment-with-mert/'],
+        ['Autism', '/healthcare-services/autism-therapy/', [
+            ['Autism and MeRT', '/healthcare-services/autism-therapy/'],
+            ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
+            ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ]],
+        ['ADHD', '/healthcare-services/adhd-treatment/'],
+        ['Anxiety', '/healthcare-services/anxiety-treatment/'],
+        ['OCD', '/healthcare-services/ocd-treatment/'],
+        ['Traumatic Brain Injury', '/healthcare-services/traumatic-brain-injury-treatment/'],
+        ['Sleep Disorders', '/healthcare-services/sleep-disorders-treatment/'],
+        ['Memory & Cognitive Decline', '/healthcare-services/memory-cognitive-decline-treatment/'],
+    ]],
+    ['Resources', null, [
+        ['Research', '/research/'],
+        ['Video Resources', '/video-resources/'],
+        ['Reviews', '/reviews/'],
+        ['FAQ', '/faq/'],
+        ['Events & Specials', '/events-specials/'],
+        ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
+    ]],
+    ['Contact', '/contact/', []],
+    ['Log In', null, [
+        ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
+        ['MeRT Portal', 'https://mymert.health/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+    ]],
+];
+
+$page = [
+    'url'   => $site['url'] . 'reviews/',
+    'title' => 'Reviews & Patient Stories | Novara Healthcare MeRT & TMS',
+    'desc'  => 'Read reviews and real stories from patients, families and providers about MeRT and TMS at Novara Healthcare in Sugar Land, TX and Gambrills, MD.',
+    'image' => $site['url'] . 'assets/img/mert/yt-gD366Dvx3Pw.jpg',
+];
+
+/* ---------- Reviews and stories (all from existing novarahc.com pages; nothing invented) ---------- */
+$clinicReviews = [
+    ['As a fellow healthcare provider, I have full confidence in recommending Novara to colleagues and patients alike. They are setting the gold standard in MeRT & TMS treatment. I consider them an invaluable resource in our shared mission to support mental health and recovery.', 'E.J.', 'Healthcare provider'],
+    ['Spree the owner and Misha the manager are very knowledgeable with MeRT! Not only are they very knowledgeable they are also very accommodating with their clients and staff. I would give more than 5 stars if I had the option!', 'A.C.', 'Novara client'],
+    ['Stopped by Novara during their Grand Opening and was really impressed. The team was super friendly and easy to talk to. You can tell they know their stuff and genuinely care about what they do. The space looks amazing and feels very well put together!', 'Z.D.', 'Grand opening guest'],
+    ['Met the team at Novara during their Grand Opening event, they were super friendly and knowledgeable, and they have a great facility!', 'Y.A.', 'Grand opening guest'],
+];
+
+$videos = [
+    ['gD366Dvx3Pw', '/assets/img/mert/yt-gD366Dvx3Pw.jpg', 'Autism', 'A family shares their son’s MeRT journey'],
+    ['C3M6DxKeY08', '/assets/img/mert/yt-C3M6DxKeY08.jpg', 'Autism', 'A father on his experience with our team'],
+    ['98N1WyKce70', '/assets/img/mert/yt-98N1WyKce70.jpg', 'Depression', 'A patient’s story of treatment for depression'],
+];
+
+/* [quote, who, topics] */
+$stories = [
+    ['I felt like I was alone even though I was surrounded by love and care… Novara Healthcare helped me understand what was going on in my head and after a month of treatment, I was grateful to be depression free and medication free for the first time in my life.', 'Novara patient', ['depression']],
+    ['My daughter looks me in the eye and pats my shoulders… and she hugs me. I’ll never forget that sensation, the first connection with my daughter after four and a half years… She started sleeping through the night. She started following instructions… We could finally, finally be a family.', 'Mother of a daughter treated with MeRT', ['autism']],
+    ['I was able to reset my circadian rhythm & sleep through the night without medication. My nightmares became few and far between. My anxiety lessened almost immediately… My fiancé & family immediately noticed the change in me & said that it was like they had gotten their ‘old’ Sarah back.', 'Army Veteran', ['ptsd', 'anxiety', 'sleep']],
+    ['After six weeks of MeRT treatment, our son said his name for the first time! He has been more flexible in his daily schedule, OCD tendencies have lessened tremendously, and he does not become as anxious as he had previously experienced in new places and surroundings.', 'Parents of a child with autism', ['autism']],
+    ['For me, depression was the constant feeling of, ‘I want to quit’ and retreat to my home, except I already would be home. MeRT helped me shed this feeling in less than 2 weeks. I couldn’t believe I had spent so many years feeling this way!', 'MeRT patient', ['depression']],
+    ['I have not been able to go up behind him & put my arms around him for 7 years. I was finally able to for the first time yesterday, after only 2 days of treatment… He instead, turned around & hugged me tight, kissed me & said, ‘I love you, love.’', 'Wife of Marine Veteran who suffered TBI', ['tbi', 'ptsd']],
+    ['I remember he said a seven-word sentence basically to the effect of ‘I want you two to stop fighting.’ … And he looks out the window and says, ‘Goodbye California, see you soon.’ This was a nonverbal kid, 30 days later.', 'Frank, father of Frankie, now 11, verbal and attending public school', ['autism']],
+    ['Within 4 days of being treated, I was sleeping the night. My anger had subsided significantly, & I was smiling & enjoying things again. I was able to focus & concentrate on information much more efficiently & easily, & did not get lost in conversation as I had prior to coming to Novara Healthcare.', 'Marine EOD Tech', ['ptsd', 'sleep']],
+    ['My experience was life changing. I struggled through years of sleeplessness, constant worry, and struggle with everyday life. Halfway through my first treatment plan, my spirit was revived.', 'MeRT patient', ['anxiety', 'sleep']],
+    ['We have seen dramatic change in Alex. He is so calm, happy & positive… The VA has treated him for the past 6 years and he’s undergone so much individual and group therapy, but it has NEVER had this positive effect on him. I will forever be grateful.', 'Wife of Army Veteran', ['ptsd']],
+    ['My TBI turned me into someone I barely recognized. I was depressed, mean, and short-tempered. This treatment changed everything, and I am forever thankful. I’m back!', '41-year-old male with TBI', ['tbi']],
+    ['The first change we saw with our daughter was that she started to make eye contact… she stopped stimming… she started to socialize and play with other children!', 'Parent of a child treated with MeRT', ['autism']],
+    ['My adult son, who has suffered from both problems his entire life, and has been on medication, realized a positive change after the first visit. We saw dramatic improvement after each visit… The staff is professional and friendly.', 'Parent of a Novara patient', ['depression']],
+    ['I had degraded to the point of not being able to leave my home because of panic attacks and severe anxiety… I underwent neural restorative therapy for two months with total symptom resolution.', 'Army Veteran', ['anxiety']],
+    ['I’m a veteran with a history of PTSD, anxiety, depression and poor sleep. I was spiraling into a dark place. In just a couple of weeks, my sleep improved. Today I’m more alert, interacting positively with those around me and I feel confident I’m on the right course for a healthier life.', 'Veteran with PTSD', ['ptsd', 'sleep']],
+    ['Of all my injuries, by far the worst were the ones you could not see… Now, I can function again at work, and can spend much needed time with my family.', 'Army Veteran', ['tbi']],
+    ['We are marveling at how well Immanuel now socializes with other children. He is at a private school, and he is able to succeed without extra support. His occupational therapist has been amazed — he scored significantly above expectations.', 'Parents of a child with autism', ['autism']],
+    ['Within the first week of treatment, something incredible happened: he slept through the night. For the first time in what felt like forever, he was calm.', 'Novara co-founder, about her son', ['autism', 'sleep']],
+];
+$topics = [
+    'depression' => ['Depression', '/healthcare-services/depression-therapy/'],
+    'autism'     => ['Autism', '/healthcare-services/autism-therapy/'],
+    'ptsd'       => ['PTSD', '/healthcare-services/ptsd-treatment-with-mert/'],
+    'tbi'        => ['Brain injury', '/healthcare-services/traumatic-brain-injury-treatment/'],
+    'anxiety'    => ['Anxiety', '/healthcare-services/anxiety-treatment/'],
+    'sleep'      => ['Sleep', '/healthcare-services/sleep-disorders-treatment/'],
+];
+$play = '<svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>';
+$starsRow = fn($cls) => '<span class="flex gap-0.5 ' . $cls . '" aria-label="5 out of 5 stars">' . str_repeat('<svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12l-2.8-2.03c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg>', 5) . '</span>';
+
+/* ---------- Structured data (no Review markup: self-hosted reviews aren't eligible for review rich results) ---------- */
+$schema = [
+    '@context' => 'https://schema.org',
+    '@graph'   => [
+        [
+            '@type'       => 'WebPage',
+            '@id'         => $page['url'] . '#webpage',
+            'url'         => $page['url'],
+            'name'        => $page['title'],
+            'description' => $page['desc'],
+            'isPartOf'    => ['@id' => $site['url'] . '#website'],
+            'about'       => ['@id' => $site['url'] . '#clinic'],
+            'primaryImageOfPage' => $page['image'],
+            'video'       => array_map(fn($v) => ['@type' => 'VideoObject', 'name' => $v[3], 'description' => $v[3] . ' (Novara Healthcare)', 'thumbnailUrl' => rtrim($site['url'], '/') . $v[1], 'embedUrl' => 'https://www.youtube.com/embed/' . $v[0], 'contentUrl' => 'https://www.youtube.com/watch?v=' . $v[0]], $videos),
+        ],
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $site['url']],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Reviews', 'item' => $page['url']],
+            ],
+        ],
+    ],
+];
+?>
+<!DOCTYPE html>
+<html lang="en-US" class="scroll-smooth scroll-pt-28">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= e($page['title']) ?></title>
+    <meta name="description" content="<?= e($page['desc']) ?>">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="<?= e($page['url']) ?>">
+    <meta name="theme-color" content="#061a35">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= e($site['name']) ?>">
+    <meta property="og:title" content="<?= e($page['title']) ?>">
+    <meta property="og:description" content="<?= e($page['desc']) ?>">
+    <meta property="og:url" content="<?= e($page['url']) ?>">
+    <meta property="og:image" content="<?= e($page['image']) ?>">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($page['title']) ?>">
+    <meta name="twitter:description" content="<?= e($page['desc']) ?>">
+    <meta name="twitter:image" content="<?= e($page['image']) ?>">
+
+    <link rel="icon" href="<?= e($site['favicon']) ?>" sizes="192x192">
+    <link rel="apple-touch-icon" href="https://novarahc.com/wp-content/uploads/2026/03/cropped-favicon1-180x180.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50:'#eef5fd', 100:'#d6e6f8', 200:'#aecdf1', 400:'#4b8fd9', 500:'#1f6fc4', 600:'#165aa8', 700:'#0f4c9a', 800:'#0c3a75', 900:'#0a2b55', 950:'#061a35' },
+                        teal:  { 50:'#ecfbf8', 100:'#cff5ee', 200:'#a2eadd', 300:'#6cd9c8', 400:'#3ec4b2', 500:'#22a998', 600:'#17887c', 700:'#156d65' },
+                        sand:  { 50:'#faf8f4', 100:'#f3efe7' },
+                    },
+                    fontFamily: {
+                        display: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Manrope', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        soft: '0 20px 60px -20px rgba(15, 76, 154, 0.25)',
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .text-balance { text-wrap: balance; }
+        details > summary::-webkit-details-marker { display: none; }
+        /* Navbar: this page has a light hero, so the header renders solid (.is-solid) from the start */
+        .nav-shell { background: rgba(6,26,53,.32); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: background-color .35s ease, box-shadow .35s ease; }
+        .nav-logo { filter: brightness(0) invert(1); transition: filter .35s ease; }
+        .nav-link { color: #fff; transition: background-color .2s ease, color .35s ease; }
+        .nav-link:hover { background: rgba(255,255,255,.14); }
+        .nav-cta { background: #fff; color: #061a35; transition: background-color .35s ease, color .35s ease; }
+        .nav-cta-dot { background: #0f4c9a; color: #fff; }
+        .nav-cta:hover { background: #cff5ee; }
+        #site-header.is-solid .nav-shell { background: rgba(255,255,255,.9); box-shadow: 0 12px 40px -14px rgba(10,43,85,.28), inset 0 0 0 1px rgba(15,76,154,.08); }
+        #site-header.is-solid .nav-logo { filter: none; }
+        #site-header.is-solid .nav-link { color: #0a2b55; }
+        #site-header.is-solid .nav-link:hover { background: #eef5fd; }
+        #site-header.is-solid .nav-cta { background: #0f4c9a; color: #fff; }
+        #site-header.is-solid .nav-cta-dot { background: rgba(255,255,255,.18); }
+        #site-header.is-solid .nav-cta:hover { background: #0c3a75; }
+        .hero-in { opacity: 0; animation: heroIn 1s cubic-bezier(.2,.7,.2,1) forwards; }
+        @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        /* Scroll animations (same system as the homepage) */
+        .reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+        .reveal[data-anim="left"] { transform: translateX(-36px); }
+        .reveal[data-anim="right"] { transform: translateX(36px); }
+        .reveal[data-anim="zoom"] { transform: scale(.94); }
+        .reveal.is-visible { opacity: 1; transform: none; }
+        .reveal[data-anim="wipe"] { opacity: 1; transform: none; position: relative; }
+        .reveal[data-anim="wipe"]::after { content: ""; position: absolute; inset: -1px; z-index: 5; pointer-events: none; border-radius: inherit; background: var(--wipe, #ffffff); transform-origin: top; transition: transform 1.15s cubic-bezier(.7,0,.2,1); transition-delay: inherit; }
+        .reveal[data-anim="wipe"].is-visible::after { transform: scaleY(0); }
+        .reveal[data-anim="wipe"] img { scale: 1.12; transition: scale 1.8s cubic-bezier(.2,.7,.2,1), transform 1.2s ease-out; }
+        .reveal[data-anim="wipe"].is-visible img { scale: 1; }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .reveal[data-anim] { opacity: 1; transform: none; transition: none; }
+            .reveal[data-anim="wipe"]::after { display: none; }
+            .reveal[data-anim="wipe"] img { scale: 1; }
+                .hero-in { opacity: 1; animation: none; }
+        }
+        .label-row { position: relative; }
+        .label-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: currentColor; opacity: .35; transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.7,0,.2,1) .15s; }
+        .label-row.is-visible::after { transform: scaleX(1); }
+        .eeg-path { stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: eegDraw 7s ease-in-out infinite; }
+        @keyframes eegDraw { 0% { stroke-dashoffset: 2600; } 55% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -2600; } }
+        @media (prefers-reduced-motion: reduce) {
+            .label-row::after { transform: none; transition: none; }
+            .eeg-path { animation: none; stroke-dashoffset: 0; }
+        }
+        .filter-btn[aria-pressed="true"] { background: #061a35; color: #fff; box-shadow: none; }
+        .filter-btn[aria-pressed="true"] span { background: rgba(255,255,255,.15); color: #fff; }
+    </style>
+
+    <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+</head>
+<body class="bg-sand-50 font-sans text-slate-700 antialiased selection:bg-teal-200 selection:text-brand-900">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
+
+<!-- ===================== Header ===================== -->
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<header id="site-header" class="is-solid fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
+        <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
+            <img src="<?= e($site['logo']) ?>" alt="Novara Healthcare logo" width="300" height="233" class="nav-logo h-11 w-auto sm:h-12">
+        </a>
+
+        <ul class="hidden items-center text-[14px] font-semibold xl:flex">
+            <?php foreach ($nav as $n => [$label, $href, $items]): $alignRight = $n >= count($nav) - 2; ?>
+            <?php if (!$items): ?>
+            <li><a href="<?= e($href) ?>" class="nav-link flex items-center whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Resources' ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
+            <?php continue; endif; ?>
+<li class="group relative">
+                <?php if ($href && $navLive($href)): ?>
+                <a href="<?= e($href) ?>" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Resources' ? ' aria-current="page"' : '' ?>><?= e($label) ?><?= $chev ?></a>
+                <?php else: ?>
+                <button type="button" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Resources' ? ' aria-current="page"' : '' ?> aria-haspopup="true"><?= e($label) ?><?= $chev ?></button>
+                <?php endif; ?>
+                <?php
+                /* Dropdown panel: icon + one-line description per item; Conditions is a 2-column grid. */
+                if (!isset($navMeta)) {
+                    $navIcon = [
+                        'bolt'   => 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z',
+                        'wave'   => 'M2.25 12h3l2.25-6 4.5 12 3-9 2.25 3h4.5',
+                        'puzzle' => 'M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 01-.657.643 48.39 48.39 0 01-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 01-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 00-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 01-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 00.657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 01-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 005.427-.63 48.05 48.05 0 00.582-4.717.532.532 0 00-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 00.658-.663 48.422 48.422 0 00-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 01-.61-.58v0z',
+                        'spark'  => 'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z',
+                        'book'   => 'M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25',
+                        'play'   => 'M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z',
+                        'star'   => 'M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z',
+                        'help'   => 'M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z',
+                        'cal'    => 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5',
+                        'card'   => 'M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z',
+                        'home'   => 'M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25',
+                        'chat'   => 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 011.037-.443 48.282 48.282 0 005.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z',
+                        'clip'   => 'M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z',
+                        'pin'    => 'M15 10.5a3 3 0 11-6 0 3 3 0 016 0z M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z',
+                        'lock'   => 'M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z',
+                    ];
+                    $navMeta = [
+                        '/healthcare-services/tms-therapy/' => ['FDA-cleared treatment for depression', 'bolt'],
+                        '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
+                        '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
+                        '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
+                        '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
+                        '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
+                        '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
+                        '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
+                        '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
+                        '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
+                        '/healthcare-services/memory-cognitive-decline-treatment/' => ['Memory loss, MCI and early dementia', ''],
+                        '/research/' => ['Studies and articles, every source linked', 'book'],
+                        '/video-resources/' => ['Patient stories and explainers', 'play'],
+                        '/reviews/' => ['What patients and families say', 'star'],
+                        '/faq/' => ['Answers about MeRT and TMS', 'help'],
+                        '/events-specials/' => ['Open houses, webinars and offers', 'cal'],
+                        'https://www.carecredit.com/apply/' => ['Flexible healthcare financing', 'card'],
+                        '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/' => ['Hotels and things to do nearby', 'home'],
+                        '/contact/' => ['Call, email or send a message', 'chat'],
+                        'https://novarahc.com/https-novarahc-com-contact/referral/' => ['For physicians and care teams', 'clip'],
+                        '/locations/houston-sugar-land-tx/' => ['5501 Cabrera Dr, Sugar Land', 'pin'],
+                        '/locations/washington-dc-metro/' => ['2401 Brandermill Blvd, Gambrills', 'pin'],
+                        'https://novarahealthcare.clientsecure.me/' => ['Forms, appointments and messages', 'lock'],
+                        'https://mymert.health/' => ['Your MeRT treatment portal', 'lock'],
+                        'https://www.carecredit.com/go/527JCK/' => ['Financing for the Sugar Land clinic', 'card'],
+                        'https://www.carecredit.com/go/586HNV/' => ['Financing for the Gambrills clinic', 'card'],
+                    ];
+                }
+                $isGrid  = $label === 'Conditions';
+                $isWide  = count($items) >= 4 && $label !== 'Log In';
+                $panelW  = $isGrid ? 'w-[40rem]' : ($isWide ? 'w-[36rem]' : 'w-[24rem]');
+                $footer  = [
+                    'Treatments' => ['Not sure which is right for you?', 'Book a free consultation', '/contact/#consult'],
+                    'Conditions' => ['Not sure where to start?', 'Talk to our team', '/contact/'],
+                    'Resources'  => ['Have a question?', 'Talk to our team', '/contact/'],
+                    'Contact Us' => ['New Patient Coordinator', $site['phone'], 'tel:' . $site['phone_raw']],
+                ][$label] ?? null;
+                if ($footer && !$navLive($footer[2])) $footer = null;
+                ?>
+                <div class="invisible absolute top-full translate-y-2 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 <?= $panelW ?> <?= $alignRight ? 'right-0' : 'left-1/2 -translate-x-1/2' ?>">
+                    <div class="overflow-hidden rounded-[1.75rem] bg-white text-brand-950 shadow-[0_30px_70px_-20px_rgba(6,26,53,.35)] ring-1 ring-brand-900/5">
+                        <ul class="p-2.5 <?= $isGrid ? 'columns-2 gap-1 [&>li]:break-inside-avoid' : ($isWide ? 'grid grid-cols-2 gap-1' : 'grid gap-1') ?>">
+                            <?php foreach ($items as $item): [$t, $h] = $item; $kids = $item[2] ?? []; [$desc, $ico] = $navMeta[$h] ?? ['', '']; $ext = str_contains(link_attrs($h), '_blank'); ?>
+                            <li>
+                                <<?= $navLive($h) ? 'a ' . link_attrs($h) : 'span aria-disabled="true"' ?> class="group/item flex items-start gap-3.5 rounded-2xl px-3.5 py-3 transition <?= $navLive($h) ? 'hover:bg-sand-50' : 'pointer-events-none' ?>">
+                                    <?php if ($ico): ?>
+                                    <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100 transition group-hover/item:bg-brand-700 group-hover/item:text-white group-hover/item:ring-brand-700"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="<?= $navIcon[$ico] ?>"/></svg></span>
+                                    <?php else: ?>
+                                    <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
+                                    <?php endif; ?>
+                                    <span class="min-w-0">
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
+                                    </span>
+                                </<?= $navLive($h) ? 'a' : 'span' ?>>
+                                <?php if ($kids): ?>
+                                <ul class="-mt-1 mb-1 ml-[2.15rem] flex flex-wrap gap-1.5 pb-1">
+                                    <?php foreach ($kids as [$kt, $kh]): if ($kh === $h) continue; ?>
+                                    <li><?php if ($navLive($kh)): ?><a <?= link_attrs($kh) ?> class="inline-flex rounded-full bg-sand-50 px-3 py-1 text-xs font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white hover:ring-brand-700"><?= e($kt) ?></a><?php else: ?><span class="inline-flex rounded-full bg-sand-50 px-3 py-1 text-xs font-bold text-brand-800 ring-1 ring-brand-900/10"><?= e($kt) ?></span><?php endif; ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                                <?php endif; ?>
+                            </li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <?php if ($footer): ?>
+                        <a href="<?= e($footer[2]) ?>" class="group/foot flex items-center justify-between gap-4 border-t border-brand-900/5 bg-sand-50 px-6 py-4 text-sm transition hover:bg-teal-50">
+                            <span class="text-slate-500"><?= e($footer[0]) ?></span>
+                            <span class="inline-flex items-center gap-2 font-bold text-brand-700"><?= e($footer[1]) ?> <span class="transition group-hover/foot:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span></span>
+                        </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+
+        <div class="flex items-center gap-1.5">
+            <a href="tel:<?= e($site['phone_raw']) ?>" class="nav-link hidden h-11 w-11 items-center justify-center rounded-full sm:flex xl:hidden 2xl:flex" aria-label="Call <?= e($site['phone']) ?>" title="<?= e($site['phone']) ?>">
+                <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            </a>
+            <a href="/contact/#consult" class="nav-cta group hidden items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-sm font-bold sm:inline-flex">
+                <span class="xl:hidden 2xl:inline">Book a Consultation</span><span class="hidden xl:inline 2xl:hidden">Book Now</span>
+                <span class="nav-cta-dot flex h-8 w-8 items-center justify-center rounded-full transition group-hover:translate-x-0.5"><?= $arrow ?></span>
+            </a>
+            <button id="menu-btn" type="button" class="nav-link inline-flex h-11 w-11 items-center justify-center rounded-full xl:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="mx-auto mt-2 hidden max-h-[calc(100svh-6rem)] max-w-[88rem] overflow-y-auto rounded-3xl bg-white p-2 shadow-soft ring-1 ring-brand-900/5 xl:hidden">
+        <ul class="grid gap-0.5 text-base font-semibold text-brand-950">
+            <?php foreach ($nav as [$label, $href, $items]): ?>
+            <?php if (!$items): ?>
+            <li><a href="<?= e($href) ?>" class="block rounded-2xl px-4 py-3 hover:bg-brand-50"><?= e($label) ?></a></li>
+            <?php continue; endif; ?>
+<li>
+                <details class="group">
+                    <summary class="flex cursor-pointer list-none items-center justify-between rounded-2xl px-4 py-3 hover:bg-brand-50">
+                        <?= e($label) ?>
+                        <svg class="h-4 w-4 text-slate-400 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                    </summary>
+                    <ul class="mb-2 ml-4 border-l border-brand-100 pl-2 text-[15px] font-medium text-slate-600">
+                        <?php foreach ($items as $item): [$t, $h] = $item; $kids = $item[2] ?? []; ?>
+                        <li><?php if ($navLive($h)): ?><a class="block rounded-xl px-4 py-2.5 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($h) ?>><?= e($t) ?></a><?php else: ?><span class="block px-4 py-2.5"><?= e($t) ?></span><?php endif; ?>
+                            <?php if ($kids): ?>
+                            <ul class="mb-1 ml-4 border-l border-brand-100 pl-2 text-[14px]">
+                                <?php foreach ($kids as [$kt, $kh]): ?>
+                                <li><?php if ($navLive($kh)): ?><a class="block rounded-xl px-4 py-2 text-slate-500 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($kh) ?>><?= e($kt) ?></a><?php else: ?><span class="block px-4 py-2 text-slate-500"><?= e($kt) ?></span><?php endif; ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                            <?php endif; ?>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </details>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+        <div class="mt-2 grid grid-cols-2 gap-2 border-t border-brand-100 p-2 pt-4">
+            <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call <?= e($site['phone']) ?></a>
+            <a href="/contact/#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Book a Consultation</a>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+
+<!-- ===================== Hero ===================== -->
+<section class="relative isolate overflow-hidden bg-sand-50 pb-16 pt-36 sm:pt-44 lg:pb-24" aria-labelledby="rev-title">
+    <div class="pointer-events-none absolute -right-40 -top-32 -z-10 h-[520px] w-[520px] rounded-full bg-teal-200/40 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-40 top-64 -z-10 h-[420px] w-[420px] rounded-full bg-brand-200/40 blur-3xl" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="grid items-end gap-10 lg:grid-cols-12">
+            <h1 id="rev-title" class="lg:col-span-7">
+                <span class="hero-in flex items-center gap-4 text-xs font-bold uppercase tracking-[0.28em] text-teal-600 sm:text-sm">
+                    <span class="h-px w-10 bg-teal-500" aria-hidden="true"></span>
+                    Reviews &amp; patient stories
+                </span>
+                <span class="hero-in mt-7 block text-balance font-display text-[3rem] font-normal leading-[1] tracking-[-0.03em] text-brand-950 [animation-delay:.1s] sm:text-7xl lg:text-[5.5rem]">
+                    In their <em class="text-teal-600">own words.</em>
+                </span>
+            </h1>
+            <div class="hero-in [animation-delay:.2s] lg:col-span-5 lg:pb-3">
+                <p class="text-lg leading-relaxed text-slate-600">What patients, families and fellow providers say about Novara Healthcare, and the moments that made it worth it: a first full night’s sleep, a first conversation, a hug after seven years.</p>
+                <div class="mt-7 flex flex-wrap gap-2">
+                    <a href="#stories" class="inline-flex rounded-full bg-brand-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-800">Read the stories</a>
+                    <a href="#videos" class="inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:ring-brand-700">Watch the videos</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured quote -->
+        <figure class="hero-in relative mt-14 overflow-hidden rounded-[2.5rem] bg-brand-950 p-8 text-white [animation-delay:.3s] sm:p-14 lg:mt-16">
+            <div class="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-teal-500/20 blur-3xl" aria-hidden="true"></div>
+            <svg class="pointer-events-none absolute -bottom-6 right-6 h-48 w-48 text-white/[.04]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.3 4.5 10 4.5 13.4c0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.4-3.3-3.2-3.3-.3 0-.7 0-.9.1.4-1.7 1.9-3.5 3.6-4.4L9.6 6zm8.5 0c-3.1 1.3-5.1 4-5.1 7.4 0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.4-3.3-3.2-3.3-.3 0-.7 0-.9.1.4-1.7 1.9-3.5 3.6-4.4L18.1 6z"/></svg>
+            <div class="relative grid gap-10 lg:grid-cols-12 lg:items-end">
+                <div class="lg:col-span-9">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Patient story</p>
+                    <blockquote class="mt-6 text-balance font-display text-2xl leading-[1.35] sm:text-4xl">“Novara Healthcare helped me understand what was going on in my head and after a month of treatment, I was grateful to be depression free and medication free for the first time in my life.”</blockquote>
+                    <figcaption class="mt-6 text-sm font-semibold text-white/60">Novara patient · Depression</figcaption>
+                </div>
+                <dl class="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 lg:col-span-3 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                    <div><dt class="text-xs text-white/50">Stories</dt><dd class="font-display text-3xl"><?= count($stories) ?></dd></div>
+                    <div><dt class="text-xs text-white/50">Video stories</dt><dd class="font-display text-3xl"><?= count($videos) ?></dd></div>
+                    <div><dt class="text-xs text-white/50">Conditions</dt><dd class="font-display text-3xl"><?= count($topics) ?></dd></div>
+                </dl>
+            </div>
+        </figure>
+    </div>
+</section>
+
+<!-- ===================== Reviews of the clinic ===================== -->
+<section class="bg-white py-20 lg:py-28" aria-labelledby="clinic-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <?php section_label('Reviews', 'From clients, providers & visitors'); ?>
+        <div class="mt-10 grid items-end gap-6 lg:grid-cols-12">
+            <h2 id="clinic-title" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl lg:col-span-7">Kind words about <em class="text-teal-600">our team.</em></h2>
+            <p class="reveal text-lg leading-relaxed text-slate-600 lg:col-span-5">From the people who’ve walked through our doors, as clients, as referring providers, and as guests at our grand opening.</p>
+        </div>
+        <ul class="mt-12 grid gap-5 md:grid-cols-2" data-stagger>
+            <?php foreach ($clinicReviews as $i => [$q, $who, $role]): $dark = $i === 0; ?>
+            <li class="reveal">
+                <figure class="flex h-full flex-col justify-between rounded-[2rem] p-8 sm:p-10 <?= $dark ? 'bg-brand-900 text-white' : 'bg-sand-50 text-brand-950 ring-1 ring-brand-900/5' ?>">
+                    <div>
+                        <?= $starsRow($dark ? 'text-teal-300' : 'text-amber-400') ?>
+                        <blockquote class="mt-6 font-display text-xl leading-[1.45] sm:text-2xl">“<?= e($q) ?>”</blockquote>
+                    </div>
+                    <figcaption class="mt-8 flex items-center gap-4 border-t pt-6 <?= $dark ? 'border-white/10' : 'border-brand-900/10' ?>">
+                        <span class="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold <?= $dark ? 'bg-teal-300 text-brand-950' : 'bg-white text-brand-800 ring-1 ring-brand-900/10' ?>"><?= e(str_replace('.', '', $who)) ?></span>
+                        <span><span class="block font-bold"><?= e($who) ?></span><span class="text-sm <?= $dark ? 'text-white/60' : 'text-slate-500' ?>"><?= e($role) ?></span></span>
+                    </figcaption>
+                </figure>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</section>
+
+<!-- ===================== Video stories ===================== -->
+<section id="videos" class="scroll-mt-24 relative overflow-hidden bg-brand-950 py-20 text-white lg:py-28" aria-labelledby="videos-title">
+    <div class="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-teal-500/15 blur-3xl" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <?php section_label('Video stories', 'Novara families', true); ?>
+        <div class="mt-10 grid items-end gap-6 lg:grid-cols-12">
+            <h2 id="videos-title" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:col-span-7">Hear it <em class="text-teal-300">from them.</em></h2>
+            <p class="reveal text-lg leading-relaxed text-brand-100/70 lg:col-span-5">Novara patients and families share their experiences with MeRT, in their own words.</p>
+        </div>
+        <ul class="mt-12 grid gap-6 md:grid-cols-3" data-stagger>
+            <?php foreach ($videos as [$id, $thumb, $tag, $t]): ?>
+            <li class="reveal">
+                <button type="button" data-yt-open="<?= e($id) ?>" data-title="<?= e($t) ?>" class="group block w-full text-left" aria-label="Play video: <?= e($t) ?>">
+                    <span class="relative block aspect-video overflow-hidden rounded-[1.5rem] bg-brand-900">
+                        <img src="<?= e($thumb) ?>" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true"><?= $play ?></span>
+                        <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-brand-900"><?= e($tag) ?></span>
+                    </span>
+                    <span class="mt-4 block font-display text-xl leading-snug group-hover:text-teal-300"><?= e($t) ?></span>
+                </button>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+        <a href="/video-resources/" class="reveal mt-10 inline-flex items-center gap-2 font-bold text-teal-300 hover:text-white">See all video resources <?= $arrow ?></a>
+    </div>
+</section>
+
+<!-- Video lightbox -->
+<dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Video">
+    <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
+</dialog>
+
+<!-- ===================== Stories by condition ===================== -->
+<section id="stories" class="scroll-mt-24 bg-sand-50 py-20 lg:py-28" aria-labelledby="stories-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <?php section_label('Patient stories', 'By condition'); ?>
+        <div class="mt-10 grid items-end gap-6 lg:grid-cols-12">
+            <h2 id="stories-title" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl lg:col-span-5">Moments that <em class="text-teal-600">changed everything.</em></h2>
+            <div class="reveal flex flex-wrap gap-2 lg:col-span-7 lg:justify-end" role="group" aria-label="Filter stories by condition">
+                <?php foreach (array_merge(['all' => ['All stories', null]], $topics) as $key => [$name]): $n = $key === 'all' ? count($stories) : count(array_filter($stories, fn($s) => in_array($key, $s[2]))); ?>
+                <button type="button" data-filter="<?= e($key) ?>" aria-pressed="<?= $key === 'all' ? 'true' : 'false' ?>" class="filter-btn inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:ring-brand-700">
+                    <?= e($name) ?> <span class="rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-700"><?= $n ?></span>
+                </button>
+                <?php endforeach; ?>
+            </div>
+        </div>
+
+        <ul class="mt-12 columns-1 gap-5 md:columns-2 lg:columns-3">
+            <?php foreach ($stories as [$q, $who, $tps]): ?>
+            <li class="story mb-5 break-inside-avoid" data-topics="<?= e(implode(' ', $tps)) ?>">
+                <figure class="rounded-[1.75rem] bg-white p-7 ring-1 ring-brand-900/5 transition hover:shadow-soft">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <svg class="h-7 w-7 text-teal-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.3 4.5 10 4.5 13.4c0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.4-3.3-3.2-3.3-.3 0-.7 0-.9.1.4-1.7 1.9-3.5 3.6-4.4L9.6 6zm8.5 0c-3.1 1.3-5.1 4-5.1 7.4 0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.4-3.3-3.2-3.3-.3 0-.7 0-.9.1.4-1.7 1.9-3.5 3.6-4.4L18.1 6z"/></svg>
+                        <span class="flex flex-wrap gap-1"><?php foreach ($tps as $t): ?><a href="<?= e($topics[$t][1]) ?>" class="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-bold text-teal-700 hover:bg-teal-100"><?= e($topics[$t][0]) ?></a><?php endforeach; ?></span>
+                    </div>
+                    <blockquote class="mt-5 font-display text-lg leading-[1.5] text-brand-950">“<?= e($q) ?>”</blockquote>
+                    <figcaption class="mt-5 text-sm font-semibold text-slate-500"><?= e($who) ?></figcaption>
+                </figure>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+        <p class="mt-6 text-xs leading-relaxed text-slate-500">Individual experiences. Some stories come from patients treated within the wider MeRT clinic network rather than at Novara. Results vary, and MeRT and TMS don’t work for everyone.</p>
+    </div>
+</section>
+
+<!-- ===================== Share your story ===================== -->
+<section class="bg-white py-20 lg:py-24" aria-labelledby="share-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="reveal grid gap-8 rounded-[2rem] bg-sand-50 p-8 ring-1 ring-brand-900/5 sm:p-12 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-8">
+                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">Share your experience</p>
+                <h2 id="share-title" class="mt-4 font-display text-3xl text-brand-950 sm:text-4xl">Been treated at Novara? <em class="text-teal-600">We’d love to hear from you.</em></h2>
+                <p class="mt-4 max-w-2xl leading-relaxed text-slate-600">Your story can give another family the courage to take the first step. Send us a note and our team will be in touch about sharing it.</p>
+            </div>
+            <div class="flex flex-col gap-3 lg:col-span-4">
+                <a href="mailto:<?= e($site['email']) ?>?subject=<?= rawurlencode('My Novara story') ?>" class="group inline-flex items-center justify-between gap-3 rounded-full bg-brand-700 py-2 pl-6 pr-2 font-bold text-white transition hover:bg-brand-800">
+                    Share your story
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><?= $arrow ?></span>
+                </a>
+                <a href="/faq/" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:ring-brand-700">Read our FAQs</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="bg-white px-3 pb-3 sm:px-5 sm:pb-5" aria-labelledby="cta-title">
+    <div class="relative isolate mx-auto grid max-w-[96rem] overflow-hidden rounded-[2.5rem] bg-brand-950 text-white lg:grid-cols-12">
+        <div class="pointer-events-none absolute -left-24 -top-24 -z-10 h-80 w-80 rounded-full bg-teal-500/20 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute bottom-0 left-1/3 -z-10 h-64 w-64 rounded-full bg-brand-600/30 blur-3xl" aria-hidden="true"></div>
+
+        <!-- Copy -->
+        <div class="px-6 py-14 sm:px-10 lg:col-span-7 lg:py-16 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
+            <p class="reveal flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">
+                <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-300 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-teal-300"></span></span>
+                Free consultation
+            </p>
+            <h2 id="cta-title" class="reveal mt-5 max-w-xl text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-5xl">Schedule an appointment with <em class="text-teal-300">Novara.</em></h2>
+            <p class="reveal mt-5 max-w-lg text-lg leading-relaxed text-brand-100/75">Partner with a team dedicated to renewing minds, reshaping lives, and restoring hope. Book a free consultation to see if MeRT or TMS could be part of your healing journey.</p>
+
+            <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="/contact/#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">
+                    Schedule a consultation now
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5 group-hover:bg-teal-500"><?= $arrow ?></span>
+                </a>
+                <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-3.5 font-semibold ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20">
+                    <svg class="h-4 w-4 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                    <?= e($site['phone']) ?>
+                </a>
+            </div>
+
+            <dl class="reveal mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-6 text-sm">
+                <div><dt class="text-white/45">Hours</dt><dd class="mt-1 font-semibold">Mon–Fri, 9–5</dd></div>
+                <div><dt class="text-white/45">Texas</dt><dd class="mt-1 font-semibold">Sugar Land</dd></div>
+                <div><dt class="text-white/45">Maryland</dt><dd class="mt-1 font-semibold">Gambrills</dd></div>
+            </dl>
+            <p class="mt-6 text-xs text-white/40">In crisis? Call or text <a href="tel:988" class="font-bold text-white/75 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7).</p>
+        </div>
+
+        <!-- Photo, fading into the navy -->
+        <div class="relative hidden lg:col-span-5 lg:block">
+            <img src="/assets/img/apollo/apollo-clinician-consult-800.jpg" srcset="/assets/img/apollo/apollo-clinician-consult-800.jpg 800w, /assets/img/apollo/apollo-clinician-consult.jpg 1600w" sizes="40vw"
+                 alt="Clinician talking with a patient seated in the Apollo TMS chair" width="1600" height="1067" loading="lazy" decoding="async"
+                 class="absolute inset-0 h-full w-full object-cover object-[30%_center]">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/30 to-transparent" aria-hidden="true"></div>
+            <div class="absolute bottom-8 right-8 flex items-center gap-3 rounded-full bg-white/90 py-2 pl-2 pr-4 text-sm font-semibold text-brand-950 shadow-lg backdrop-blur">
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-300"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></span>
+                No pressure, no commitment
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ===================== Footer ===================== -->
+<footer class="relative overflow-hidden bg-sand-50 pt-14 text-slate-600">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="grid gap-12 border-b border-brand-900/10 pb-14 md:grid-cols-2 lg:grid-cols-12">
+            <div class="lg:col-span-4">
+                <a href="/" class="inline-block" aria-label="Novara Healthcare home">
+                    <img src="<?= e($site['logo']) ?>" alt="Novara Healthcare" width="300" height="233" loading="lazy" class="h-20 w-auto">
+                </a>
+                <p class="mt-6 max-w-xs leading-relaxed">Empowering minds, reshaping lives. Personalized MeRT and TMS therapy in Houston &amp; Sugar Land, TX and the Washington DC Metro.</p>
+                <div class="mt-6 flex gap-2">
+                    <?php foreach ([
+                        ['Facebook', 'https://www.facebook.com/people/Novara-Health-Care-Brain-Treatment-Center/61570570193895/', '<path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21h2.9z" fill="currentColor"/>'],
+                        ['Instagram', 'https://www.instagram.com/novarahealthcare/', '<rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>'],
+                        ['YouTube', 'https://www.youtube.com/channel/UCRsvjw4q4qIRSTEjH_bNqHg', '<path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2 26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15V9l5.2 3L10 15z" fill="currentColor"/>'],
+                    ] as [$n, $h, $svg]): ?>
+                    <a href="<?= e($h) ?>" target="_blank" rel="noopener" aria-label="<?= $n ?>" class="flex h-11 w-11 items-center justify-center rounded-full text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white hover:ring-brand-700"><svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true"><?= $svg ?></svg></a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <nav aria-label="Treatments" class="lg:col-span-2 lg:col-start-6">
+                <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Treatments</h2>
+                <ul class="mt-5 space-y-3 font-medium text-brand-950">
+                    <li><span class="">MeRT Therapy</span></li>
+                    <li><span class="">TMS Therapy</span></li>
+                    <li><span class="">Autism Therapy</span></li>
+                    <li><span class="">Depression Therapy</span></li>
+                    <li><span class="">PTSD Treatment</span></li>
+                </ul>
+            </nav>
+            <nav aria-label="Quick links" class="lg:col-span-2">
+                <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Novara</h2>
+                <ul class="mt-5 space-y-3 font-medium text-brand-950">
+                    <li><a class="hover:text-teal-600" href="/about/">About us</a></li>
+                    <li><span class="">Research</span></li>
+                    <li><span class="">Video resources</span></li>
+                    <li><span class="">Events &amp; specials</span></li>
+                    <li><a class="hover:text-teal-600" href="/contact/">Contact us</a></li>
+                    <li><span class="">Referral form</span></li>
+                </ul>
+            </nav>
+            <div class="lg:col-span-3">
+                <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Visit</h2>
+                <address class="mt-5 space-y-4 not-italic text-brand-950">
+                    <p>5501 Cabrera Dr Suite 503<br>Sugar Land, TX 77479</p>
+                    <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
+                    <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
+                </address>
+                <span class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10">Apply for CareCredit</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
+            <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
+            <ul class="flex gap-6">
+                <li><a class="hover:text-brand-900" href="/disclaimer/">Disclaimer</a></li>
+                <li><a class="hover:text-brand-900" href="/privacy/">Privacy</a></li>
+                <li><a class="hover:text-brand-900" href="/terms/">Terms</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="pointer-events-none select-none text-center font-display text-[24vw] font-normal leading-[.72] tracking-[-0.04em] text-brand-900/[.06]" aria-hidden="true">Novara</p>
+</footer>
+
+<!-- Mobile sticky CTA -->
+<div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-brand-100 bg-white/95 p-3 backdrop-blur sm:hidden">
+    <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call Now</a>
+    <a href="/contact/#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Free Consultation</a>
+</div>
+<div class="h-20 sm:hidden" aria-hidden="true"></div>
+
+<script>
+    // Mobile menu
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }));
+
+    // Reveal on scroll (children of [data-stagger] enter one after another)
+    document.querySelectorAll('[data-stagger]').forEach(group => {
+        group.querySelectorAll(':scope > .reveal, :scope > li > .reveal').forEach((el, i) => {
+            if (!el.style.transitionDelay) el.style.transitionDelay = (i * 110) + 'ms';
+        });
+    });
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    // Stories: filter by condition
+    const sBtns = document.querySelectorAll('.filter-btn');
+    sBtns.forEach(b => b.addEventListener('click', () => {
+        sBtns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        document.querySelectorAll('.story').forEach(li => li.hidden = b.dataset.filter !== 'all' && !li.dataset.topics.split(' ').includes(b.dataset.filter));
+    }));
+
+    // Video lightbox (player loads only on click)
+    const ytDialog = document.getElementById('yt-dialog');
+    const slot = document.getElementById('yt-dialog-slot');
+    const closeVideo = () => { ytDialog.close(); slot.innerHTML = ''; };
+    document.querySelectorAll('[data-yt-open]').forEach(b => b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.ytOpen + '?autoplay=1&rel=0';
+        f.title = b.dataset.title;
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        f.className = 'absolute inset-0 h-full w-full';
+        slot.innerHTML = ''; slot.appendChild(f);
+        ytDialog.showModal();
+    }));
+    document.getElementById('yt-dialog-close').addEventListener('click', closeVideo);
+    ytDialog.addEventListener('click', e => { if (e.target === ytDialog) closeVideo(); });
+    ytDialog.addEventListener('cancel', () => { slot.innerHTML = ''; });
+</script>
+<?php include __DIR__ . '/partials/booking.php'; ?>
+</body>
+</html>

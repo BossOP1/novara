@@ -85,7 +85,7 @@ $c = [
         ['Should I see a doctor first?', 'Yes. New or worsening memory problems should be evaluated by a physician or neurologist, since causes like depression, sleep problems, thyroid issues, vitamin deficiencies or medication side effects can be treated.'],
         ['Can my loved one keep taking their medications?', 'Yes. MeRT is designed to work alongside existing care. Never stop or change medication without the prescribing provider.'],
         ['Does it hurt? Are there side effects?', 'MeRT is non-invasive and drug-free, with no sedation. Most people feel a light tapping on the head. The most commonly reported side effect is a mild headache at the stimulation site. Certain implants or metal in the head may affect eligibility, and everyone is screened for safety first.'],
-        ['Is it covered by insurance?', 'Insurance generally does not cover MeRT for memory loss or cognitive decline. We accept HSA, CareCredit, and credit and debit cards, and can talk through costs at your free consultation.'],
+        ['Is it covered by insurance?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
     ],
     'cta' => ['Let’s talk about <em class="text-teal-300">what’s possible.</em>', 'Talk to our team in Sugar Land or Gambrills about MeRT for memory loss and cognitive decline. Bring a family member, bring your questions. No pressure, no commitment.'],
 ];

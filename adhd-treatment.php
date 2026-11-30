@@ -85,7 +85,7 @@ $c = [
         ['Is it safe for children? Does it hurt?', 'MeRT is non-invasive and drug-free, with no sedation. Most people feel a light tapping on the head. The most commonly reported side effect is a mild headache at the stimulation site; restlessness or agitation can also occur. Everyone is screened for safety first.'],
         ['Can MeRT help with ADHD and autism together?', 'Many children have both. Because MeRT is personalized to the whole qEEG brain map, your clinician will consider all of your child’s symptoms. See our autism page for more.'],
         ['How long does treatment take?', 'Sessions take place five days a week over several weeks. A follow-up qEEG helps track progress, and your clinician will review results with you before recommending next steps.'],
-        ['Is it covered by insurance?', 'Insurance generally does not cover MeRT for ADHD. We accept HSA, CareCredit, and credit and debit cards, and can talk through costs at your free consultation.'],
+        ['Is it covered by insurance?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
     ],
     'cta' => ['Take the first step toward <em class="text-teal-300">calmer, more focused days.</em>', 'Talk to our team in Sugar Land or Gambrills about MeRT for ADHD. We’ll answer your questions about timing and cost, with no pressure and no commitment.'],
 ];

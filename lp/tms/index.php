@@ -20,7 +20,7 @@ $faqs = [
     ['Does it hurt? Are there side effects?', 'You stay awake and seated. Most people feel a gentle tapping on the scalp. The most commonly reported side effect is a mild headache at the treatment site that usually passes within a few hours. Serious side effects such as seizures are very rare.'],
     ['How long does treatment take?', 'Each session lasts about 20–40 minutes. Patients typically come in five days a week for several weeks. Your clinician confirms the exact schedule.'],
     ['Is TMS right for me?', 'That’s decided by our clinical team after an assessment. TMS isn’t suitable for everyone, for example people with certain implants or metal in or near the head. The free call is the first step to finding out.'],
-    ['Is insurance accepted?', 'Coverage depends on your plan and isn’t guaranteed. Our team can help check your benefits before you start. We accept HSA, CareCredit, and credit and debit cards.'],
+    ['Is insurance accepted?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
     ['What about MeRT?', 'Novara also offers MeRT, which personalizes magnetic stimulation using a qEEG brain map. MeRT is not FDA-cleared, and results vary. Ask us about it on your call.'],
 ];
 

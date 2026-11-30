@@ -67,21 +67,17 @@ $nav = [
     ['Resources', null, [
         ['Research', '/research/'],
         ['Video Resources', '/video-resources/'],
-        ['Reviews', '/#reviews'],
+        ['Reviews', '/reviews/'],
         ['FAQ', '/faq/'],
         ['Events & Specials', '/events-specials/'],
-        ['Apply for CareCredit', 'https://www.carecredit.com/apply/'],
         ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
-    ['Contact Us', null, [
-        ['Contact', '/contact/'],
-        ['Referral Form', 'https://novarahc.com/https-novarahc-com-contact/referral/'],
-        ['Houston / Sugar Land, TX', '/locations/houston-sugar-land-tx/'],
-        ['Washington DC Metro', '/locations/washington-dc-metro/'],
-    ]],
+    ['Contact', '/contact/', []],
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
-        ['Treatment Portal', 'https://mymert.health/'],
+        ['MeRT Portal', 'https://mymert.health/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -253,7 +249,7 @@ $schema = [
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="is-solid fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -263,13 +259,13 @@ $schema = [
         <ul class="hidden items-center text-[14px] font-semibold xl:flex">
             <?php foreach ($nav as $n => [$label, $href, $items]): $alignRight = $n >= count($nav) - 2; ?>
             <?php if (!$items): ?>
-            <li><a href="<?= e($href) ?>" class="nav-link flex items-center whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Contact Us' ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
+            <li><a href="<?= e($href) ?>" class="nav-link flex items-center whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Contact' ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
             <?php continue; endif; ?>
 <li class="group relative">
-                <?php if ($href): ?>
-                <a href="<?= e($href) ?>" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Contact Us' ? ' aria-current="page"' : '' ?>><?= e($label) ?><?= $chev ?></a>
+                <?php if ($href && $navLive($href)): ?>
+                <a href="<?= e($href) ?>" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Contact' ? ' aria-current="page"' : '' ?>><?= e($label) ?><?= $chev ?></a>
                 <?php else: ?>
-                <button type="button" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Contact Us' ? ' aria-current="page"' : '' ?> aria-haspopup="true"><?= e($label) ?><?= $chev ?></button>
+                <button type="button" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Contact' ? ' aria-current="page"' : '' ?> aria-haspopup="true"><?= e($label) ?><?= $chev ?></button>
                 <?php endif; ?>
                 <?php
                 /* Dropdown panel: icon + one-line description per item; Conditions is a 2-column grid. */
@@ -308,7 +304,7 @@ $schema = [
                         '/healthcare-services/memory-cognitive-decline-treatment/' => ['Memory loss, MCI and early dementia', ''],
                         '/research/' => ['Studies and articles, every source linked', 'book'],
                         '/video-resources/' => ['Patient stories and explainers', 'play'],
-                        '/#reviews' => ['What patients and families say', 'star'],
+                        '/reviews/' => ['What patients and families say', 'star'],
                         '/faq/' => ['Answers about MeRT and TMS', 'help'],
                         '/events-specials/' => ['Open houses, webinars and offers', 'cal'],
                         'https://www.carecredit.com/apply/' => ['Flexible healthcare financing', 'card'],
@@ -319,24 +315,27 @@ $schema = [
                         '/locations/washington-dc-metro/' => ['2401 Brandermill Blvd, Gambrills', 'pin'],
                         'https://novarahealthcare.clientsecure.me/' => ['Forms, appointments and messages', 'lock'],
                         'https://mymert.health/' => ['Your MeRT treatment portal', 'lock'],
+                        'https://www.carecredit.com/go/527JCK/' => ['Financing for the Sugar Land clinic', 'card'],
+                        'https://www.carecredit.com/go/586HNV/' => ['Financing for the Gambrills clinic', 'card'],
                     ];
                 }
                 $isGrid  = $label === 'Conditions';
-                $isWide  = count($items) >= 4;
-                $panelW  = $isGrid ? 'w-[40rem]' : ($isWide ? 'w-[36rem]' : 'w-[23rem]');
+                $isWide  = count($items) >= 4 && $label !== 'Log In';
+                $panelW  = $isGrid ? 'w-[40rem]' : ($isWide ? 'w-[36rem]' : 'w-[24rem]');
                 $footer  = [
                     'Treatments' => ['Not sure which is right for you?', 'Book a free consultation', '/contact/#consult'],
-                    'Conditions' => ['Don’t see your condition?', 'Explore all treatments', '/healthcare-services/'],
+                    'Conditions' => ['Not sure where to start?', 'Talk to our team', '/contact/'],
                     'Resources'  => ['Have a question?', 'Talk to our team', '/contact/'],
                     'Contact Us' => ['New Patient Coordinator', $site['phone'], 'tel:' . $site['phone_raw']],
                 ][$label] ?? null;
+                if ($footer && !$navLive($footer[2])) $footer = null;
                 ?>
                 <div class="invisible absolute top-full translate-y-2 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 <?= $panelW ?> <?= $alignRight ? 'right-0' : 'left-1/2 -translate-x-1/2' ?>">
                     <div class="overflow-hidden rounded-[1.75rem] bg-white text-brand-950 shadow-[0_30px_70px_-20px_rgba(6,26,53,.35)] ring-1 ring-brand-900/5">
                         <ul class="p-2.5 <?= $isGrid ? 'columns-2 gap-1 [&>li]:break-inside-avoid' : ($isWide ? 'grid grid-cols-2 gap-1' : 'grid gap-1') ?>">
                             <?php foreach ($items as $item): [$t, $h] = $item; $kids = $item[2] ?? []; [$desc, $ico] = $navMeta[$h] ?? ['', '']; $ext = str_contains(link_attrs($h), '_blank'); ?>
                             <li>
-                                <a <?= link_attrs($h) ?> class="group/item flex items-start gap-3.5 rounded-2xl px-3.5 py-3 transition hover:bg-sand-50">
+                                <<?= $navLive($h) ? 'a ' . link_attrs($h) : 'span aria-disabled="true"' ?> class="group/item flex items-start gap-3.5 rounded-2xl px-3.5 py-3 transition <?= $navLive($h) ? 'hover:bg-sand-50' : 'pointer-events-none' ?>">
                                     <?php if ($ico): ?>
                                     <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100 transition group-hover/item:bg-brand-700 group-hover/item:text-white group-hover/item:ring-brand-700"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="<?= $navIcon[$ico] ?>"/></svg></span>
                                     <?php else: ?>
@@ -346,11 +345,11 @@ $schema = [
                                         <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
-                                </a>
+                                </<?= $navLive($h) ? 'a' : 'span' ?>>
                                 <?php if ($kids): ?>
                                 <ul class="-mt-1 mb-1 ml-[2.15rem] flex flex-wrap gap-1.5 pb-1">
                                     <?php foreach ($kids as [$kt, $kh]): if ($kh === $h) continue; ?>
-                                    <li><a <?= link_attrs($kh) ?> class="inline-flex rounded-full bg-sand-50 px-3 py-1 text-xs font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white hover:ring-brand-700"><?= e($kt) ?></a></li>
+                                    <li><?php if ($navLive($kh)): ?><a <?= link_attrs($kh) ?> class="inline-flex rounded-full bg-sand-50 px-3 py-1 text-xs font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white hover:ring-brand-700"><?= e($kt) ?></a><?php else: ?><span class="inline-flex rounded-full bg-sand-50 px-3 py-1 text-xs font-bold text-brand-800 ring-1 ring-brand-900/10"><?= e($kt) ?></span><?php endif; ?></li>
                                     <?php endforeach; ?>
                                 </ul>
                                 <?php endif; ?>
@@ -397,11 +396,11 @@ $schema = [
                     </summary>
                     <ul class="mb-2 ml-4 border-l border-brand-100 pl-2 text-[15px] font-medium text-slate-600">
                         <?php foreach ($items as $item): [$t, $h] = $item; $kids = $item[2] ?? []; ?>
-                        <li><a class="block rounded-xl px-4 py-2.5 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($h) ?>><?= e($t) ?></a>
+                        <li><?php if ($navLive($h)): ?><a class="block rounded-xl px-4 py-2.5 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($h) ?>><?= e($t) ?></a><?php else: ?><span class="block px-4 py-2.5"><?= e($t) ?></span><?php endif; ?>
                             <?php if ($kids): ?>
                             <ul class="mb-1 ml-4 border-l border-brand-100 pl-2 text-[14px]">
                                 <?php foreach ($kids as [$kt, $kh]): ?>
-                                <li><a class="block rounded-xl px-4 py-2 text-slate-500 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($kh) ?>><?= e($kt) ?></a></li>
+                                <li><?php if ($navLive($kh)): ?><a class="block rounded-xl px-4 py-2 text-slate-500 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($kh) ?>><?= e($kt) ?></a><?php else: ?><span class="block px-4 py-2 text-slate-500"><?= e($kt) ?></span><?php endif; ?></li>
                                 <?php endforeach; ?>
                             </ul>
                             <?php endif; ?>
@@ -709,6 +708,38 @@ $schema = [
     </div>
 </section>
 
+<!-- ===================== Insurance + online booking ===================== -->
+<section id="book" class="scroll-mt-24 bg-white py-20 lg:py-24" aria-labelledby="ins-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="grid gap-5 lg:grid-cols-12">
+            <div class="reveal rounded-[2rem] bg-sand-50 p-8 ring-1 ring-brand-900/5 sm:p-10 lg:col-span-7">
+                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">Insurance we accept</p>
+                <h2 id="ins-title" class="mt-4 font-display text-3xl text-brand-950 sm:text-4xl">Accepted at our <em class="text-teal-600"><?= e($loc['short']) ?> clinic.</em></h2>
+                <ul class="mt-7 flex flex-wrap gap-2">
+                    <?php foreach ($loc['insurance'] as $plan): ?>
+                    <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-brand-900 ring-1 ring-brand-900/10"><svg class="h-4 w-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><?= e($plan) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+                <p class="mt-6 leading-relaxed text-slate-600">Coverage depends on your plan, your condition and the treatment. Our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.</p>
+                <a href="<?= e($loc['carecredit']) ?>" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">Apply for CareCredit ↗</a>
+            </div>
+            <div class="reveal flex flex-col rounded-[2rem] bg-brand-950 p-8 text-white sm:p-10 lg:col-span-5">
+                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Book online</p>
+                <h2 class="mt-4 font-display text-3xl sm:text-4xl">Schedule a <em class="text-teal-300">free consultation.</em></h2>
+                <p class="mt-3 leading-relaxed text-brand-100/70">Pick a time that suits you at our <?= e($loc['city']) ?> clinic.</p>
+                <div class="mt-auto grid gap-3 pt-8">
+                    <?php foreach ($loc['book'] as $i => [$label, $url]): ?>
+                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="group flex items-center justify-between gap-3 rounded-full py-2 pl-6 pr-2 font-bold transition <?= $i === 0 ? 'bg-white text-brand-950 hover:bg-teal-100' : 'bg-white/10 ring-1 ring-white/25 hover:bg-white/20' ?>">
+                        Book a <?= e($label) ?>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full <?= $i === 0 ? 'bg-brand-700 text-white' : 'bg-white/15' ?> transition group-hover:translate-x-0.5"><?= $arrow ?></span>
+                    </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ===================== FAQ ===================== -->
 <section class="bg-white pb-20 lg:pb-28" aria-labelledby="faq-title">
     <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
@@ -822,22 +853,22 @@ $schema = [
             <nav aria-label="Treatments" class="lg:col-span-2 lg:col-start-6">
                 <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Treatments</h2>
                 <ul class="mt-5 space-y-3 font-medium text-brand-950">
-                    <li><a class="hover:text-teal-600" href="/healthcare-services/magnetic-eresonance-therapy/">MeRT Therapy</a></li>
-                    <li><a class="hover:text-teal-600" href="/healthcare-services/tms-therapy/">TMS Therapy</a></li>
-                    <li><a class="hover:text-teal-600" href="/healthcare-services/autism-therapy/">Autism Therapy</a></li>
-                    <li><a class="hover:text-teal-600" href="/healthcare-services/depression-therapy/">Depression Therapy</a></li>
-                    <li><a class="hover:text-teal-600" href="/healthcare-services/ptsd-treatment-with-mert/">PTSD Treatment</a></li>
+                    <li><span class="">MeRT Therapy</span></li>
+                    <li><span class="">TMS Therapy</span></li>
+                    <li><span class="">Autism Therapy</span></li>
+                    <li><span class="">Depression Therapy</span></li>
+                    <li><span class="">PTSD Treatment</span></li>
                 </ul>
             </nav>
             <nav aria-label="Quick links" class="lg:col-span-2">
                 <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Novara</h2>
                 <ul class="mt-5 space-y-3 font-medium text-brand-950">
                     <li><a class="hover:text-teal-600" href="/about/">About us</a></li>
-                    <li><a class="hover:text-teal-600" href="/research/">Research</a></li>
-                    <li><a class="hover:text-teal-600" href="/video-resources/">Video resources</a></li>
-                    <li><a class="hover:text-teal-600" href="/events-specials/">Events &amp; specials</a></li>
+                    <li><span class="">Research</span></li>
+                    <li><span class="">Video resources</span></li>
+                    <li><span class="">Events &amp; specials</span></li>
                     <li><a class="hover:text-teal-600" href="/contact/">Contact us</a></li>
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/https-novarahc-com-contact/referral/">Referral form</a></li>
+                    <li><span class="">Referral form</span></li>
                 </ul>
             </nav>
             <div class="lg:col-span-3">
@@ -847,16 +878,16 @@ $schema = [
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:ring-brand-700">Apply for CareCredit ↗</a>
+                <span class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10">Apply for CareCredit</span>
             </div>
         </div>
 
         <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
             <ul class="flex gap-6">
-                <li><a class="hover:text-brand-900" href="https://novarahc.com/disclaimer/">Disclaimer</a></li>
-                <li><a class="hover:text-brand-900" href="https://novarahc.com/privacy/">Privacy</a></li>
-                <li><a class="hover:text-brand-900" href="https://novarahc.com/terms/">Terms</a></li>
+                <li><a class="hover:text-brand-900" href="/disclaimer/">Disclaimer</a></li>
+                <li><a class="hover:text-brand-900" href="/privacy/">Privacy</a></li>
+                <li><a class="hover:text-brand-900" href="/terms/">Terms</a></li>
             </ul>
         </div>
     </div>
@@ -909,5 +940,6 @@ $schema = [
         pd.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
     }
 </script>
+<?php include __DIR__ . '/booking.php'; ?>
 </body>
 </html>
