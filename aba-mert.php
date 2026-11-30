@@ -61,24 +61,27 @@ $nav = [
             ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
             ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
         ]],
+        ['ADHD', '/healthcare-services/adhd-treatment/'],
         ['Anxiety', '/healthcare-services/anxiety-treatment/'],
+        ['OCD', '/healthcare-services/ocd-treatment/'],
         ['Traumatic Brain Injury', '/healthcare-services/traumatic-brain-injury-treatment/'],
         ['Sleep Disorders', '/healthcare-services/sleep-disorders-treatment/'],
+        ['Memory & Cognitive Decline', '/healthcare-services/memory-cognitive-decline-treatment/'],
     ]],
     ['Resources', null, [
-        ['Research', 'https://novarahc.com/research/'],
-        ['Video Resources', 'https://novarahc.com/video-resources/'],
+        ['Research', '/research/'],
+        ['Video Resources', '/video-resources/'],
         ['Reviews', '/#reviews'],
-        ['FAQ', 'https://novarahc.com/faq/'],
-        ['Events & Specials', 'https://novarahc.com/events-specials/'],
+        ['FAQ', '/faq/'],
+        ['Events & Specials', '/events-specials/'],
         ['Apply for CareCredit', 'https://www.carecredit.com/apply/'],
-        ['Lodging & Attractions in Sugar Land Texas', 'https://novarahc.com/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
+        ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
     ['Contact Us', null, [
-        ['Contact', 'https://novarahc.com/https-novarahc-com-contact/'],
+        ['Contact', '/contact/'],
         ['Referral Form', 'https://novarahc.com/https-novarahc-com-contact/referral/'],
-        ['Houston / Sugar Land, TX', 'https://novarahc.com/locations/houston-sugar-land-tx/'],
-        ['Washington DC Metro', 'https://novarahc.com/locations/washington-dc-metro/'],
+        ['Houston / Sugar Land, TX', '/locations/houston-sugar-land-tx/'],
+        ['Washington DC Metro', '/locations/washington-dc-metro/'],
     ]],
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
@@ -304,25 +307,99 @@ $schema = [
                 <?php else: ?>
                 <button type="button" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Conditions' ? ' aria-current="page"' : '' ?> aria-haspopup="true"><?= e($label) ?><?= $chev ?></button>
                 <?php endif; ?>
-                <div class="invisible absolute top-full w-72 translate-y-2 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 <?= $alignRight ? 'right-0' : 'left-1/2 -translate-x-1/2' ?>">
-                    <ul class="rounded-3xl bg-white p-2 text-[15px] text-brand-950 shadow-soft ring-1 ring-brand-900/5">
-                        <?php foreach ($items as $item): [$t, $h] = $item; $kids = $item[2] ?? []; ?>
-                        <?php if ($kids): ?>
-                        <li class="group/sub relative">
-                            <a class="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold transition hover:bg-brand-50 hover:text-brand-700 group-hover/sub:bg-brand-50 group-hover/sub:text-brand-700" <?= link_attrs($h) ?> aria-haspopup="true"><?= e($t) ?><svg class="h-4 w-4 text-slate-400 transition group-hover/sub:translate-x-0.5 group-hover/sub:text-brand-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.17 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></a>
-                            <div class="invisible absolute left-full top-0 w-64 -translate-x-1 pl-3 opacity-0 transition duration-200 group-focus-within/sub:visible group-focus-within/sub:translate-x-0 group-focus-within/sub:opacity-100 group-hover/sub:visible group-hover/sub:translate-x-0 group-hover/sub:opacity-100">
-                                <ul class="rounded-3xl bg-white p-2 text-[15px] text-brand-950 shadow-soft ring-1 ring-brand-900/5">
-                                    <?php foreach ($kids as [$kt, $kh]): ?>
-                                    <li><a class="block rounded-2xl px-4 py-3 font-semibold transition hover:bg-brand-50 hover:text-brand-700" <?= link_attrs($kh) ?>><?= e($kt) ?></a></li>
+                <?php
+                /* Dropdown panel: icon + one-line description per item; Conditions is a 2-column grid. */
+                if (!isset($navMeta)) {
+                    $navIcon = [
+                        'bolt'   => 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z',
+                        'wave'   => 'M2.25 12h3l2.25-6 4.5 12 3-9 2.25 3h4.5',
+                        'puzzle' => 'M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 01-.657.643 48.39 48.39 0 01-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 01-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 00-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 01-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 00.657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 01-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 005.427-.63 48.05 48.05 0 00.582-4.717.532.532 0 00-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 00.658-.663 48.422 48.422 0 00-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 01-.61-.58v0z',
+                        'spark'  => 'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z',
+                        'book'   => 'M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25',
+                        'play'   => 'M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z',
+                        'star'   => 'M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z',
+                        'help'   => 'M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z',
+                        'cal'    => 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5',
+                        'card'   => 'M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z',
+                        'home'   => 'M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25',
+                        'chat'   => 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 011.037-.443 48.282 48.282 0 005.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z',
+                        'clip'   => 'M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z',
+                        'pin'    => 'M15 10.5a3 3 0 11-6 0 3 3 0 016 0z M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z',
+                        'lock'   => 'M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z',
+                    ];
+                    $navMeta = [
+                        '/healthcare-services/tms-therapy/' => ['FDA-cleared treatment for depression', 'bolt'],
+                        '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
+                        '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
+                        '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
+                        '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
+                        '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
+                        '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
+                        '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
+                        '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
+                        '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
+                        '/healthcare-services/memory-cognitive-decline-treatment/' => ['Memory loss, MCI and early dementia', ''],
+                        '/research/' => ['Studies and articles, every source linked', 'book'],
+                        '/video-resources/' => ['Patient stories and explainers', 'play'],
+                        '/#reviews' => ['What patients and families say', 'star'],
+                        '/faq/' => ['Answers about MeRT and TMS', 'help'],
+                        '/events-specials/' => ['Open houses, webinars and offers', 'cal'],
+                        'https://www.carecredit.com/apply/' => ['Flexible healthcare financing', 'card'],
+                        '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/' => ['Hotels and things to do nearby', 'home'],
+                        '/contact/' => ['Call, email or send a message', 'chat'],
+                        'https://novarahc.com/https-novarahc-com-contact/referral/' => ['For physicians and care teams', 'clip'],
+                        '/locations/houston-sugar-land-tx/' => ['5501 Cabrera Dr, Sugar Land', 'pin'],
+                        '/locations/washington-dc-metro/' => ['2401 Brandermill Blvd, Gambrills', 'pin'],
+                        'https://novarahealthcare.clientsecure.me/' => ['Forms, appointments and messages', 'lock'],
+                        'https://mymert.health/' => ['Your MeRT treatment portal', 'lock'],
+                    ];
+                }
+                $isGrid  = $label === 'Conditions';
+                $isWide  = count($items) >= 4;
+                $panelW  = $isGrid ? 'w-[40rem]' : ($isWide ? 'w-[36rem]' : 'w-[23rem]');
+                $footer  = [
+                    'Treatments' => ['Not sure which is right for you?', 'Book a free consultation', '/contact/#consult'],
+                    'Conditions' => ['Don’t see your condition?', 'Explore all treatments', '/healthcare-services/'],
+                    'Resources'  => ['Have a question?', 'Talk to our team', '/contact/'],
+                    'Contact Us' => ['New Patient Coordinator', $site['phone'], 'tel:' . $site['phone_raw']],
+                ][$label] ?? null;
+                ?>
+                <div class="invisible absolute top-full translate-y-2 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 <?= $panelW ?> <?= $alignRight ? 'right-0' : 'left-1/2 -translate-x-1/2' ?>">
+                    <div class="overflow-hidden rounded-[1.75rem] bg-white text-brand-950 shadow-[0_30px_70px_-20px_rgba(6,26,53,.35)] ring-1 ring-brand-900/5">
+                        <ul class="p-2.5 <?= $isGrid ? 'columns-2 gap-1 [&>li]:break-inside-avoid' : ($isWide ? 'grid grid-cols-2 gap-1' : 'grid gap-1') ?>">
+                            <?php foreach ($items as $item): [$t, $h] = $item; $kids = $item[2] ?? []; [$desc, $ico] = $navMeta[$h] ?? ['', '']; $ext = str_contains(link_attrs($h), '_blank'); ?>
+                            <li>
+                                <a <?= link_attrs($h) ?> class="group/item flex items-start gap-3.5 rounded-2xl px-3.5 py-3 transition hover:bg-sand-50">
+                                    <?php if ($ico): ?>
+                                    <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100 transition group-hover/item:bg-brand-700 group-hover/item:text-white group-hover/item:ring-brand-700"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="<?= $navIcon[$ico] ?>"/></svg></span>
+                                    <?php else: ?>
+                                    <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
+                                    <?php endif; ?>
+                                    <span class="min-w-0">
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
+                                    </span>
+                                </a>
+                                <?php if ($kids): ?>
+                                <ul class="-mt-1 mb-1 ml-[2.15rem] flex flex-wrap gap-1.5 pb-1">
+                                    <?php foreach ($kids as [$kt, $kh]): if ($kh === $h) continue; ?>
+                                    <li><a <?= link_attrs($kh) ?> class="inline-flex rounded-full bg-sand-50 px-3 py-1 text-xs font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white hover:ring-brand-700"><?= e($kt) ?></a></li>
                                     <?php endforeach; ?>
                                 </ul>
-                            </div>
-                        </li>
-                        <?php else: ?>
-                        <li><a class="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold transition hover:bg-brand-50 hover:text-brand-700" <?= link_attrs($h) ?>><?= e($t) ?><?php if (str_contains(link_attrs($h), '_blank')): ?><span class="text-xs text-slate-400" aria-hidden="true">↗</span><?php endif; ?></a></li>
+                                <?php endif; ?>
+                            </li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <?php if ($footer): ?>
+                        <a href="<?= e($footer[2]) ?>" class="group/foot flex items-center justify-between gap-4 border-t border-brand-900/5 bg-sand-50 px-6 py-4 text-sm transition hover:bg-teal-50">
+                            <span class="text-slate-500"><?= e($footer[0]) ?></span>
+                            <span class="inline-flex items-center gap-2 font-bold text-brand-700"><?= e($footer[1]) ?> <span class="transition group-hover/foot:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span></span>
+                        </a>
                         <?php endif; ?>
-                        <?php endforeach; ?>
-                    </ul>
+                    </div>
                 </div>
             </li>
             <?php endforeach; ?>
@@ -770,9 +847,10 @@ $schema = [
                 <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Novara</h2>
                 <ul class="mt-5 space-y-3 font-medium text-brand-950">
                     <li><a class="hover:text-teal-600" href="/about/">About us</a></li>
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/research/">Research</a></li>
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/video-resources/">Video resources</a></li>
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/events-specials/">Events &amp; specials</a></li>
+                    <li><a class="hover:text-teal-600" href="/research/">Research</a></li>
+                    <li><a class="hover:text-teal-600" href="/video-resources/">Video resources</a></li>
+                    <li><a class="hover:text-teal-600" href="/events-specials/">Events &amp; specials</a></li>
+                    <li><a class="hover:text-teal-600" href="/contact/">Contact us</a></li>
                     <li><a class="hover:text-teal-600" href="https://novarahc.com/https-novarahc-com-contact/referral/">Referral form</a></li>
                 </ul>
             </nav>
