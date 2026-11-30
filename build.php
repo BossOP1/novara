@@ -44,6 +44,19 @@ mkdir($dist, 0755, true);
 /* ---------- Render pages ---------- */
 $pages = [
     'index.php'                   => 'index.html',
+    'about.php'                   => 'about/index.html',
+    'healthcare-services.php'     => 'healthcare-services/index.html',
+    'tms-therapy.php'             => 'healthcare-services/tms-therapy/index.html',
+    'mert-therapy.php'            => 'healthcare-services/magnetic-eresonance-therapy/index.html',
+    'depression-therapy.php'      => 'healthcare-services/depression-therapy/index.html',
+    'ptsd-therapy.php'            => 'healthcare-services/ptsd-treatment-with-mert/index.html',
+    'anxiety-treatment.php'       => 'healthcare-services/anxiety-treatment/index.html',
+    'tbi-treatment.php'           => 'healthcare-services/traumatic-brain-injury-treatment/index.html',
+    'sleep-treatment.php'         => 'healthcare-services/sleep-disorders-treatment/index.html',
+    'ppd-treatment.php'           => 'healthcare-services/postpartum-depression-treatment/index.html',
+    'autism-therapy.php'          => 'healthcare-services/autism-therapy/index.html',
+    'aba-mert.php'                => 'aba-and-mert-for-autism/index.html',
+    'mert-plus.php'               => 'healthcare-services/mert-plus-therapies/index.html',
     'lp/tms/index.php'            => 'lp/tms/index.html',
     'lp/tms/thank-you.php'        => 'lp/tms/thank-you/index.html',
 ];
@@ -82,6 +95,8 @@ function copy_dir(string $from, string $to): int {
         if ($item->getFilename() === '.DS_Store' || preg_match('/\.(php|docx?|md|heic)$/i', $item->getFilename())) continue;
         // Full-resolution originals (assets/apollo-tms/) stay local; the site uses the compressed copies in assets/img/apollo/
         if (strpos($item->getPathname(), '/apollo-tms') !== false) continue;
+        // Client documents (assets/client-data/) are reference material for the team, never published
+        if (strpos($item->getPathname(), '/client-data') !== false) continue;
         $target = $to . '/' . substr($item->getPathname(), strlen($from) + 1);
         if ($item->isDir()) {
             is_dir($target) || mkdir($target, 0755, true);

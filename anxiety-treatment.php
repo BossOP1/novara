@@ -1,0 +1,831 @@
+<?php
+/**
+ * Novara Healthcare — Anxiety Treatment condition page (built to /healthcare-services/anxiety-treatment/ by build.php)
+ * New page (no WordPress original). Clinic facts come from the other novarahc.com pages; research is verified on PubMed
+ * and quoted from each abstract's conclusion.
+ * CLINICAL REVIEW: MeRT is off-label for anxiety; have Novara's clinical team sign off before publishing.
+ * Stock photos: see assets/img/anxiety/SOURCES.md.
+ */
+
+$site = [
+    'name'      => 'Novara Healthcare',
+    'url'       => 'https://novarahc.com/',
+    'phone'     => '(713) 818-4809',
+    'phone_raw' => '+17138184809',
+    'email'     => 'info@novarahealthtx.com',
+    'logo'      => 'https://novarahc.com/wp-content/uploads/2026/03/Novara-Healthcare-Logo.png',
+    'favicon'   => 'https://novarahc.com/wp-content/uploads/2026/03/cropped-favicon1-192x192.png',
+];
+$page = [
+    'url'   => $site['url'] . 'healthcare-services/anxiety-treatment/',
+    'title' => 'Anxiety Treatment with MeRT | Sugar Land, TX & Gambrills, MD',
+    'desc'  => 'Drug-free, EEG-guided MeRT for anxiety in Sugar Land (Houston), TX & Gambrills, MD. Personalized brain stimulation when worry won’t switch off. Free consult.',
+    'image' => $site['url'] . 'assets/img/anxiety/anx-sea-calm.jpg',
+];
+
+function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+
+/** Editorial label row used at the top of each section (same as the homepage). */
+function section_label($left, $right = '', $dark = false) {
+    $line = $dark ? 'text-white/50' : 'text-slate-500';
+    $dot  = $dark ? 'bg-teal-300' : 'bg-teal-500';
+    echo '<div class="reveal label-row flex flex-wrap items-center justify-between gap-4 pb-6 text-[11px] font-bold uppercase tracking-[0.24em] ' . $line . '">'
+       . '<p class="flex items-center gap-3"><span class="h-2 w-2 rounded-full ' . $dot . '" aria-hidden="true"></span>' . e($left) . '</p>'
+       . ($right !== '' ? '<p>' . e($right) . '</p>' : '')
+       . '</div>';
+}
+
+/** External links (other domains) open in a new tab. */
+function link_attrs($href) {
+    $ext = preg_match('#^https?://#', $href) && !str_starts_with($href, 'https://novarahc.com');
+    return 'href="' . e($href) . '"' . ($ext ? ' target="_blank" rel="noopener"' : '');
+}
+
+$arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
+
+/* Main navigation — mirrors the homepage / novarahc.com */
+$nav = [
+    ['Home', '/', []],
+    ['About', '/about/', []],
+    ['Treatments', '/healthcare-services/', [
+        ['TMS Therapy', '/healthcare-services/tms-therapy/'],
+        ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
+        ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
+        ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+    ]],
+    ['Conditions', null, [
+        ['Depression', '/healthcare-services/depression-therapy/'],
+        ['Postpartum Depression (PPD)', '/healthcare-services/postpartum-depression-treatment/'],
+        ['PTSD', '/healthcare-services/ptsd-treatment-with-mert/'],
+        ['Autism', '/healthcare-services/autism-therapy/', [
+            ['Autism and MeRT', '/healthcare-services/autism-therapy/'],
+            ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
+            ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ]],
+        ['Anxiety', '/healthcare-services/anxiety-treatment/'],
+        ['Traumatic Brain Injury', '/healthcare-services/traumatic-brain-injury-treatment/'],
+        ['Sleep Disorders', '/healthcare-services/sleep-disorders-treatment/'],
+    ]],
+    ['Resources', null, [
+        ['Research', 'https://novarahc.com/research/'],
+        ['Video Resources', 'https://novarahc.com/video-resources/'],
+        ['Reviews', '/#reviews'],
+        ['FAQ', 'https://novarahc.com/faq/'],
+        ['Events & Specials', 'https://novarahc.com/events-specials/'],
+        ['Apply for CareCredit', 'https://www.carecredit.com/apply/'],
+        ['Lodging & Attractions in Sugar Land Texas', 'https://novarahc.com/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
+    ]],
+    ['Contact Us', null, [
+        ['Contact', 'https://novarahc.com/https-novarahc-com-contact/'],
+        ['Referral Form', 'https://novarahc.com/https-novarahc-com-contact/referral/'],
+        ['Houston / Sugar Land, TX', 'https://novarahc.com/locations/houston-sugar-land-tx/'],
+        ['Washington DC Metro', 'https://novarahc.com/locations/washington-dc-metro/'],
+    ]],
+    ['Log In', null, [
+        ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
+        ['Treatment Portal', 'https://mymert.health/'],
+    ]],
+];
+
+/* ---------- Anxiety content (clinic facts from novarahc.com pages; studies verified on PubMed, quoted from their abstracts) ---------- */
+$symptoms = ['Constant worry', 'Restlessness or feeling on edge', 'Racing heart', 'Trouble sleeping', 'Difficulty concentrating', 'Irritability', 'Muscle tension', 'Panic attacks', 'Avoiding situations'];
+
+$faqs = [
+    ['Is MeRT FDA-cleared for anxiety?', 'No. rTMS, the technology MeRT builds on, is FDA-cleared for major depressive disorder and OCD. Using it for anxiety is off-label. Research on rTMS for generalized anxiety is promising but still limited, and results vary from person to person.'],
+    ['Does it help panic attacks?', 'Evidence is strongest for generalized anxiety disorder (GAD). One 2022 meta-analysis found rTMS improved anxiety scores in GAD but not significantly in panic disorder. Our clinician will discuss what the research means for your symptoms.'],
+    ['Can MeRT help anxiety that comes with depression or PTSD?', 'Yes, anxiety often occurs alongside depression or PTSD, and MeRT is personalized to your whole qEEG brain map rather than a single diagnosis. See our depression and PTSD pages for more.'],
+    ['Do I have to stop my anxiety medication?', 'No. Never change or stop medication on your own. Some families report a reduced need for certain medications after MeRT, but any adjustment must be made with your prescribing provider.'],
+    ['How long does treatment take?', 'Sessions last about 30–45 minutes, typically five days a week over several weeks. A mid-treatment qEEG helps track progress.'],
+    ['Does it hurt? Are there side effects?', 'MeRT is non-invasive and typically well-tolerated; most people feel a gentle tapping near the scalp. A mild headache at the treatment site is the most commonly reported side effect. No sedation or recovery time is needed.'],
+    ['Is it covered by insurance?', 'Tricare, ChampVA and Tricare For Life plans may offer benefits for MeRT. For other insurers we are out-of-network and provide documentation to request reimbursement. We accept HSA, CareCredit, and credit and debit cards.'],
+];
+
+$quotes = [
+    ['I was able to reset my circadian rhythm & sleep through the night without medication. My nightmares became few and far between. My anxiety lessened almost immediately & I became able to do the things I used to enjoy like going to the gym, cooking & reading.', 'Army Veteran'],
+    ['My experience was life changing. I struggled through years of sleeplessness, constant worry, and struggle with everyday life. Halfway through my first treatment plan, my spirit was revived.', 'MeRT patient'],
+    ['I had degraded to the point of not being able to leave my home because of panic attacks and severe anxiety… I underwent neural restorative therapy for two months with total symptom resolution.', 'Army Veteran'],
+];
+
+$studies = [
+    ['2025', 'General Hospital Psychiatry · 29 RCTs', 'Effectiveness and safety of rTMS for generalized anxiety disorder: a meta-analysis', 'The rTMS could be an effective and safe treatment for patients with GAD. However, these findings should be interpreted with caution due to high heterogeneity and limited number of RCTs.', 'https://pubmed.ncbi.nlm.nih.gov/40974751/'],
+    ['2025', 'Journal of Affective Disorders · 41 trials, 1,333 patients', 'Brain stimulation for anxiety disorders, OCD and PTSD: a network meta-analysis', 'The study results suggest that [brain stimulation techniques] are effective treatments for anxiety disorders, OCD and PTSD; low-frequency rTMS may be considered as the most promising option.', 'https://pubmed.ncbi.nlm.nih.gov/39477076/'],
+    ['2022', 'Annals of Clinical Psychiatry · 13 studies, 677 participants', 'rTMS for generalized anxiety and panic disorders: a systematic review and meta-analysis', 'rTMS is safe and improves anxiety and depression scores only in GAD patients, regardless of underlying comorbidities or rTMS parameters.', 'https://pubmed.ncbi.nlm.nih.gov/35550035/'],
+    ['2022', 'Int. Journal of Neuropsychopharmacology', 'rTMS for generalized anxiety disorder: a systematic literature review and meta-analysis', 'The results suggest a robust effect of rTMS in GAD in the context of limited, heterogenous studies. Rigorously designed, randomized controlled trials of rTMS for GAD and related anxiety disorders are urgently needed.', 'https://pubmed.ncbi.nlm.nih.gov/34791241/'],
+    ['2023', 'The Lancet Psychiatry · 174 studies, 7,905 patients', 'rTMS of the left DLPFC on symptom domains across neuropsychiatric disorders', 'Effect size was … small for anxiety … The cross-diagnostic meta-analysis shows the efficacy of repetitive TMS of the left dorsolateral prefrontal cortex on distinct symptom domains.', 'https://pubmed.ncbi.nlm.nih.gov/36898403/'],
+];
+
+/* ---------- Structured data ---------- */
+$schema = [
+    '@context' => 'https://schema.org',
+    '@graph'   => [
+        [
+            '@type'       => 'MedicalWebPage',
+            '@id'         => $page['url'] . '#webpage',
+            'url'         => $page['url'],
+            'name'        => $page['title'],
+            'description' => $page['desc'],
+            'isPartOf'    => ['@id' => $site['url'] . '#website'],
+            'about'       => ['@id' => $page['url'] . '#condition'],
+            'primaryImageOfPage' => $page['image'],
+            'audience'    => ['@type' => 'Patient'],
+            'citation'    => array_map(fn($s) => ['@type' => 'ScholarlyArticle', 'name' => $s[2], 'url' => $s[4]], $studies),
+        ],
+        [
+            '@type'   => 'MedicalCondition',
+            '@id'     => $page['url'] . '#condition',
+            'name'    => 'Anxiety disorders',
+            'alternateName' => ['Anxiety', 'Generalized anxiety disorder', 'GAD'],
+            'signOrSymptom' => array_map(fn($s) => ['@type' => 'MedicalSignOrSymptom', 'name' => $s], $symptoms),
+            'possibleTreatment' => ['@type' => 'MedicalTherapy', 'name' => 'Magnetic eResonance Therapy (MeRT)', 'url' => $site['url'] . 'healthcare-services/magnetic-eresonance-therapy/'],
+        ],
+        [
+            '@type'     => 'MedicalClinic',
+            '@id'       => $site['url'] . '#clinic',
+            'name'      => $site['name'],
+            'url'       => $site['url'],
+            'logo'      => $site['logo'],
+            'telephone' => $site['phone_raw'],
+            'paymentAccepted' => 'HSA, CareCredit, Credit Card, Debit Card',
+            'address'   => ['@type' => 'PostalAddress', 'streetAddress' => '5501 Cabrera Dr Suite 503', 'addressLocality' => 'Sugar Land', 'addressRegion' => 'TX', 'postalCode' => '77479', 'addressCountry' => 'US'],
+            'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
+            'department' => [[
+                '@type' => 'MedicalClinic',
+                'name'  => 'Novara Healthcare — Washington DC Metro',
+                'telephone' => $site['phone_raw'],
+                'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
+            ]],
+        ],
+        [
+            '@type' => 'FAQPage',
+            'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faqs),
+        ],
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $site['url']],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Healthcare Services', 'item' => $site['url'] . 'healthcare-services/'],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => 'Anxiety Treatment', 'item' => $page['url']],
+            ],
+        ],
+    ],
+];
+?>
+<!DOCTYPE html>
+<html lang="en-US" class="scroll-smooth scroll-pt-28">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= e($page['title']) ?></title>
+    <meta name="description" content="<?= e($page['desc']) ?>">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="<?= e($page['url']) ?>">
+    <meta name="theme-color" content="#061a35">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= e($site['name']) ?>">
+    <meta property="og:title" content="<?= e($page['title']) ?>">
+    <meta property="og:description" content="<?= e($page['desc']) ?>">
+    <meta property="og:url" content="<?= e($page['url']) ?>">
+    <meta property="og:image" content="<?= e($page['image']) ?>">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($page['title']) ?>">
+    <meta name="twitter:description" content="<?= e($page['desc']) ?>">
+    <meta name="twitter:image" content="<?= e($page['image']) ?>">
+
+    <link rel="icon" href="<?= e($site['favicon']) ?>" sizes="192x192">
+    <link rel="apple-touch-icon" href="https://novarahc.com/wp-content/uploads/2026/03/cropped-favicon1-180x180.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50:'#eef5fd', 100:'#d6e6f8', 200:'#aecdf1', 400:'#4b8fd9', 500:'#1f6fc4', 600:'#165aa8', 700:'#0f4c9a', 800:'#0c3a75', 900:'#0a2b55', 950:'#061a35' },
+                        teal:  { 50:'#ecfbf8', 100:'#cff5ee', 200:'#a2eadd', 300:'#6cd9c8', 400:'#3ec4b2', 500:'#22a998', 600:'#17887c', 700:'#156d65' },
+                        sand:  { 50:'#faf8f4', 100:'#f3efe7' },
+                    },
+                    fontFamily: {
+                        display: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Manrope', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        soft: '0 20px 60px -20px rgba(15, 76, 154, 0.25)',
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .text-balance { text-wrap: balance; }
+        details > summary::-webkit-details-marker { display: none; }
+        /* Navbar: glass over the dark hero, solid white once scrolled */
+        .nav-shell { background: rgba(6,26,53,.32); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: background-color .35s ease, box-shadow .35s ease; }
+        .nav-logo { filter: brightness(0) invert(1); transition: filter .35s ease; }
+        .nav-link { color: #fff; transition: background-color .2s ease, color .35s ease; }
+        .nav-link:hover { background: rgba(255,255,255,.14); }
+        .nav-cta { background: #fff; color: #061a35; transition: background-color .35s ease, color .35s ease; }
+        .nav-cta-dot { background: #0f4c9a; color: #fff; }
+        .nav-cta:hover { background: #cff5ee; }
+        #site-header.is-solid .nav-shell { background: rgba(255,255,255,.9); box-shadow: 0 12px 40px -14px rgba(10,43,85,.28), inset 0 0 0 1px rgba(15,76,154,.08); }
+        #site-header.is-solid .nav-logo { filter: none; }
+        #site-header.is-solid .nav-link { color: #0a2b55; }
+        #site-header.is-solid .nav-link:hover { background: #eef5fd; }
+        #site-header.is-solid .nav-cta { background: #0f4c9a; color: #fff; }
+        #site-header.is-solid .nav-cta-dot { background: rgba(255,255,255,.18); }
+        #site-header.is-solid .nav-cta:hover { background: #0c3a75; }
+        .hero-in { opacity: 0; animation: heroIn 1s cubic-bezier(.2,.7,.2,1) forwards; }
+        @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        /* Scroll animations (same system as the homepage) */
+        .reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+        .reveal[data-anim="left"] { transform: translateX(-36px); }
+        .reveal[data-anim="right"] { transform: translateX(36px); }
+        .reveal[data-anim="zoom"] { transform: scale(.94); }
+        .reveal.is-visible { opacity: 1; transform: none; }
+        .reveal[data-anim="wipe"] { opacity: 1; transform: none; position: relative; }
+        .reveal[data-anim="wipe"]::after { content: ""; position: absolute; inset: -1px; z-index: 5; pointer-events: none; border-radius: inherit; background: var(--wipe, #ffffff); transform-origin: top; transition: transform 1.15s cubic-bezier(.7,0,.2,1); transition-delay: inherit; }
+        .reveal[data-anim="wipe"].is-visible::after { transform: scaleY(0); }
+        .reveal[data-anim="wipe"] img { scale: 1.12; transition: scale 1.8s cubic-bezier(.2,.7,.2,1), transform 1.2s ease-out; }
+        .reveal[data-anim="wipe"].is-visible img { scale: 1; }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .reveal[data-anim] { opacity: 1; transform: none; transition: none; }
+            .reveal[data-anim="wipe"]::after { display: none; }
+            .reveal[data-anim="wipe"] img { scale: 1; }
+                .hero-in { opacity: 1; animation: none; }
+        }
+        .label-row { position: relative; }
+        .label-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: currentColor; opacity: .35; transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.7,0,.2,1) .15s; }
+        .label-row.is-visible::after { transform: scaleX(1); }
+        .eeg-path { stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: eegDraw 7s ease-in-out infinite; }
+        @keyframes eegDraw { 0% { stroke-dashoffset: 2600; } 55% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -2600; } }
+        @media (prefers-reduced-motion: reduce) {
+            .label-row::after { transform: none; transition: none; }
+            .eeg-path { animation: none; stroke-dashoffset: 0; }
+        }
+        /* LeadConnector form: sit above the loading note once shown */
+        #inline-VTaPJ2RsmQibnG0BVy7i { position: relative; z-index: 1; background: #fff !important; }
+    </style>
+
+    <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+</head>
+<body class="bg-sand-50 font-sans text-slate-700 antialiased selection:bg-teal-200 selection:text-brand-900">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
+
+<!-- ===================== Header ===================== -->
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; ?>
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
+        <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
+            <img src="<?= e($site['logo']) ?>" alt="Novara Healthcare logo" width="300" height="233" class="nav-logo h-11 w-auto sm:h-12">
+        </a>
+
+        <ul class="hidden items-center text-[14px] font-semibold xl:flex">
+            <?php foreach ($nav as $n => [$label, $href, $items]): $alignRight = $n >= count($nav) - 2; ?>
+            <?php if (!$items): ?>
+            <li><a href="<?= e($href) ?>" class="nav-link flex items-center whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Conditions' ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
+            <?php continue; endif; ?>
+<li class="group relative">
+                <?php if ($href): ?>
+                <a href="<?= e($href) ?>" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Conditions' ? ' aria-current="page"' : '' ?>><?= e($label) ?><?= $chev ?></a>
+                <?php else: ?>
+                <button type="button" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Conditions' ? ' aria-current="page"' : '' ?> aria-haspopup="true"><?= e($label) ?><?= $chev ?></button>
+                <?php endif; ?>
+                <div class="invisible absolute top-full w-72 translate-y-2 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 <?= $alignRight ? 'right-0' : 'left-1/2 -translate-x-1/2' ?>">
+                    <ul class="rounded-3xl bg-white p-2 text-[15px] text-brand-950 shadow-soft ring-1 ring-brand-900/5">
+                        <?php foreach ($items as $item): [$t, $h] = $item; $kids = $item[2] ?? []; ?>
+                        <?php if ($kids): ?>
+                        <li class="group/sub relative">
+                            <a class="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold transition hover:bg-brand-50 hover:text-brand-700 group-hover/sub:bg-brand-50 group-hover/sub:text-brand-700" <?= link_attrs($h) ?> aria-haspopup="true"><?= e($t) ?><svg class="h-4 w-4 text-slate-400 transition group-hover/sub:translate-x-0.5 group-hover/sub:text-brand-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.17 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></a>
+                            <div class="invisible absolute left-full top-0 w-64 -translate-x-1 pl-3 opacity-0 transition duration-200 group-focus-within/sub:visible group-focus-within/sub:translate-x-0 group-focus-within/sub:opacity-100 group-hover/sub:visible group-hover/sub:translate-x-0 group-hover/sub:opacity-100">
+                                <ul class="rounded-3xl bg-white p-2 text-[15px] text-brand-950 shadow-soft ring-1 ring-brand-900/5">
+                                    <?php foreach ($kids as [$kt, $kh]): ?>
+                                    <li><a class="block rounded-2xl px-4 py-3 font-semibold transition hover:bg-brand-50 hover:text-brand-700" <?= link_attrs($kh) ?>><?= e($kt) ?></a></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        </li>
+                        <?php else: ?>
+                        <li><a class="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold transition hover:bg-brand-50 hover:text-brand-700" <?= link_attrs($h) ?>><?= e($t) ?><?php if (str_contains(link_attrs($h), '_blank')): ?><span class="text-xs text-slate-400" aria-hidden="true">↗</span><?php endif; ?></a></li>
+                        <?php endif; ?>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+
+        <div class="flex items-center gap-1.5">
+            <a href="tel:<?= e($site['phone_raw']) ?>" class="nav-link hidden h-11 w-11 items-center justify-center rounded-full sm:flex xl:hidden 2xl:flex" aria-label="Call <?= e($site['phone']) ?>" title="<?= e($site['phone']) ?>">
+                <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            </a>
+            <a href="#consult" class="nav-cta group hidden items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-sm font-bold sm:inline-flex">
+                <span class="xl:hidden 2xl:inline">Book a Consultation</span><span class="hidden xl:inline 2xl:hidden">Book Now</span>
+                <span class="nav-cta-dot flex h-8 w-8 items-center justify-center rounded-full transition group-hover:translate-x-0.5"><?= $arrow ?></span>
+            </a>
+            <button id="menu-btn" type="button" class="nav-link inline-flex h-11 w-11 items-center justify-center rounded-full xl:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="mx-auto mt-2 hidden max-h-[calc(100svh-6rem)] max-w-[88rem] overflow-y-auto rounded-3xl bg-white p-2 shadow-soft ring-1 ring-brand-900/5 xl:hidden">
+        <ul class="grid gap-0.5 text-base font-semibold text-brand-950">
+            <?php foreach ($nav as [$label, $href, $items]): ?>
+            <?php if (!$items): ?>
+            <li><a href="<?= e($href) ?>" class="block rounded-2xl px-4 py-3 hover:bg-brand-50"><?= e($label) ?></a></li>
+            <?php continue; endif; ?>
+<li>
+                <details class="group">
+                    <summary class="flex cursor-pointer list-none items-center justify-between rounded-2xl px-4 py-3 hover:bg-brand-50">
+                        <?= e($label) ?>
+                        <svg class="h-4 w-4 text-slate-400 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                    </summary>
+                    <ul class="mb-2 ml-4 border-l border-brand-100 pl-2 text-[15px] font-medium text-slate-600">
+                        <?php foreach ($items as $item): [$t, $h] = $item; $kids = $item[2] ?? []; ?>
+                        <li><a class="block rounded-xl px-4 py-2.5 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($h) ?>><?= e($t) ?></a>
+                            <?php if ($kids): ?>
+                            <ul class="mb-1 ml-4 border-l border-brand-100 pl-2 text-[14px]">
+                                <?php foreach ($kids as [$kt, $kh]): ?>
+                                <li><a class="block rounded-xl px-4 py-2 text-slate-500 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($kh) ?>><?= e($kt) ?></a></li>
+                                <?php endforeach; ?>
+                            </ul>
+                            <?php endif; ?>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </details>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+        <div class="mt-2 grid grid-cols-2 gap-2 border-t border-brand-100 p-2 pt-4">
+            <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call <?= e($site['phone']) ?></a>
+            <a href="#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Book a Consultation</a>
+        </div>
+    </div>
+</header>
+
+<?php $check = '<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>'; ?>
+<?php $stars = '<span class="flex text-amber-400" aria-label="5 out of 5 stars">' . str_repeat('<svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg>', 5) . '</span>'; ?>
+<?php $play = '<svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>'; ?>
+<main id="main">
+
+<!-- ===================== Hero (text on image) ===================== -->
+<section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-950 pt-28 text-white sm:pt-32 lg:min-h-[800px]" aria-labelledby="anx-title">
+    <img src="/assets/img/anxiety/anx-sea-calm.jpg" alt="" width="960" height="640" fetchpriority="high" decoding="async"
+         class="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_center]">
+    <div class="absolute inset-0 -z-10 bg-brand-950/50" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden="true"></div>
+
+    <div class="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 text-center sm:px-6">
+        <nav aria-label="Breadcrumb" class="hero-in flex justify-center text-sm text-white/65">
+            <ol class="flex flex-wrap items-center justify-center gap-2">
+                <li><a href="/" class="hover:text-white">Home</a></li>
+                <li aria-hidden="true">/</li>
+                <li><a href="/healthcare-services/" class="hover:text-white">Healthcare Services</a></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" class="font-semibold text-white">Anxiety Treatment</li>
+            </ol>
+        </nav>
+
+        <div class="flex flex-1 flex-col items-center justify-center py-14">
+            <p class="hero-in inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-teal-200 ring-1 ring-white/20 backdrop-blur [animation-delay:.05s]">
+                <span class="h-1.5 w-1.5 rounded-full bg-teal-300" aria-hidden="true"></span>
+                Drug-free anxiety treatment
+            </p>
+            <h1 id="anx-title" class="hero-in mx-auto mt-7 max-w-5xl text-balance font-display text-[2.7rem] font-normal leading-[1.02] tracking-[-0.03em] [text-shadow:0_2px_30px_rgba(6,26,53,.5)] [animation-delay:.1s] sm:text-6xl lg:text-[5.2rem]">
+                Anxiety treatment in Sugar Land, TX &amp; <em class="text-teal-200">Gambrills, MD</em>
+            </h1>
+            <p class="hero-in mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_16px_rgba(6,26,53,.6)] [animation-delay:.2s] sm:text-xl">
+                When worry won’t switch off, EEG-guided MeRT offers a non-invasive, drug-free way to help calm an over-active brain.
+            </p>
+
+            <div class="hero-in mt-10 flex w-full flex-col justify-center gap-3 [animation-delay:.3s] sm:w-auto sm:flex-row">
+                <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-7 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">
+                    Book a Free Consultation
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5 group-hover:bg-teal-500"><?= $arrow ?></span>
+                </a>
+                <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">Call <?= e($site['phone']) ?></a>
+            </div>
+
+            <a href="#stories" class="hero-in mt-8 flex items-center gap-2 text-sm font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline [animation-delay:.4s]">
+                <?= str_replace('text-amber-400', 'text-amber-300', $stars) ?>
+                “My anxiety lessened almost immediately” · Army Veteran
+            </a>
+        </div>
+
+        <dl class="hero-in mb-8 grid grid-cols-2 overflow-hidden rounded-3xl bg-white/10 text-left ring-1 ring-white/15 backdrop-blur-md [animation-delay:.5s] lg:grid-cols-4">
+            <?php foreach ([
+                ['Drug-free', 'non-invasive, no sedation'],
+                ['EEG-guided', 'personalized to your brain map'],
+                ['30–45 min', 'sessions, no downtime'],
+                ['Tricare & ChampVA', 'benefits may apply'],
+            ] as $i => [$big, $small]): ?>
+            <div class="px-5 py-5 sm:px-7 <?= $i % 2 ? 'border-l border-white/15' : '' ?> <?= $i >= 2 ? 'border-t border-white/15 lg:border-t-0' : '' ?> <?= $i === 2 ? 'lg:border-l' : '' ?>">
+                <dt class="font-display text-xl sm:text-2xl"><?= e($big) ?></dt>
+                <dd class="mt-1 text-sm text-white/65"><?= e($small) ?></dd>
+            </div>
+            <?php endforeach; ?>
+        </dl>
+    </div>
+</section>
+
+<!-- Crisis line -->
+<div class="border-b border-brand-900/5 bg-teal-50">
+    <p class="mx-auto flex max-w-7xl items-center justify-center gap-3 px-4 py-3 text-center text-sm text-brand-950 sm:px-6">
+        <svg class="h-4 w-4 shrink-0 text-teal-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+        <span>In crisis? Call or text <a href="tel:988" class="font-bold underline underline-offset-2">988</a> for the Suicide &amp; Crisis Lifeline, 24/7.</span>
+    </p>
+</div>
+
+<!-- ===================== Understanding anxiety ===================== -->
+<section id="understanding" class="bg-white py-20 lg:py-28" aria-labelledby="und-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <?php section_label('Understanding Anxiety', 'More than everyday stress'); ?>
+
+        <div class="mt-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <figure class="reveal relative lg:col-span-6" data-anim="wipe">
+                <div class="overflow-hidden rounded-[2rem]">
+                    <img src="/assets/img/anxiety/anx-stress.jpg" alt="A woman at her desk holding her head in her hands, overwhelmed" width="960" height="640" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
+                </div>
+                <figcaption class="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/90 p-4 text-sm text-brand-950 shadow-soft backdrop-blur sm:right-auto sm:max-w-xs">
+                    <span class="font-display text-lg italic">“Years of sleeplessness, constant worry, and struggle with everyday life.”</span>
+                </figcaption>
+            </figure>
+
+            <div class="lg:col-span-5 lg:col-start-8">
+                <h2 id="und-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">When worry takes <em class="text-brand-600">over.</em></h2>
+                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">Everyone feels anxious sometimes. An anxiety disorder is different: the worry is persistent, hard to control and out of proportion to what’s happening, and it gets in the way of work, sleep and relationships.</p>
+                <p class="reveal mt-8 text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">Common signs</p>
+                <ul class="reveal mt-4 grid grid-cols-2 gap-3">
+                    <?php foreach ($symptoms as $item): ?>
+                    <li class="flex items-center gap-3 text-[15px] text-brand-950"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700"><?= $check ?></span><?= e($item) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+                <p class="reveal mt-8 leading-relaxed text-slate-600">Anxiety often occurs alongside <a href="/healthcare-services/depression-therapy/" class="font-semibold text-brand-700 underline underline-offset-2">depression</a> or <a href="/healthcare-services/ptsd-treatment-with-mert/" class="font-semibold text-brand-700 underline underline-offset-2">PTSD</a>, and can include generalized anxiety, panic and social anxiety.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== How MeRT helps ===================== -->
+<section id="how-it-works" class="relative overflow-hidden bg-brand-950 pt-20 text-white lg:pt-28" aria-labelledby="how-title">
+    <div class="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-teal-500/10 blur-3xl" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <?php section_label('How MeRT Can Help', 'Calming over-active patterns', true); ?>
+
+        <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <h2 id="how-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:col-span-6">Helping an over-active brain find its <em class="text-teal-300">rhythm.</em></h2>
+            <div class="reveal space-y-5 text-lg leading-relaxed text-brand-100/80 lg:col-span-6">
+                <p>MeRT maps your brainwaves with a qEEG, then uses gentle, precisely tuned magnetic pulses to stimulate under-active areas and calm over-active ones, encouraging healthier, more balanced patterns.</p>
+                <p>Because the plan is built from your own brain map, it can address anxiety together with related symptoms such as poor sleep, low mood or trouble focusing.</p>
+            </div>
+        </div>
+
+        <ol class="mt-16 grid gap-10 border-t border-white/10 pt-12 md:grid-cols-3 md:gap-8" data-stagger>
+            <?php foreach ([
+                ['Map', 'A painless qEEG brain map and EKG record your brain’s electrical activity and heart rhythm.'],
+                ['Personalize', 'Location, frequency and intensity of stimulation are tuned to your own brainwaves.'],
+                ['Rebalance', 'Relaxed 30–45 minute sessions, typically five days a week, with a mid-treatment qEEG to track progress.'],
+            ] as $i => [$t, $d]): ?>
+            <li class="reveal">
+                <span class="font-display text-5xl italic leading-none text-teal-300/50">0<?= $i + 1 ?></span>
+                <h3 class="mt-5 font-display text-3xl font-normal"><?= e($t) ?></h3>
+                <p class="mt-3 max-w-xs leading-relaxed text-white/65"><?= e($d) ?></p>
+            </li>
+            <?php endforeach; ?>
+        </ol>
+        <p class="reveal mt-12 max-w-3xl text-sm text-white/50">MeRT is used off-label for anxiety; rTMS is FDA-cleared for major depressive disorder and OCD. Results vary. <a href="/healthcare-services/magnetic-eresonance-therapy/" class="font-semibold text-teal-200 underline underline-offset-2">Learn more about MeRT</a></p>
+    </div>
+    <svg class="mt-14 h-20 w-full sm:h-28" viewBox="0 0 1440 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 60 H180 L200 40 L215 82 L232 22 L250 98 L268 50 L284 66 L300 60 H520 L536 52 L548 70 L560 60 H700 L716 30 L730 96 L746 12 L764 108 L780 44 L796 72 L812 60 H1040 L1056 48 L1068 74 L1082 60 H1220 L1238 38 L1252 86 L1268 28 L1284 92 L1300 60 H1440" stroke="#3ec4b2" stroke-opacity=".18" stroke-width="1.5"/>
+        <path class="eeg-path" d="M0 60 H180 L200 40 L215 82 L232 22 L250 98 L268 50 L284 66 L300 60 H520 L536 52 L548 70 L560 60 H700 L716 30 L730 96 L746 12 L764 108 L780 44 L796 72 L812 60 H1040 L1056 48 L1068 74 L1082 60 H1220 L1238 38 L1252 86 L1268 28 L1284 92 L1300 60 H1440" stroke="#6cd9c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</section>
+
+<!-- ===================== Stories ===================== -->
+<section id="stories" class="bg-white py-20 lg:py-28" aria-labelledby="stories-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <?php section_label('Patient Experiences', 'Anxiety, sleep & calm'); ?>
+
+        <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div class="lg:col-span-5">
+                <div class="lg:sticky lg:top-32">
+                    <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">“I went from losing hope to <em class="text-brand-600">cherishing every moment.</em>”</h2>
+                    <img src="/assets/img/anxiety/anx-relaxed.jpg" alt="A smiling man relaxing outdoors with his hands behind his head" width="960" height="888" loading="lazy" decoding="async" class="reveal mt-10 aspect-[4/3] w-full rounded-[2rem] object-cover object-[50%_30%]">
+                    <button type="button" data-yt-open="z3Ao8J7GrA8" data-title="Rewiring the brain: how MeRT is helping PTSD, anxiety and more" class="reveal group mt-4 flex w-full items-center gap-4 rounded-[1.5rem] bg-sand-50 p-3 text-left ring-1 ring-brand-900/5 transition hover:bg-brand-50" aria-label="Play video: how MeRT is helping anxiety and more">
+                        <span class="relative aspect-video w-36 shrink-0 overflow-hidden rounded-xl sm:w-44">
+                            <img src="/assets/img/ptsd/yt-z3Ao8J7GrA8.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                            <span class="absolute inset-0 flex items-center justify-center bg-brand-950/20" aria-hidden="true"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-800 transition group-hover:bg-teal-300"><?= $play ?></span></span>
+                        </span>
+                        <span>
+                            <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600">Watch</span>
+                            <span class="mt-1 block font-display text-lg leading-snug text-brand-950">Rewiring the brain: how MeRT is helping anxiety, PTSD &amp; more</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="space-y-10 lg:col-span-7">
+                <?php foreach ($quotes as [$q, $who]): ?>
+                <figure class="reveal border-l-2 border-teal-400 pl-6">
+                    <?= $stars ?>
+                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">“<?= e($q) ?>”</blockquote>
+                    <figcaption class="mt-3 text-sm font-semibold text-slate-500"><?= e($who) ?></figcaption>
+                </figure>
+                <?php endforeach; ?>
+                <p class="reveal text-xs leading-relaxed text-slate-500">Individual experiences, not all from Novara patients, and not all treated primarily for anxiety. Results vary.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video lightbox -->
+<dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Video">
+    <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
+</dialog>
+
+<!-- ===================== Research ===================== -->
+<section id="research" class="bg-sand-50 py-20 lg:py-28" aria-labelledby="research-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <?php section_label('The Science', 'Peer-reviewed research'); ?>
+        <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div class="lg:col-span-4">
+                <div class="lg:sticky lg:top-32">
+                    <h2 id="research-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-5xl">What the research <em class="text-brand-600">says.</em></h2>
+                    <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">Studies of rTMS, the foundation of MeRT, are promising for anxiety, especially generalized anxiety disorder. Researchers also note the evidence is still limited.</p>
+                    <figure class="reveal mt-8 rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-900/5">
+                        <p class="font-display text-5xl text-brand-950">29</p>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">randomized controlled trials pooled in a 2025 meta-analysis found rTMS could be an effective and safe treatment for generalized anxiety disorder.</p>
+                    </figure>
+                </div>
+            </div>
+            <ol class="border-b border-brand-900/10 lg:col-span-8" id="study-list">
+                <?php foreach ($studies as $i => [$year, $src, $title, $quote, $url]): ?>
+                <li class="reveal border-t border-brand-900/10 py-6 <?= $i >= 4 ? 'study-more hidden' : '' ?>">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> · <?= e($src) ?></p>
+                    <h3 class="mt-2 font-display text-xl font-normal leading-snug text-brand-950 sm:text-2xl"><?= e($title) ?></h3>
+                    <p class="mt-2 leading-relaxed text-slate-600">“<?= e($quote) ?>”</p>
+                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read on PubMed <span aria-hidden="true">↗</span></a>
+                </li>
+                <?php endforeach; ?>
+                <li class="border-t border-brand-900/10 py-6">
+                    <button type="button" id="study-toggle" class="inline-flex items-center gap-2 font-bold text-brand-700 hover:text-brand-900" aria-expanded="false" aria-controls="study-list">
+                        <span>Show <?= count($studies) - 4 ?> more study</span>
+                        <svg class="h-4 w-4 transition" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                    </button>
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" class="bg-white py-20 lg:py-28" aria-labelledby="faq-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <?php section_label('Anxiety Treatment FAQ', 'Your questions, answered'); ?>
+        <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div class="lg:col-span-4">
+                <div class="lg:sticky lg:top-32">
+                    <h2 id="faq-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-5xl">Questions, <em class="text-brand-600">answered.</em></h2>
+                    <p class="reveal mt-6 text-slate-600">Still unsure? Call our New Patient Coordinator: <a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold text-brand-700 underline underline-offset-4"><?= e($site['phone']) ?></a></p>
+                </div>
+            </div>
+            <div class="border-b border-brand-900/10 lg:col-span-8">
+                <?php foreach ($faqs as $i => [$q, $a]): ?>
+                <details class="reveal group border-t border-brand-900/10" <?= $i === 0 ? 'open' : '' ?>>
+                    <summary class="flex cursor-pointer list-none items-start gap-5 py-6">
+                        <h3 class="flex-1 font-display text-xl font-normal leading-snug text-brand-950 transition group-hover:text-brand-600 sm:text-2xl"><?= e($q) ?></h3>
+                        <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-1 ring-brand-900/15 transition duration-300 group-open:rotate-45 group-open:bg-brand-700 group-open:text-white group-open:ring-brand-700" aria-hidden="true">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+                        </span>
+                    </summary>
+                    <p class="-mt-1 pb-7 pr-14 leading-relaxed text-slate-600"><?= e($a) ?></p>
+                </details>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== Final CTA + form ===================== -->
+<section id="consult" class="scroll-mt-24 bg-white px-3 pb-3 sm:px-5 sm:pb-5" aria-labelledby="cta-title">
+    <div class="relative isolate mx-auto max-w-[96rem] overflow-hidden rounded-[2.5rem] bg-brand-950 px-4 py-16 text-white sm:px-6 lg:py-24">
+        <div class="pointer-events-none absolute -left-24 -top-24 -z-10 h-80 w-80 rounded-full bg-teal-500/20 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-24 right-0 -z-10 h-80 w-80 rounded-full bg-brand-600/30 blur-3xl" aria-hidden="true"></div>
+        <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div class="lg:col-span-6">
+                <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
+                <h2 id="cta-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-6xl">Take the first step toward <em class="text-teal-300">a calmer mind.</em></h2>
+                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about MeRT for anxiety. We’ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
+                <dl class="reveal mt-10 divide-y divide-white/10 border-y border-white/10">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Mon–Fri, 9:00am–5:00pm</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX · Gambrills, MD</dd></div>
+                </dl>
+                <p class="reveal mt-6 text-xs text-white/45">If you or someone you know is in crisis, call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7). MeRT is not an emergency treatment.</p>
+            </div>
+
+            <!-- Enquiry form (LeadConnector embed, same form as the TMS landing page) -->
+            <div class="lg:col-span-6">
+                <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-brand-900/10">
+                    <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
+                        <p class="font-display text-2xl">See if MeRT is right for you</p>
+                        <p class="mt-1 text-sm text-white/70">Free consultation · No obligation · Takes 30 seconds</p>
+                    </div>
+                    <div class="relative min-h-[560px] p-3 sm:p-4">
+                        <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
+                        </p>
+                        <iframe
+                            src="https://api.leadconnectorhq.com/widget/form/VTaPJ2RsmQibnG0BVy7i"
+                            style="width:100%;height:100%;min-height:560px;border:none;border-radius:8px"
+                            id="inline-VTaPJ2RsmQibnG0BVy7i"
+                            data-layout="{'id':'INLINE'}"
+                            data-trigger-type="alwaysShow"
+                            data-trigger-value=""
+                            data-activation-type="alwaysActivated"
+                            data-activation-value=""
+                            data-deactivation-type="neverDeactivate"
+                            data-deactivation-value=""
+                            data-form-name="Mykohi g ads"
+                            data-height="undefined"
+                            data-layout-iframe-id="inline-VTaPJ2RsmQibnG0BVy7i"
+                            data-form-id="VTaPJ2RsmQibnG0BVy7i"
+                            data-cookie-consent="true"
+                            data-cookie-consent-provider="auto"
+                            title="See if TMS is right for you: enquiry form">
+                        </iframe>
+                        <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 border-t border-brand-900/5 bg-sand-50 px-6 py-4 text-sm sm:px-8">
+                        <span class="flex items-center gap-1.5 text-slate-500">
+                            <svg class="h-4 w-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                            Private &amp; secure
+                        </span>
+                        <span class="font-semibold text-slate-500">Callback within clinic hours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ===================== Footer ===================== -->
+<footer class="relative overflow-hidden bg-sand-50 pt-14 text-slate-600">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="grid gap-12 border-b border-brand-900/10 pb-14 md:grid-cols-2 lg:grid-cols-12">
+            <div class="lg:col-span-4">
+                <a href="/" class="inline-block" aria-label="Novara Healthcare home">
+                    <img src="<?= e($site['logo']) ?>" alt="Novara Healthcare" width="300" height="233" loading="lazy" class="h-20 w-auto">
+                </a>
+                <p class="mt-6 max-w-xs leading-relaxed">Empowering minds, reshaping lives. Personalized MeRT and TMS therapy in Houston &amp; Sugar Land, TX and the Washington DC Metro.</p>
+                <div class="mt-6 flex gap-2">
+                    <?php foreach ([
+                        ['Facebook', 'https://www.facebook.com/people/Novara-Health-Care-Brain-Treatment-Center/61570570193895/', '<path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21h2.9z" fill="currentColor"/>'],
+                        ['Instagram', 'https://www.instagram.com/novarahealthcare/', '<rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>'],
+                        ['YouTube', 'https://www.youtube.com/channel/UCRsvjw4q4qIRSTEjH_bNqHg', '<path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2 26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15V9l5.2 3L10 15z" fill="currentColor"/>'],
+                    ] as [$n, $h, $svg]): ?>
+                    <a href="<?= e($h) ?>" target="_blank" rel="noopener" aria-label="<?= $n ?>" class="flex h-11 w-11 items-center justify-center rounded-full text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white hover:ring-brand-700"><svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true"><?= $svg ?></svg></a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <nav aria-label="Treatments" class="lg:col-span-2 lg:col-start-6">
+                <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Treatments</h2>
+                <ul class="mt-5 space-y-3 font-medium text-brand-950">
+                    <li><a class="hover:text-teal-600" href="/healthcare-services/magnetic-eresonance-therapy/">MeRT Therapy</a></li>
+                    <li><a class="hover:text-teal-600" href="/healthcare-services/tms-therapy/">TMS Therapy</a></li>
+                    <li><a class="hover:text-teal-600" href="/healthcare-services/autism-therapy/">Autism Therapy</a></li>
+                    <li><a class="hover:text-teal-600" href="/healthcare-services/depression-therapy/">Depression Therapy</a></li>
+                    <li><a class="hover:text-teal-600" href="/healthcare-services/ptsd-treatment-with-mert/">PTSD Treatment</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Quick links" class="lg:col-span-2">
+                <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Novara</h2>
+                <ul class="mt-5 space-y-3 font-medium text-brand-950">
+                    <li><a class="hover:text-teal-600" href="/about/">About us</a></li>
+                    <li><a class="hover:text-teal-600" href="https://novarahc.com/research/">Research</a></li>
+                    <li><a class="hover:text-teal-600" href="https://novarahc.com/video-resources/">Video resources</a></li>
+                    <li><a class="hover:text-teal-600" href="https://novarahc.com/events-specials/">Events &amp; specials</a></li>
+                    <li><a class="hover:text-teal-600" href="https://novarahc.com/https-novarahc-com-contact/referral/">Referral form</a></li>
+                </ul>
+            </nav>
+            <div class="lg:col-span-3">
+                <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Visit</h2>
+                <address class="mt-5 space-y-4 not-italic text-brand-950">
+                    <p>5501 Cabrera Dr Suite 503<br>Sugar Land, TX 77479</p>
+                    <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
+                    <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
+                </address>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:ring-brand-700">Apply for CareCredit ↗</a>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
+            <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
+            <ul class="flex gap-6">
+                <li><a class="hover:text-brand-900" href="https://novarahc.com/disclaimer/">Disclaimer</a></li>
+                <li><a class="hover:text-brand-900" href="https://novarahc.com/privacy/">Privacy</a></li>
+                <li><a class="hover:text-brand-900" href="https://novarahc.com/terms/">Terms</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="pointer-events-none select-none text-center font-display text-[24vw] font-normal leading-[.72] tracking-[-0.04em] text-brand-900/[.06]" aria-hidden="true">Novara</p>
+</footer>
+
+<!-- Mobile sticky CTA -->
+<div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-brand-100 bg-white/95 p-3 backdrop-blur sm:hidden">
+    <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call Now</a>
+    <a href="#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Free Consultation</a>
+</div>
+<div class="h-20 sm:hidden" aria-hidden="true"></div>
+
+<script>
+    // Mobile menu
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }));
+
+    // Header: glass over the hero, solid once scrolled (or menu open)
+    const header = document.getElementById('site-header');
+    const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 24 || !menu.classList.contains('hidden'));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    btn.addEventListener('click', onScroll);
+    onScroll();
+
+    // Vimeo: load the player only on click
+    document.querySelectorAll('[data-vimeo]').forEach(b => b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = 'https://player.vimeo.com/video/' + b.dataset.vimeo + '?autoplay=1&dnt=1';
+        f.title = b.dataset.title;
+        f.allow = 'autoplay; fullscreen; picture-in-picture';
+        f.allowFullscreen = true;
+        f.className = 'absolute inset-0 h-full w-full';
+        b.replaceWith(f);
+    }));
+
+    // Research list: show / hide the remaining studies
+    const studyToggle = document.getElementById('study-toggle');
+    if (studyToggle) studyToggle.addEventListener('click', () => {
+        const open = studyToggle.getAttribute('aria-expanded') !== 'true';
+        document.querySelectorAll('.study-more').forEach(li => { li.classList.toggle('hidden', !open); li.classList.add('is-visible'); });
+        studyToggle.setAttribute('aria-expanded', open);
+        studyToggle.querySelector('span').textContent = open ? 'Show fewer studies' : 'Show <?= count($studies) - 4 ?> more study';
+        studyToggle.querySelector('svg').classList.toggle('rotate-180', open);
+    });
+
+    // Testimonial cards: play in a lightbox
+    const ytDialog = document.getElementById('yt-dialog');
+    if (ytDialog) {
+        const slot = document.getElementById('yt-dialog-slot');
+        const close = () => { ytDialog.close(); slot.innerHTML = ''; };
+        document.querySelectorAll('[data-yt-open]').forEach(b => b.addEventListener('click', () => {
+            const f = document.createElement('iframe');
+            f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.ytOpen + '?autoplay=1&rel=0';
+            f.title = b.dataset.title;
+            f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            f.allowFullscreen = true;
+            f.className = 'absolute inset-0 h-full w-full';
+            slot.innerHTML = ''; slot.appendChild(f);
+            ytDialog.showModal();
+        }));
+        document.getElementById('yt-dialog-close').addEventListener('click', close);
+        ytDialog.addEventListener('click', e => { if (e.target === ytDialog) close(); });
+        ytDialog.addEventListener('cancel', () => { slot.innerHTML = ''; });
+    }
+
+    // Lightweight YouTube embed: load the player only on click
+    document.querySelectorAll('[data-yt]').forEach(b => b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+        f.title = b.dataset.title;
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        f.className = 'absolute inset-0 h-full w-full';
+        b.replaceWith(f);
+    }));
+
+    // Reveal on scroll (children of [data-stagger] enter one after another)
+    document.querySelectorAll('[data-stagger]').forEach(group => {
+        group.querySelectorAll(':scope > .reveal, :scope > li > .reveal').forEach((el, i) => {
+            if (!el.style.transitionDelay) el.style.transitionDelay = (i * 110) + 'ms';
+        });
+    });
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

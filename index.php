@@ -4,6 +4,14 @@
  * Tailwind CSS (CDN build) + semantic, SEO-ready markup.
  */
 
+/* Local preview: `php -S localhost:8001` falls back to this file for every URL it can't find,
+   so hand clean URLs (/about/, /healthcare-services/…/) to their pages. Not used on Netlify. */
+if (PHP_SAPI === 'cli-server' && !defined('STATIC_BUILD')) {
+    define('NOVARA_FROM_INDEX', true);
+    if ((require __DIR__ . '/router.php') === true) return;
+}
+
+
 $site = [
     'name'      => 'Novara Healthcare',
     'url'       => 'https://novarahc.com/',
@@ -42,9 +50,10 @@ if (!$isStatic && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST[
     }
 }
 
-function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+if (!function_exists('e')) { function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); } }
 
 /** Editorial label row used at the top of each section. */
+if (!function_exists('section_label')) {
 function section_label($left, $right = '', $dark = false) {
     $line = $dark ? 'border-white/10 text-white/50' : 'border-brand-900/10 text-slate-500';
     $dot  = $dark ? 'bg-teal-300' : 'bg-teal-500';
@@ -52,6 +61,7 @@ function section_label($left, $right = '', $dark = false) {
        . '<p class="flex items-center gap-3"><span class="h-2 w-2 rounded-full ' . $dot . '" aria-hidden="true"></span>' . e($left) . '</p>'
        . ($right !== '' ? '<p>' . e($right) . '</p>' : '')
        . '</div>';
+}
 }
 
 $services = [
@@ -63,7 +73,7 @@ $services = [
         'srcset' => '/assets/img/apollo/apollo-patient-side-2-800.jpg 800w, /assets/img/apollo/apollo-patient-side-2.jpg 1600w',
         'pos'    => '62% center',
         'alt'    => 'Patient relaxing in the Apollo TMS therapy chair during a session, with the Apollo unit beside him',
-        'href'   => 'https://novarahc.com/healthcare-services/tms-therapy/',
+        'href'   => '/healthcare-services/tms-therapy/',
         'tags'   => ['Depression', 'No sedation', 'FDA-cleared'],
     ],
     [
@@ -74,7 +84,7 @@ $services = [
         'srcset' => '/assets/img/apollo/apollo-clinician-coil-800.jpg 800w, /assets/img/apollo/apollo-clinician-coil.jpg 1600w',
         'pos'    => 'center 30%',
         'alt'    => 'Clinician positioning the Apollo magnetic coil on a seated patient',
-        'href'   => 'https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/',
+        'href'   => '/healthcare-services/magnetic-eresonance-therapy/',
         'tags'   => ['Autism', 'Depression', 'PTSD', 'TBI'],
     ],
     [
@@ -84,45 +94,48 @@ $services = [
         'srcset' => 'https://novarahc.com/wp-content/uploads/2026/04/hero-autism-Dj6R_GE2-768x432.jpg 768w, https://novarahc.com/wp-content/uploads/2026/04/hero-autism-Dj6R_GE2-1024x576.jpg 1024w, https://novarahc.com/wp-content/uploads/2026/04/hero-autism-Dj6R_GE2.jpg 1920w',
         'pos'    => '30% center',
         'alt'    => 'Clinician comforting a smiling child at a sensory-friendly autism clinic',
-        'href'   => 'https://novarahc.com/healthcare-services/autism-therapy/',
+        'href'   => '/healthcare-services/autism-therapy/',
         'tags'   => ['Children & families', 'Sensory-friendly'],
     ],
 ];
 
 /* Main navigation — mirrors the menu on novarahc.com */
 $nav = [
-    ['Locations', null, [
-        ['Houston / Sugar Land, TX', 'https://novarahc.com/locations/houston-sugar-land-tx/'],
-        ['Washington DC Metro', 'https://novarahc.com/locations/washington-dc-metro/'],
+    ['Home', '/', []],
+    ['About', '/about/', []],
+    ['Treatments', '/healthcare-services/', [
+        ['TMS Therapy', '/healthcare-services/tms-therapy/'],
+        ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
+        ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
+        ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
     ]],
-    ['About', 'https://novarahc.com/about/', [
-        ['About Novara Healthcare', 'https://novarahc.com/about/'],
-        ['Reviews', '#reviews'],
-        ['FAQ', 'https://novarahc.com/faq/'],
-    ]],
-    ['Autism Therapy', 'https://novarahc.com/healthcare-services/autism-therapy/', [
-        ['Autism and MeRT', 'https://novarahc.com/healthcare-services/autism-therapy/'],
-        ['ABA And MeRT For Autism', 'https://novarahc.com/aba-and-mert-for-autism/'],
-        ['MeRT Plus Therapies', 'https://novarahc.com/healthcare-services/mert-plus-therapies/'],
-    ]],
-    ['Healthcare Services', 'https://novarahc.com/healthcare-services/', [
-        ['TMS Therapy', 'https://novarahc.com/healthcare-services/tms-therapy/'],
-        ['Magnetic eResonance Therapy', 'https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/'],
-        ['Depression Therapy', 'https://novarahc.com/healthcare-services/depression-therapy/'],
-        ['PTSD Treatment with MeRT', 'https://novarahc.com/healthcare-services/ptsd-treatment-with-mert/'],
-    ]],
-    ['Research', 'https://novarahc.com/research/', [
-        ['Research Sources', 'https://novarahc.com/research/'],
-        ['Video Resources', 'https://novarahc.com/video-resources/'],
+    ['Conditions', null, [
+        ['Depression', '/healthcare-services/depression-therapy/'],
+        ['Postpartum Depression (PPD)', '/healthcare-services/postpartum-depression-treatment/'],
+        ['PTSD', '/healthcare-services/ptsd-treatment-with-mert/'],
+        ['Autism', '/healthcare-services/autism-therapy/', [
+            ['Autism and MeRT', '/healthcare-services/autism-therapy/'],
+            ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
+            ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ]],
+        ['Anxiety', '/healthcare-services/anxiety-treatment/'],
+        ['Traumatic Brain Injury', '/healthcare-services/traumatic-brain-injury-treatment/'],
+        ['Sleep Disorders', '/healthcare-services/sleep-disorders-treatment/'],
     ]],
     ['Resources', null, [
-        ['Apply for CareCredit', 'https://www.carecredit.com/apply/'],
+        ['Research', 'https://novarahc.com/research/'],
+        ['Video Resources', 'https://novarahc.com/video-resources/'],
+        ['Reviews', '/#reviews'],
+        ['FAQ', 'https://novarahc.com/faq/'],
         ['Events & Specials', 'https://novarahc.com/events-specials/'],
+        ['Apply for CareCredit', 'https://www.carecredit.com/apply/'],
         ['Lodging & Attractions in Sugar Land Texas', 'https://novarahc.com/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
     ['Contact Us', null, [
-        ['Contact', 'https://novarahc.com/contact/'],
-        ['Referral Form', 'https://novarahc.com/contact/referral/'],
+        ['Contact', 'https://novarahc.com/https-novarahc-com-contact/'],
+        ['Referral Form', 'https://novarahc.com/https-novarahc-com-contact/referral/'],
+        ['Houston / Sugar Land, TX', 'https://novarahc.com/locations/houston-sugar-land-tx/'],
+        ['Washington DC Metro', 'https://novarahc.com/locations/washington-dc-metro/'],
     ]],
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
@@ -131,18 +144,21 @@ $nav = [
 ];
 
 /** External links (other domains) open in a new tab. */
+if (!function_exists('link_attrs')) {
 function link_attrs($href) {
     $ext = preg_match('#^https?://#', $href) && !str_starts_with($href, 'https://novarahc.com');
     return 'href="' . e($href) . '"' . ($ext ? ' target="_blank" rel="noopener"' : '');
 }
+}
 
 $conditions = [
-    ['Autism (ASD)', 'https://novarahc.com/healthcare-services/autism-therapy/'],
-    ['Depression', 'https://novarahc.com/healthcare-services/depression-therapy/'],
-    ['PTSD', 'https://novarahc.com/healthcare-services/ptsd-treatment-with-mert/'],
-    ['Anxiety', 'https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/'],
-    ['Traumatic Brain Injury', 'https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/'],
-    ['Sleep Disorders', 'https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/'],
+    ['Autism (ASD)', '/healthcare-services/autism-therapy/'],
+    ['Depression', '/healthcare-services/depression-therapy/'],
+    ['Postpartum Depression', '/healthcare-services/postpartum-depression-treatment/'],
+    ['PTSD', '/healthcare-services/ptsd-treatment-with-mert/'],
+    ['Anxiety', '/healthcare-services/anxiety-treatment/'],
+    ['Traumatic Brain Injury', '/healthcare-services/traumatic-brain-injury-treatment/'],
+    ['Sleep Disorders', '/healthcare-services/sleep-disorders-treatment/'],
 ];
 
 $steps = [
@@ -372,22 +388,38 @@ $schema = [
 <?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
-        <a href="<?= e($site['url']) ?>" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
+        <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
             <img src="<?= e($site['logo']) ?>" alt="Novara Healthcare logo" width="300" height="233" class="nav-logo h-11 w-auto sm:h-12">
         </a>
 
         <ul class="hidden items-center text-[14px] font-semibold xl:flex">
             <?php foreach ($nav as $n => [$label, $href, $items]): $alignRight = $n >= count($nav) - 2; ?>
-            <li class="group relative">
+            <?php if (!$items): ?>
+            <li><a href="<?= e($href) ?>" class="nav-link flex items-center whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Home' ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
+            <?php continue; endif; ?>
+<li class="group relative">
                 <?php if ($href): ?>
-                <a href="<?= e($href) ?>" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"><?= e($label) ?><?= $chev ?></a>
+                <a href="<?= e($href) ?>" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Home' ? ' aria-current="page"' : '' ?>><?= e($label) ?><?= $chev ?></a>
                 <?php else: ?>
-                <button type="button" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5" aria-haspopup="true"><?= e($label) ?><?= $chev ?></button>
+                <button type="button" class="nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 2xl:px-3.5"<?= $label === 'Home' ? ' aria-current="page"' : '' ?> aria-haspopup="true"><?= e($label) ?><?= $chev ?></button>
                 <?php endif; ?>
                 <div class="invisible absolute top-full w-72 translate-y-2 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 <?= $alignRight ? 'right-0' : 'left-1/2 -translate-x-1/2' ?>">
                     <ul class="rounded-3xl bg-white p-2 text-[15px] text-brand-950 shadow-soft ring-1 ring-brand-900/5">
-                        <?php foreach ($items as [$t, $h]): ?>
+                        <?php foreach ($items as $item): [$t, $h] = $item; $kids = $item[2] ?? []; ?>
+                        <?php if ($kids): ?>
+                        <li class="group/sub relative">
+                            <a class="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold transition hover:bg-brand-50 hover:text-brand-700 group-hover/sub:bg-brand-50 group-hover/sub:text-brand-700" <?= link_attrs($h) ?> aria-haspopup="true"><?= e($t) ?><svg class="h-4 w-4 text-slate-400 transition group-hover/sub:translate-x-0.5 group-hover/sub:text-brand-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.17 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></a>
+                            <div class="invisible absolute left-full top-0 w-64 -translate-x-1 pl-3 opacity-0 transition duration-200 group-focus-within/sub:visible group-focus-within/sub:translate-x-0 group-focus-within/sub:opacity-100 group-hover/sub:visible group-hover/sub:translate-x-0 group-hover/sub:opacity-100">
+                                <ul class="rounded-3xl bg-white p-2 text-[15px] text-brand-950 shadow-soft ring-1 ring-brand-900/5">
+                                    <?php foreach ($kids as [$kt, $kh]): ?>
+                                    <li><a class="block rounded-2xl px-4 py-3 font-semibold transition hover:bg-brand-50 hover:text-brand-700" <?= link_attrs($kh) ?>><?= e($kt) ?></a></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        </li>
+                        <?php else: ?>
                         <li><a class="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold transition hover:bg-brand-50 hover:text-brand-700" <?= link_attrs($h) ?>><?= e($t) ?><?php if (str_contains(link_attrs($h), '_blank')): ?><span class="text-xs text-slate-400" aria-hidden="true">↗</span><?php endif; ?></a></li>
+                        <?php endif; ?>
                         <?php endforeach; ?>
                     </ul>
                 </div>
@@ -415,15 +447,26 @@ $schema = [
     <div id="mobile-menu" class="mx-auto mt-2 hidden max-h-[calc(100svh-6rem)] max-w-[88rem] overflow-y-auto rounded-3xl bg-white p-2 shadow-soft ring-1 ring-brand-900/5 xl:hidden">
         <ul class="grid gap-0.5 text-base font-semibold text-brand-950">
             <?php foreach ($nav as [$label, $href, $items]): ?>
-            <li>
+            <?php if (!$items): ?>
+            <li><a href="<?= e($href) ?>" class="block rounded-2xl px-4 py-3 hover:bg-brand-50"><?= e($label) ?></a></li>
+            <?php continue; endif; ?>
+<li>
                 <details class="group">
                     <summary class="flex cursor-pointer list-none items-center justify-between rounded-2xl px-4 py-3 hover:bg-brand-50">
                         <?= e($label) ?>
                         <svg class="h-4 w-4 text-slate-400 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                     </summary>
                     <ul class="mb-2 ml-4 border-l border-brand-100 pl-2 text-[15px] font-medium text-slate-600">
-                        <?php foreach ($items as [$t, $h]): ?>
-                        <li><a class="block rounded-xl px-4 py-2.5 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($h) ?>><?= e($t) ?></a></li>
+                        <?php foreach ($items as $item): [$t, $h] = $item; $kids = $item[2] ?? []; ?>
+                        <li><a class="block rounded-xl px-4 py-2.5 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($h) ?>><?= e($t) ?></a>
+                            <?php if ($kids): ?>
+                            <ul class="mb-1 ml-4 border-l border-brand-100 pl-2 text-[14px]">
+                                <?php foreach ($kids as [$kt, $kh]): ?>
+                                <li><a class="block rounded-xl px-4 py-2 text-slate-500 hover:bg-brand-50 hover:text-brand-800" <?= link_attrs($kh) ?>><?= e($kt) ?></a></li>
+                                <?php endforeach; ?>
+                            </ul>
+                            <?php endif; ?>
+                        </li>
                         <?php endforeach; ?>
                     </ul>
                 </details>
@@ -557,7 +600,7 @@ $schema = [
                         Ask If TMS Is Right for You
                         <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span>
                     </a>
-                    <a href="https://novarahc.com/healthcare-services/tms-therapy/" class="inline-flex items-center justify-center px-4 py-3 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">How TMS Works</a>
+                    <a href="/healthcare-services/tms-therapy/" class="inline-flex items-center justify-center px-4 py-3 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">How TMS Works</a>
                 </div>
             </div>
 
@@ -728,7 +771,7 @@ $schema = [
                     </li>
                     <?php endforeach; ?>
                 </ul>
-                <a href="https://novarahc.com/about/" class="group mt-8 inline-flex items-center gap-2 font-bold text-brand-700 hover:text-brand-900">
+                <a href="/about/" class="group mt-8 inline-flex items-center gap-2 font-bold text-brand-700 hover:text-brand-900">
                     Read Our Full Story
                     <svg class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
                 </a>
@@ -746,7 +789,7 @@ $schema = [
             <h2 id="services-title" class="reveal max-w-3xl text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">
                 Compassion, combined with <em class="text-brand-600">cutting-edge</em> brain technology.
             </h2>
-            <a href="https://novarahc.com/healthcare-services/" class="reveal group inline-flex shrink-0 items-center gap-3 font-bold text-brand-800">
+            <a href="/healthcare-services/" class="reveal group inline-flex shrink-0 items-center gap-3 font-bold text-brand-800">
                 All Treatments
                 <span class="flex h-11 w-11 items-center justify-center rounded-full ring-1 ring-brand-900/15 transition group-hover:bg-brand-700 group-hover:text-white group-hover:ring-brand-700">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
@@ -803,7 +846,7 @@ $schema = [
                     <p>Magnetic eResonance Therapy (MeRT) is an advanced, non-invasive brain stimulation technique that uses highly individualized protocols to optimize brain function.</p>
                     <p>By analyzing your unique brainwave patterns through an EEG, MeRT targets areas of dysregulation with precisely tuned magnetic pulses to encourage neural connectivity and balance — building on decades of research into brainwave modulation.</p>
                 </div>
-                <a href="https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/" class="reveal group mt-10 inline-flex items-center gap-3 rounded-full bg-teal-300 py-2 pl-7 pr-2 font-bold text-brand-950 transition hover:bg-teal-200">
+                <a href="/healthcare-services/magnetic-eresonance-therapy/" class="reveal group mt-10 inline-flex items-center gap-3 rounded-full bg-teal-300 py-2 pl-7 pr-2 font-bold text-brand-950 transition hover:bg-teal-200">
                     How MeRT Works
                     <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition group-hover:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span>
                 </a>
@@ -1113,7 +1156,7 @@ $schema = [
                             <textarea id="message" name="message" rows="4" required class="w-full rounded-2xl border-0 bg-sand-50 px-4 py-3.5 text-brand-950 ring-1 ring-inset ring-brand-900/10 transition focus:bg-white focus:ring-2 focus:ring-teal-400"></textarea>
                         </div>
                         <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                            <p class="max-w-xs text-xs leading-relaxed text-slate-500">Please don’t include sensitive medical details. See our <a href="https://novarahc.com/privacy-policy/" class="underline">Privacy Policy</a>.</p>
+                            <p class="max-w-xs text-xs leading-relaxed text-slate-500">Please don’t include sensitive medical details. See our <a href="https://novarahc.com/privacy/" class="underline">Privacy Policy</a>.</p>
                             <button type="submit" class="group inline-flex shrink-0 items-center whitespace-nowrap justify-center gap-3 rounded-full bg-brand-700 py-2 pl-7 pr-2 font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
                                 Request a Free Consultation
                                 <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span>
@@ -1133,7 +1176,7 @@ $schema = [
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="grid gap-12 border-b border-brand-900/10 pb-14 md:grid-cols-2 lg:grid-cols-12">
             <div class="lg:col-span-4">
-                <a href="<?= e($site['url']) ?>" class="inline-block" aria-label="Novara Healthcare home">
+                <a href="/" class="inline-block" aria-label="Novara Healthcare home">
                     <img src="<?= e($site['logo']) ?>" alt="Novara Healthcare" width="300" height="233" loading="lazy" class="h-20 w-auto">
                 </a>
                 <p class="mt-6 max-w-xs leading-relaxed">Empowering minds, reshaping lives. Personalized MeRT and TMS therapy in Houston &amp; Sugar Land, TX and the Washington DC Metro.</p>
@@ -1150,21 +1193,21 @@ $schema = [
             <nav aria-label="Treatments" class="lg:col-span-2 lg:col-start-6">
                 <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Treatments</h2>
                 <ul class="mt-5 space-y-3 font-medium text-brand-950">
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/">MeRT Therapy</a></li>
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/healthcare-services/tms-therapy/">TMS Therapy</a></li>
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/healthcare-services/autism-therapy/">Autism Therapy</a></li>
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/healthcare-services/depression-therapy/">Depression Therapy</a></li>
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/healthcare-services/ptsd-treatment-with-mert/">PTSD Treatment</a></li>
+                    <li><a class="hover:text-teal-600" href="/healthcare-services/magnetic-eresonance-therapy/">MeRT Therapy</a></li>
+                    <li><a class="hover:text-teal-600" href="/healthcare-services/tms-therapy/">TMS Therapy</a></li>
+                    <li><a class="hover:text-teal-600" href="/healthcare-services/autism-therapy/">Autism Therapy</a></li>
+                    <li><a class="hover:text-teal-600" href="/healthcare-services/depression-therapy/">Depression Therapy</a></li>
+                    <li><a class="hover:text-teal-600" href="/healthcare-services/ptsd-treatment-with-mert/">PTSD Treatment</a></li>
                 </ul>
             </nav>
             <nav aria-label="Quick links" class="lg:col-span-2">
                 <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Novara</h2>
                 <ul class="mt-5 space-y-3 font-medium text-brand-950">
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/about/">About us</a></li>
+                    <li><a class="hover:text-teal-600" href="/about/">About us</a></li>
                     <li><a class="hover:text-teal-600" href="https://novarahc.com/research/">Research</a></li>
                     <li><a class="hover:text-teal-600" href="https://novarahc.com/video-resources/">Video resources</a></li>
                     <li><a class="hover:text-teal-600" href="https://novarahc.com/events-specials/">Events &amp; specials</a></li>
-                    <li><a class="hover:text-teal-600" href="https://novarahc.com/contact/referral/">Referral form</a></li>
+                    <li><a class="hover:text-teal-600" href="https://novarahc.com/https-novarahc-com-contact/referral/">Referral form</a></li>
                 </ul>
             </nav>
             <div class="lg:col-span-3">
@@ -1182,8 +1225,8 @@ $schema = [
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
             <ul class="flex gap-6">
                 <li><a class="hover:text-brand-900" href="https://novarahc.com/disclaimer/">Disclaimer</a></li>
-                <li><a class="hover:text-brand-900" href="https://novarahc.com/privacy-policy/">Privacy</a></li>
-                <li><a class="hover:text-brand-900" href="https://novarahc.com/terms-of-services/">Terms</a></li>
+                <li><a class="hover:text-brand-900" href="https://novarahc.com/privacy/">Privacy</a></li>
+                <li><a class="hover:text-brand-900" href="https://novarahc.com/terms/">Terms</a></li>
             </ul>
         </div>
     </div>

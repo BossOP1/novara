@@ -1,0 +1,52 @@
+<?php
+/**
+ * Local preview routing for PHP's built-in server.
+ *
+ *   php -S localhost:8001            (index.php hands unknown URLs to this file)
+ *   php -S localhost:8001 router.php (also works)
+ *
+ * Maps the site's clean URLs (/about/, /healthcare-services/tms-therapy/, …) to their PHP sources,
+ * using the same page list as build.php, so header and footer links work without building first.
+ * Netlify does not use this file: it serves the static dist/ folder.
+ */
+
+$root = __DIR__;
+$path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/');
+
+// Real files (assets, images, scripts) are served as-is
+if ($path !== '/' && is_file($root . $path)) {
+    return false;
+}
+
+// Build the route table from build.php's $pages list: 'src.php' => 'dest/index.html'
+static $routes = null;
+if ($routes === null) {
+    $routes = [];
+    preg_match_all("#'([^']+\.php)'\s*=>\s*'([^']+\.html)'#", file_get_contents($root . '/build.php'), $m, PREG_SET_ORDER);
+    foreach ($m as [, $src, $dest]) {
+        $url = '/' . preg_replace('#index\.html$#', '', $dest);
+        $routes[$url] = $src;
+    }
+}
+
+// /about → /about/
+if (!str_ends_with($path, '/') && isset($routes[$path . '/'])) {
+    header('Location: ' . $path . '/', true, 301);
+    return true;
+}
+
+if (isset($routes[$path])) {
+    $src = $routes[$path];
+    // Called from index.php for the homepage itself: let index.php carry on rendering
+    if ($src === 'index.php' && defined('NOVARA_FROM_INDEX')) {
+        return false;
+    }
+    chdir(dirname($root . '/' . $src));
+    require $root . '/' . $src;
+    return true;
+}
+
+http_response_code(404);
+echo '<!doctype html><meta charset="utf-8"><title>Not found</title><p style="font:16px system-ui;padding:2rem">Not found: '
+   . htmlspecialchars($path) . '. <a href="/">Go home</a></p>';
+return true;
