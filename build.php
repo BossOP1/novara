@@ -49,6 +49,7 @@ $pages = [
     'research.php'                => 'research/index.html',
     'video-resources.php'         => 'video-resources/index.html',
     'faq.php'                     => 'faq/index.html',
+    'tms-quiz.php'                => 'tms-quiz/index.html',
     'reviews.php'                 => 'reviews/index.html',
     'disclaimer.php'              => 'disclaimer/index.html',
     'privacy.php'                 => 'privacy/index.html',

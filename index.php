@@ -130,6 +130,7 @@ $nav = [
         ['Video Resources', '/video-resources/'],
         ['Reviews', '/reviews/'],
         ['FAQ', '/faq/'],
+        ['TMS & MeRT Quiz', '/tms-quiz/'],
         ['Events & Specials', '/events-specials/'],
         ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
@@ -387,7 +388,7 @@ $schema = [
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -444,6 +445,7 @@ $schema = [
                         '/video-resources/' => ['Patient stories and explainers', 'play'],
                         '/reviews/' => ['What patients and families say', 'star'],
                         '/faq/' => ['Answers about MeRT and TMS', 'help'],
+                        '/tms-quiz/' => ['See if TMS or MeRT may suit you', 'clip'],
                         '/events-specials/' => ['Open houses, webinars and offers', 'cal'],
                         'https://www.carecredit.com/apply/' => ['Flexible healthcare financing', 'card'],
                         '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/' => ['Hotels and things to do nearby', 'home'],
@@ -752,6 +754,8 @@ $schema = [
     </div>
 </section>
 
+<?php $quizCta = ['bg' => 'bg-sand-50']; include __DIR__ . '/partials/quiz-cta.php'; ?>
+
 <!-- ===================== About ===================== -->
 <section id="about" class="relative overflow-hidden bg-sand-50 py-16 lg:py-24" aria-labelledby="about-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
@@ -772,21 +776,14 @@ $schema = [
             <figure class="reveal relative lg:col-span-5" data-anim="wipe" data-parallax="0.05" style="--wipe:#faf8f4">
                 <div class="relative overflow-hidden rounded-[2rem]">
                     <img
-                        src="https://novarahc.com/wp-content/uploads/2026/04/Autism-Asn-1024x707.jpg"
-                        srcset="https://novarahc.com/wp-content/uploads/2026/04/Autism-Asn-768x530.jpg 768w, https://novarahc.com/wp-content/uploads/2026/04/Autism-Asn-1024x707.jpg 1024w, https://novarahc.com/wp-content/uploads/2026/04/Autism-Asn-1536x1061.jpg 1536w"
-                        sizes="(min-width: 1024px) 40vw, 100vw"
-                        alt="Young boy on the autism spectrum sitting quietly at a playground"
-                        width="1024" height="707" loading="lazy" decoding="async"
-                        class="aspect-[4/5] w-full object-cover object-[70%_center]">
+                        src="/assets/img/home/5651172096198184615.jpg"
+                        alt="Novara Healthcare team members in MeRT for autism shirts with Autism Moms of Houston at a community event"
+                        width="976" height="903" loading="lazy" decoding="async"
+                        class="aspect-[976/903] w-full object-cover object-top">
                     <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden="true"></div>
                     <figcaption class="absolute inset-x-6 bottom-6 font-display text-xl italic leading-snug text-white sm:text-2xl">
                         Care designed around how each child experiences the world.
                     </figcaption>
-                </div>
-                <!-- Sticker -->
-                <div class="absolute -right-3 -top-5 flex h-28 w-28 rotate-6 flex-col items-center justify-center rounded-full bg-teal-400 text-center text-brand-950 shadow-soft sm:-right-6 sm:h-32 sm:w-32">
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
-                    <span class="mt-1 text-[11px] font-extrabold uppercase leading-tight tracking-wider">Sensory-<br>friendly<br>clinic</span>
                 </div>
             </figure>
 
