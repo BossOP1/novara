@@ -31,7 +31,9 @@ $lp = [
     // When set, GTM loads with Consent Mode v2 (everything denied until the visitor
     // accepts) and the cookie banner appears. Use conversion tracking only: Google
     // doesn't allow remarketing audiences built from mental-health pages.
-    'gtm'       => '',
+    'gtm'       => 'GTM-MNCLPG2V',
+    // Microsoft Clarity project ID. Loads only after the visitor accepts cookies.
+    'clarity'   => 'zk4baly43q',
 ];
 
 if (!function_exists('e')) {
@@ -56,7 +58,7 @@ function lp_head(array $lp, string $title, string $desc, string $extraHead = '')
     <meta property="og:image" content="https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-1536x961.jpg">
     <link rel="icon" href="<?= e($lp['favicon']) ?>">
 
-<?php if (!empty($lp['gtm'])): ?>
+<?php if (!empty($lp['gtm']) || !empty($lp['clarity'])): ?>
     <!-- Consent Mode v2: deny by default, restore a saved choice, then load GTM -->
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -64,7 +66,20 @@ function lp_head(array $lp, string $title, string $desc, string $extraHead = '')
         gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
         gtag('set', 'ads_data_redaction', true);
         try { if (localStorage.getItem('lp_consent') === 'granted') gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', analytics_storage: 'granted' }); } catch (e) {}
+<?php if (!empty($lp['gtm'])): ?>
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','<?= e($lp['gtm']) ?>');
+<?php endif; ?>
+        // Microsoft Clarity: loaded only once the visitor has accepted cookies
+        window.lpLoadClarity = function () {
+            if (window.lpClarityLoaded || !<?= json_encode($lp['clarity'] ?? '') ?>) return;
+            window.lpClarityLoaded = true;
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", <?= json_encode($lp['clarity'] ?? '') ?>);
+        };
+        try { if (localStorage.getItem('lp_consent') === 'granted') lpLoadClarity(); } catch (e) {}
     </script>
 <?php endif; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,11 +193,11 @@ function lp_footer(array $lp): void { ?>
 
         <div class="mt-6 flex flex-col gap-2 text-xs sm:flex-row sm:items-center sm:justify-between">
             <p>© <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
-            <p class="flex flex-wrap gap-4"><?php if (!empty($lp['gtm'])): ?><button type="button" data-cookie-settings class="hover:text-brand-700">Cookie settings</button><?php endif; ?><a href="mailto:<?= e($lp['email']) ?>" class="hover:text-brand-700"><?= e($lp['email']) ?></a><a href="<?= e($lp['url']) ?>" class="hover:text-brand-700">novarahc.com</a></p>
+            <p class="flex flex-wrap gap-4"><?php if (!empty($lp['gtm']) || !empty($lp['clarity'])): ?><button type="button" data-cookie-settings class="hover:text-brand-700">Cookie settings</button><?php endif; ?><a href="mailto:<?= e($lp['email']) ?>" class="hover:text-brand-700"><?= e($lp['email']) ?></a><a href="<?= e($lp['url']) ?>" class="hover:text-brand-700">novarahc.com</a></p>
         </div>
     </div>
 </footer>
-<?php if (!empty($lp['gtm'])) lp_cookie_banner();
+<?php if (!empty($lp['gtm']) || !empty($lp['clarity'])) lp_cookie_banner();
 }
 
 /* Cookie banner, only rendered when a GTM ID is set. Accept and Reject get equal weight. */
@@ -190,7 +205,7 @@ function lp_cookie_banner(): void { ?>
 <div id="cookie-banner" role="dialog" aria-labelledby="cookie-title" hidden
      class="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-2xl bg-white p-5 shadow-2xl ring-1 ring-brand-900/10 sm:bottom-6">
     <p id="cookie-title" class="font-extrabold text-brand-950">Cookies on this page</p>
-    <p class="mt-1.5 text-sm leading-relaxed text-slate-600">With your permission we use cookies to measure how our ads perform. We never share what you enter in the form with ad platforms.</p>
+    <p class="mt-1.5 text-sm leading-relaxed text-slate-600">With your permission we use cookies to measure how our ads perform and to see how visitors use this page. We never share what you enter in the form with ad platforms.</p>
     <div class="mt-4 grid grid-cols-2 gap-2">
         <button type="button" data-consent="denied" class="rounded-xl bg-slate-100 py-3 text-sm font-extrabold text-brand-950 ring-1 ring-slate-200 hover:bg-slate-200">Reject</button>
         <button type="button" data-consent="granted" class="rounded-xl bg-brand-950 py-3 text-sm font-extrabold text-white hover:bg-brand-800">Accept</button>
@@ -206,6 +221,7 @@ function lp_cookie_banner(): void { ?>
         var v = b.dataset.consent;
         gtag('consent', 'update', { ad_storage: v, ad_user_data: v, analytics_storage: v });
         try { localStorage.setItem('lp_consent', v); } catch (e) {}
+        if (v === 'granted') lpLoadClarity();
         box.hidden = true;
     });
     document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
