@@ -12,6 +12,127 @@
   status = 301
   force = true
 
+# Old WordPress URLs (novarahc.com/page-sitemap.xml) → new pages. Same list as public/.htaccess.
+[[redirects]]
+  from = "/novarahc-com-about/"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/novarahc-com-about"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/https-novarahc-com-contact/referral/"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/https-novarahc-com-contact/referral"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/https-novarahc-com-contact/"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/https-novarahc-com-contact"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mert-fda-cleared-for-ptsd/"
+  to = "/healthcare-services/ptsd-treatment-with-mert/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mert-fda-cleared-for-ptsd"
+  to = "/healthcare-services/ptsd-treatment-with-mert/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy/"
+  to = "/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms-of-services/"
+  to = "/terms/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms-of-services"
+  to = "/terms/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sample-page/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sample-page"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/feed/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/feed"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/comments/feed/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/comments/feed"
+  to = "/"
+  status = 301
+  force = true
+
 # Security headers
 [[headers]]
   for = "/*"

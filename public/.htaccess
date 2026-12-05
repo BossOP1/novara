@@ -1,0 +1,33 @@
+# Novara Healthcare: Apache rules for the static site (dist/).
+# Old WordPress URLs (from novarahc.com/page-sitemap.xml) → new pages, 301 so search rankings carry over.
+# Pages whose address did not change need no rule. Netlify ignores this file: the same redirects are in netlify.toml.
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Force HTTPS and the non-www domain
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://novarahc.com/$1 [R=301,L]
+
+# ---------- Old WordPress pages → new pages ----------
+RewriteRule ^novarahc-com-about/?$                  /about/   [R=301,L]
+RewriteRule ^https-novarahc-com-contact/referral/?$ /contact/ [R=301,L]
+RewriteRule ^https-novarahc-com-contact/?$          /contact/ [R=301,L]
+RewriteRule ^mert-fda-cleared-for-ptsd/?$           /healthcare-services/ptsd-treatment-with-mert/ [R=301,L]
+RewriteRule ^locations/?$                           /contact/ [R=301,L]
+RewriteRule ^privacy-policy/?$                      /privacy/ [R=301,L]
+RewriteRule ^terms-of-services/?$                   /terms/   [R=301,L]
+RewriteRule ^sample-page/?$                         /         [R=301,L]
+RewriteRule ^(comments/)?feed/?$                    /         [R=301,L]
+RewriteRule ^index\.php$                            /         [R=301,L]
+
+# Add the trailing slash to page URLs (e.g. /faq → /faq/)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
