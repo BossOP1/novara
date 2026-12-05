@@ -12,8 +12,8 @@ $site = [
     'phone'     => '(713) 818-4809',
     'phone_raw' => '+17138184809',
     'email'     => 'info@novarahealthtx.com',
-    'logo'      => 'https://novarahc.com/wp-content/uploads/2026/03/Novara-Healthcare-Logo.png',
-    'favicon'   => 'https://novarahc.com/wp-content/uploads/2026/03/cropped-favicon1-192x192.png',
+    'logo'      => 'https://novarahc.com/assets/img/novara-logo.png',
+    'favicon'   => 'https://novarahc.com/assets/img/favicon-192.png',
 ];
 // Location pages show the clinic's own phone number (header, sticky CTA, footer).
 $site['phone'] = $loc['phone'];
@@ -168,7 +168,7 @@ $schema = [
     <meta name="twitter:image" content="<?= e($page['image']) ?>">
 
     <link rel="icon" href="<?= e($site['favicon']) ?>" sizes="192x192">
-    <link rel="apple-touch-icon" href="https://novarahc.com/wp-content/uploads/2026/03/cropped-favicon1-180x180.png">
+    <link rel="apple-touch-icon" href="https://novarahc.com/assets/img/favicon-180.png">
     <link rel="preload" as="image" href="<?= e($loc['hero']) ?>" fetchpriority="high">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

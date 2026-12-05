@@ -16,8 +16,8 @@ $lp = [
     'url'       => 'https://novarahc.com/',
     'lp_url'    => defined('LP_URL') ? LP_URL : 'https://novarahc.com/lp/tms/',
     'email'     => 'info@novarahealthmd.com',
-    'logo'      => 'https://novarahc.com/wp-content/uploads/2026/03/Novara-Healthcare-Logo.png',
-    'favicon'   => 'https://novarahc.com/wp-content/uploads/2026/03/cropped-favicon1-192x192.png',
+    'logo'      => 'https://novarahc.com/assets/img/novara-logo.png',
+    'favicon'   => 'https://novarahc.com/assets/img/favicon-192.png',
     'area'      => 'Maryland',
     'street'    => '2401 Brandermill Suite 330',
     'city'      => 'Gambrills, MD 21054',
@@ -55,7 +55,7 @@ function lp_head(array $lp, string $title, string $desc, string $extraHead = '')
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= e($title) ?>">
     <meta property="og:description" content="<?= e($desc) ?>">
-    <meta property="og:image" content="https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-1536x961.jpg">
+    <meta property="og:image" content="https://novarahc.com/assets/img/apollo/apollo-clinician-patient.jpg">
     <link rel="icon" href="<?= e($lp['favicon']) ?>">
 
 <?php if (!empty($lp['gtm']) || !empty($lp['clarity'])): ?>
