@@ -1,0 +1,50 @@
+# Novara Healthcare: rules for hosting the PHP source directly (CyberPanel / OpenLiteSpeed git deploy).
+# Clean URLs (/about/, /healthcare-services/…/) are routed to their PHP pages by router.php,
+# using the same page list as build.php. Netlify ignores this file (it serves the built dist/ folder,
+# whose rules are in public/.htaccess and netlify.toml).
+# OpenLiteSpeed: after changing this file, restart LiteSpeed in CyberPanel so it is reloaded.
+
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# ---------- Force HTTPS and the non-www domain ----------
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://novarahc.com/$1 [R=301,L]
+
+# ---------- Keep source and internal files private ----------
+# Hidden files and folders (.git, .gitignore, …), except Let's Encrypt checks
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (^|/)\. - [F,L]
+# Source folders and internal documents
+RewriteRule ^(partials|public|ghl|assets/client-data|assets/apollo-tms)(/|$) - [F,L]
+RewriteRule \.(md|docx?|toml|py|sh|lock)$ - [F,L]
+
+# ---------- Old WordPress pages → new pages (same list as public/.htaccess) ----------
+RewriteRule ^novarahc-com-about/?$                  /about/    [R=301,L]
+RewriteRule ^https-novarahc-com-contact/referral/?$ /referral/ [R=301,L]
+RewriteRule ^https-novarahc-com-contact/?$          /contact/  [R=301,L]
+RewriteRule ^mert-fda-cleared-for-ptsd/?$           /healthcare-services/ptsd-treatment-with-mert/ [R=301,L]
+RewriteRule ^locations/?$                           /contact/  [R=301,L]
+RewriteRule ^privacy-policy/?$                      /privacy/  [R=301,L]
+RewriteRule ^terms-of-services/?$                   /terms/    [R=301,L]
+RewriteRule ^sample-page/?$                         /          [R=301,L]
+RewriteRule ^(comments/)?feed/?$                    /          [R=301,L]
+
+# ---------- No direct .php URLs (one clean URL per page) ----------
+# /index.php → /
+RewriteCond %{THE_REQUEST} \s/+index\.php[\s?]
+RewriteRule ^index\.php$ / [R=301,L]
+# Any other .php typed in the browser is hidden (the landing page's own .php files stay reachable)
+RewriteCond %{THE_REQUEST} \s/+([^?\s]*\.php)[\s?]
+RewriteCond %1 !^lp/
+RewriteRule \.php$ - [R=404,L]
+
+# ---------- Clean URLs → PHP pages ----------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ router.php [L]
+</IfModule>
