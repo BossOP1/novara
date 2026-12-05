@@ -30,7 +30,7 @@ $qc = ($quizCta ?? []) + [
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
                     </span>
                 </a>
-                <p class="text-sm text-white/55">8 questions · Answers stay private</p>
+                <p class="text-sm text-white/55">8 questions · About 2 minutes</p>
             </div>
         </div>
     </div>

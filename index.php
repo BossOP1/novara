@@ -27,29 +27,6 @@ $site = [
 /* Set by build.php when rendering the static site for Netlify. */
 $isStatic = defined('STATIC_BUILD') && STATIC_BUILD;
 
-/* ---------- Simple contact form handler (local / PHP hosting only) ---------- */
-$formStatus = null;
-if (!$isStatic && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['contact_form'])) {
-    $first   = trim(strip_tags($_POST['first_name'] ?? ''));
-    $last    = trim(strip_tags($_POST['last_name'] ?? ''));
-    $phone   = trim(strip_tags($_POST['phone'] ?? ''));
-    $email   = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
-    $message = trim(strip_tags($_POST['message'] ?? ''));
-    $location = trim(strip_tags($_POST['location'] ?? ''));
-    $service  = trim(strip_tags($_POST['service'] ?? ''));
-    $honey   = $_POST['website'] ?? '';
-
-    if ($honey !== '') {
-        $formStatus = 'success'; // silently drop bots
-    } elseif ($first === '' || !$email || $message === '' || $location === '' || $service === '') {
-        $formStatus = 'error';
-    } else {
-        $body = "Name: $first $last\nPhone: $phone\nEmail: $email\nPreferred location: $location\nService of interest: $service\n\n$message";
-        $headers = 'From: ' . $site['email'] . "\r\nReply-To: $email";
-        $formStatus = @mail($site['email'], 'New website enquiry — ' . "$first $last", $body, $headers) ? 'success' : 'error';
-    }
-}
-
 if (!function_exists('e')) { function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); } }
 
 /** Editorial label row used at the top of each section. */
@@ -1187,61 +1164,31 @@ $schema = [
                     <h3 class="font-display text-2xl text-brand-950 sm:text-3xl">Request a Free Consultation</h3>
                     <p class="mt-2 text-slate-500">Tell us a little about what you’re looking for and a patient coordinator will be in touch.</p>
 
-                    <?php if ($formStatus === 'success'): ?>
-                        <div class="mt-6 rounded-2xl bg-teal-50 p-4 font-semibold text-teal-700 ring-1 ring-teal-200" role="status">Thank you! A patient coordinator will be in touch shortly.</div>
-                    <?php elseif ($formStatus === 'error'): ?>
-                        <div class="mt-6 rounded-2xl bg-red-50 p-4 font-semibold text-red-700 ring-1 ring-red-200" role="alert">Something went wrong. Please check your details or call us at <?= e($site['phone']) ?>.</div>
-                    <?php endif; ?>
-                    <?php if ($isStatic): ?>
-                        <div id="form-success" class="mt-6 hidden rounded-2xl bg-teal-50 p-4 font-semibold text-teal-700 ring-1 ring-teal-200" role="status">Thank you! A patient coordinator will be in touch shortly.</div>
-                    <?php endif; ?>
-
-                    <?php if ($isStatic): /* Netlify Forms: detected at deploy time, submissions appear in the Netlify dashboard */ ?>
-                    <form name="contact" method="POST" action="/?sent=1#contact" data-netlify="true" netlify-honeypot="website" class="mt-8 grid gap-5 sm:grid-cols-2">
-                        <input type="hidden" name="form-name" value="contact">
-                    <?php else: ?>
-                    <form method="post" action="#contact" class="mt-8 grid gap-5 sm:grid-cols-2">
-                    <?php endif; ?>
-                        <input type="hidden" name="contact_form" value="1">
-                        <div class="hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-                        <?php foreach ([
-                            ['first_name', 'First name', 'text', 'given-name', true],
-                            ['last_name', 'Last name', 'text', 'family-name', false],
-                            ['phone', 'Phone', 'tel', 'tel', false],
-                            ['email', 'Email', 'email', 'email', true],
-                        ] as [$n, $l, $t, $ac, $req]): ?>
-                        <div>
-                            <label for="<?= $n ?>" class="mb-2 block text-sm font-semibold text-brand-950"><?= $l ?><?= $req ? ' <span class="text-teal-600">*</span>' : '' ?></label>
-                            <input id="<?= $n ?>" name="<?= $n ?>" type="<?= $t ?>" autocomplete="<?= $ac ?>" <?= $req ? 'required' : '' ?> class="w-full rounded-2xl border-0 bg-sand-50 px-4 py-3.5 text-brand-950 ring-1 ring-inset ring-brand-900/10 transition placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-teal-400">
-                        </div>
-                        <?php endforeach; ?>
-                        <?php foreach ([
-                            ['location', 'Preferred Location', ['Sugar Land, TX', 'Gambrills, MD']],
-                            ['service', 'Service of Interest', ['TMS Therapy', 'MeRT Therapy', 'Other Services']],
-                        ] as [$n, $l, $opts]): ?>
-                        <div>
-                            <label for="<?= $n ?>" class="mb-2 block text-sm font-semibold text-brand-950"><?= $l ?> <span class="text-teal-600">*</span></label>
-                            <div class="relative">
-                                <select id="<?= $n ?>" name="<?= $n ?>" required class="w-full appearance-none rounded-2xl border-0 bg-sand-50 bg-none py-3.5 pl-4 pr-11 text-brand-950 ring-1 ring-inset ring-brand-900/10 transition focus:bg-white focus:ring-2 focus:ring-teal-400 invalid:text-slate-400">
-                                    <option value="" disabled selected>Select…</option>
-                                    <?php foreach ($opts as $o): ?><option value="<?= e($o) ?>" class="text-brand-950"><?= e($o) ?></option><?php endforeach; ?>
-                                </select>
-                                <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
-                            </div>
-                        </div>
-                        <?php endforeach; ?>
-                        <div class="sm:col-span-2">
-                            <label for="message" class="mb-2 block text-sm font-semibold text-brand-950">How can we help? <span class="text-teal-600">*</span></label>
-                            <textarea id="message" name="message" rows="4" required class="w-full rounded-2xl border-0 bg-sand-50 px-4 py-3.5 text-brand-950 ring-1 ring-inset ring-brand-900/10 transition focus:bg-white focus:ring-2 focus:ring-teal-400"></textarea>
-                        </div>
-                        <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                            <p class="max-w-xs text-xs leading-relaxed text-slate-500">Please don’t include sensitive medical details. See our <a href="/privacy/" class="underline">Privacy Policy</a>.</p>
-                            <button type="submit" class="group inline-flex shrink-0 items-center whitespace-nowrap justify-center gap-3 rounded-full bg-brand-700 py-2 pl-7 pr-2 font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
-                                Request a Free Consultation
-                                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span>
-                            </button>
-                        </div>
-                    </form>
+                    <div class="relative mt-6 min-h-[560px]">
+                        <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
+                        </p>
+                        <iframe
+                            src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
+                            style="width:100%;height:100%;min-height:847px;border:none;border-radius:8px"
+                            id="inline-y1YRU5i5TlWvJkSP3laM"
+                            data-layout="{'id':'INLINE'}"
+                            data-trigger-type="alwaysShow"
+                            data-trigger-value=""
+                            data-activation-type="alwaysActivated"
+                            data-activation-value=""
+                            data-deactivation-type="neverDeactivate"
+                            data-deactivation-value=""
+                            data-form-name="new-website-form"
+                            data-height="847"
+                            data-layout-iframe-id="inline-y1YRU5i5TlWvJkSP3laM"
+                            data-form-id="y1YRU5i5TlWvJkSP3laM"
+                            data-cookie-consent="true"
+                            data-cookie-consent-provider="auto"
+                            title="Request a free consultation: contact form">
+                        </iframe>
+                        <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1357,13 +1304,6 @@ $schema = [
                 setIcon(heroVideo.paused);
             });
         }
-    }
-
-    // Netlify Forms redirect back here with ?sent=1 — show the thank-you message
-    const formOk = document.getElementById('form-success');
-    if (formOk && new URLSearchParams(location.search).has('sent')) {
-        formOk.classList.remove('hidden');
-        history.replaceState(null, '', location.pathname + '#contact');
     }
 
     // Lightweight YouTube embed: load the player only on click

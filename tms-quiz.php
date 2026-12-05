@@ -1,8 +1,8 @@
 <?php
 /**
  * Novara Healthcare — TMS & MeRT patient pre-screening quiz (built to /tms-quiz/).
- * Header, nav and footer match partials/legal.php. Scoring runs in the browser only:
- * answers are never sent or stored, so no health information leaves the visitor's device.
+ * Header, nav and footer match partials/legal.php. The quiz itself is a GoHighLevel (LeadConnector)
+ * quiz embed: questions, scoring, results and the contact step are all managed in GHL.
  */
 
 $site = [
@@ -82,64 +82,8 @@ $nav = [
 $page = [
     'url'   => $site['url'] . 'tms-quiz/',
     'title' => 'TMS & MeRT Pre-Screening Quiz | Novara Healthcare',
-    'desc'  => 'Take our free 2-minute TMS and MeRT pre-screening quiz to see whether TMS or MeRT therapy may be worth exploring for you. Private: your answers never leave your device.',
+    'desc'  => 'Take our free 2-minute TMS and MeRT pre-screening quiz to see whether TMS or MeRT therapy may be worth exploring for you. Then talk it through with our team in a free consultation.',
     'image' => $site['url'] . 'assets/img/about/team-community.jpg',
-];
-
-/* ---------- Quiz questions (id, question, helper text, [value => label]) ---------- */
-$quiz = [
-    ['condition', 'What condition or symptoms are you experiencing?', 'Choose the one that best describes your main concern.', [
-        'depression' => 'Depression',
-        'anxiety'    => 'Anxiety / PTSD',
-        'autism'     => 'Autism Spectrum Disorder (ASD)',
-        'tbi'        => 'Brain Injury (TBI)',
-        'other'      => 'Other / Not sure',
-    ]],
-    ['diagnosis', 'Have you received a formal diagnosis?', '', [
-        'psychiatrist' => 'Yes, by a psychiatrist',
-        'other-pro'    => 'Yes, by another healthcare professional',
-        'none'         => 'I experience symptoms but have no formal diagnosis',
-        'evaluating'   => 'Currently undergoing evaluation',
-    ]],
-    ['duration', 'How long have you been experiencing these symptoms?', '', [
-        'lt6'   => 'Less than 6 months',
-        '6-12'  => '6–12 months',
-        '1-2'   => '1–2 years',
-        'gt2'   => 'More than 2 years',
-    ]],
-    ['impact', 'How much do your symptoms affect your daily life?', 'Think about work, school, relationships, sleep and everyday tasks.', [
-        'minimal'  => 'Minimal impact',
-        'mild'     => 'Mild impact',
-        'moderate' => 'Moderate impact',
-        'severe'   => 'Severe impact',
-    ]],
-    ['treatments', 'What treatments have you tried previously?', '', [
-        'meds'     => 'Antidepressant medications',
-        'therapy'  => 'Psychotherapy / Counselling',
-        'multiple' => 'Multiple treatments',
-        'other'    => 'Other treatments',
-        'none'     => 'No previous treatment',
-    ]],
-    ['response', 'How much have previous treatments helped you?', '', [
-        'significant' => 'Significant improvement',
-        'some'        => 'Some improvement, but symptoms persist',
-        'little'      => 'Little or no improvement',
-        'returned'    => 'Symptoms returned after improvement',
-        'na'          => 'Not applicable',
-    ]],
-    ['medical', 'Do any of these medical considerations apply to you?', 'These help our clinicians plan safely. They don’t automatically rule treatment out.', [
-        'seizures' => 'History of seizures or epilepsy',
-        'metal'    => 'Metal implants or electronic devices in or near the head',
-        'neuro'    => 'History of neurological conditions or brain injury',
-        'none'     => 'None of the above',
-        'unsure'   => 'Not sure',
-    ]],
-    ['age', 'What is your age group?', '', [
-        'u18'   => 'Under 18',
-        '18-39' => '18–39',
-        '40-64' => '40–64',
-        '65+'   => '65 or older',
-    ]],
 ];
 
 /* ---------- Structured data ---------- */
@@ -154,7 +98,7 @@ $schema = [
             'description' => $page['desc'],
             'isPartOf'    => ['@id' => $site['url'] . '#website'],
             'publisher'   => ['@type' => 'MedicalClinic', 'name' => $site['name'], 'url' => $site['url']],
-            'dateModified'=> '2026-12-01',
+            'dateModified'=> '2026-12-05',
         ],
         [
             '@type' => 'BreadcrumbList',
@@ -470,7 +414,7 @@ $schema = [
                 <ul class="mt-5 flex flex-wrap gap-2 text-sm font-semibold text-brand-800">
                     <li class="rounded-full bg-white px-4 py-2 ring-1 ring-brand-900/10">8 questions</li>
                     <li class="rounded-full bg-white px-4 py-2 ring-1 ring-brand-900/10">About 2 minutes</li>
-                    <li class="rounded-full bg-white px-4 py-2 ring-1 ring-brand-900/10">Answers stay on your device</li>
+                    <li class="rounded-full bg-white px-4 py-2 ring-1 ring-brand-900/10">Reviewed by our team</li>
                 </ul>
             </div>
         </div>
@@ -480,90 +424,19 @@ $schema = [
 <!-- ===================== Quiz ===================== -->
 <section class="bg-white py-14 lg:py-20">
     <div class="mx-auto max-w-3xl px-4 sm:px-6">
-        <div id="quiz" class="overflow-hidden rounded-[2rem] bg-sand-50 ring-1 ring-brand-900/10 shadow-soft">
-
-            <!-- Progress -->
-            <div id="quiz-progress-wrap" class="border-b border-brand-900/10 px-6 py-5 sm:px-10">
-                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">
-                    <p id="quiz-step-label" aria-live="polite">Question 1 of <?= count($quiz) ?></p>
-                    <p id="quiz-pct">0%</p>
-                </div>
-                <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-brand-900/10" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="<?= count($quiz) ?>" aria-valuenow="0" id="quiz-bar-wrap">
-                    <div id="quiz-bar" class="h-full w-0 rounded-full bg-teal-500 transition-[width] duration-500 ease-out"></div>
-                </div>
-            </div>
-
-            <form id="quiz-form" class="px-6 py-8 sm:px-10 sm:py-10" novalidate>
-                <?php foreach ($quiz as $i => [$id, $q, $help, $opts]): ?>
-                <fieldset class="quiz-step<?= $i ? ' hidden' : '' ?>" data-step="<?= $i ?>" data-id="<?= e($id) ?>">
-                    <legend class="font-display text-3xl font-normal leading-tight text-brand-950 sm:text-4xl" tabindex="-1"><span class="text-teal-600"><?= $i + 1 ?>.</span> <?= e($q) ?></legend>
-                    <?php if ($help): ?><p class="mt-3 text-slate-500"><?= e($help) ?></p><?php endif; ?>
-                    <div class="mt-7 grid gap-3">
-                        <?php foreach ($opts as $val => $label): ?>
-                        <label class="quiz-opt group flex cursor-pointer items-center gap-4 rounded-2xl bg-white px-5 py-4 font-semibold text-brand-950 ring-1 ring-brand-900/10 transition hover:ring-brand-400 has-[:checked]:bg-brand-50 has-[:checked]:ring-2 has-[:checked]:ring-brand-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-500">
-                            <input type="radio" name="<?= e($id) ?>" value="<?= e($val) ?>" data-label="<?= e($label) ?>" class="peer sr-only">
-                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full ring-2 ring-brand-900/20 transition peer-checked:bg-brand-700 peer-checked:ring-brand-700" aria-hidden="true">
-                                <svg class="h-3.5 w-3.5 text-white opacity-0 transition group-has-[:checked]:opacity-100" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-                            </span>
-                            <span><?= e($label) ?></span>
-                        </label>
-                        <?php endforeach; ?>
-                    </div>
-                </fieldset>
-                <?php endforeach; ?>
-
-                <div id="quiz-nav" class="mt-8 flex items-center justify-between gap-4">
-                    <button type="button" id="quiz-back" class="invisible inline-flex items-center gap-2 rounded-full px-4 py-3 font-bold text-brand-700 hover:bg-brand-50">
-                        <svg class="h-4 w-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
-                        Back
-                    </button>
-                    <button type="submit" id="quiz-next" disabled class="inline-flex items-center gap-2 rounded-full bg-brand-700 px-7 py-3.5 font-bold text-white transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-40">
-                        <span id="quiz-next-label">Next</span> <?= $arrow ?>
-                    </button>
-                </div>
-            </form>
-
-            <!-- Result (filled in by script) -->
-            <div id="quiz-result" class="hidden px-6 py-10 sm:px-10" tabindex="-1" aria-live="polite">
-                <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600"><span class="h-2 w-2 rounded-full bg-teal-500" aria-hidden="true"></span>Your pre-screening result</p>
-                <h2 id="res-title" class="mt-4 font-display text-3xl font-normal leading-tight text-brand-950 sm:text-4xl"></h2>
-                <p id="res-body" class="mt-4 text-lg leading-relaxed text-slate-600"></p>
-
-                <div id="res-flags" class="mt-6 hidden rounded-[1.5rem] bg-amber-50 p-6 text-amber-950 ring-1 ring-amber-200">
-                    <p class="font-bold">Something our clinicians will review with you</p>
-                    <ul id="res-flags-list" class="mt-3 space-y-2 leading-relaxed"></ul>
-                </div>
-
-                <div id="res-options" class="mt-8 grid gap-4 sm:grid-cols-2"></div>
-
-                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <a href="/contact/#consult" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-700 px-7 py-4 font-bold text-white transition hover:bg-brand-800">Book a free consultation <?= $arrow ?></a>
-                    <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center rounded-full px-7 py-4 font-bold text-brand-800 ring-1 ring-brand-200 transition hover:bg-brand-50">Call <?= e($site['phone']) ?></a>
-                </div>
-
-                <!-- ===== HIPAA FORM SLOT =====
-                     Paste your HIPAA-compliant form embed (iframe or script) inside #quiz-lead-form below.
-                     The section stays hidden while the slot is empty, so visitors never see a blank box.
-                     When the quiz finishes, the answers are available to your form's code as
-                     window.novaraQuiz (e.g. { condition: "depression", impact: "severe", ..., result: "explore" })
-                     and as a "novara:quiz-complete" event on document, so you can pre-fill hidden fields.
-                     Never put quiz answers in a URL or in a non-HIPAA form/analytics tool. -->
-                <section id="quiz-lead" class="mt-10 hidden rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-900/10 sm:p-8" aria-labelledby="quiz-lead-title">
-                    <h3 id="quiz-lead-title" class="font-display text-2xl text-brand-950">Share your results with our team</h3>
-                    <p class="mt-2 leading-relaxed text-slate-600">Leave your details and a patient coordinator will review your answers and contact you.</p>
-                    <div id="quiz-lead-form" class="mt-6"></div>
-                </section>
-
-                <details class="group mt-8 rounded-2xl bg-white ring-1 ring-brand-900/10">
-                    <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-bold text-brand-950">
-                        Your answers
-                        <svg class="h-4 w-4 text-slate-400 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
-                    </summary>
-                    <dl id="res-answers" class="space-y-3 border-t border-brand-900/10 px-5 py-4 text-sm"></dl>
-                </details>
-
-                <button type="button" id="quiz-restart" class="mt-6 font-bold text-brand-700 hover:text-brand-900">Start over</button>
-            </div>
+        <!-- GHL quiz embed (edit questions, scoring and results in GoHighLevel) -->
+        <div id="quiz" class="relative">
+            <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
+                <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading quiz…
+            </p>
+            <iframe
+                src="https://api.leadconnectorhq.com/widget/quiz/EvWIFcqCBQNdughyEe2S"
+                style="position:relative;width:100%;min-height:480px;border:none"
+                scrolling="no"
+                id="EvWIFcqCBQNdughyEe2S"
+                title="TMS &amp; MeRT pre-screening quiz">
+            </iframe>
+            <script src="https://link.msgsndr.com/js/form_embed.js"></script>
         </div>
 
         <!-- Crisis + disclaimer -->
@@ -571,7 +444,7 @@ $schema = [
             <p class="font-bold">Need help right now?</p>
             <p class="mt-2 leading-relaxed text-brand-100/80">If you or someone you know is in crisis or having thoughts of suicide, call or text <a href="tel:988" class="font-bold text-teal-300 underline">988</a> (Suicide &amp; Crisis Lifeline, 24/7). In an emergency, call 911. TMS and MeRT are not emergency treatments.</p>
         </div>
-        <p class="mt-6 text-sm leading-relaxed text-slate-500"><strong class="text-slate-700">Disclaimer:</strong> This questionnaire is for preliminary screening only. It does not provide a diagnosis or confirm eligibility for TMS or MeRT therapy. A qualified healthcare professional will determine treatment suitability following an individual clinical evaluation. Your answers are processed in your browser and are not sent to or stored by Novara Healthcare. See our <a href="/disclaimer/" class="font-semibold text-brand-700 hover:text-brand-900">medical disclaimer</a>.</p>
+        <p class="mt-6 text-sm leading-relaxed text-slate-500"><strong class="text-slate-700">Disclaimer:</strong> This questionnaire is for preliminary screening only. It does not provide a diagnosis or confirm eligibility for TMS or MeRT therapy. A qualified healthcare professional will determine treatment suitability following an individual clinical evaluation. Your answers and contact details are shared with Novara Healthcare’s patient team so we can follow up with you. See our <a href="/disclaimer/" class="font-semibold text-brand-700 hover:text-brand-900">medical disclaimer</a>.</p>
     </div>
 </section>
 
@@ -667,156 +540,6 @@ $schema = [
         entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
-<script>
-/* TMS & MeRT pre-screening quiz. Everything runs in the browser: answers are never sent or stored. */
-(() => {
-    const form = document.getElementById('quiz-form');
-    const steps = [...form.querySelectorAll('.quiz-step')];
-    const total = steps.length;
-    const back = document.getElementById('quiz-back');
-    const next = document.getElementById('quiz-next');
-    const nextLabel = document.getElementById('quiz-next-label');
-    const bar = document.getElementById('quiz-bar');
-    const barWrap = document.getElementById('quiz-bar-wrap');
-    const stepLabel = document.getElementById('quiz-step-label');
-    const pct = document.getElementById('quiz-pct');
-    const progressWrap = document.getElementById('quiz-progress-wrap');
-    const result = document.getElementById('quiz-result');
-    let cur = 0;
-
-    const val = id => form.querySelector(`input[name="${id}"]:checked`)?.value;
-    const label = id => form.querySelector(`input[name="${id}"]:checked`)?.dataset.label;
-    const answered = () => steps.filter(s => val(s.dataset.id)).length;
-
-    function show(i, focus = true) {
-        cur = i;
-        steps.forEach((s, n) => s.classList.toggle('hidden', n !== i));
-        back.classList.toggle('invisible', i === 0);
-        next.disabled = !val(steps[i].dataset.id);
-        nextLabel.textContent = i === total - 1 ? 'See my result' : 'Next';
-        stepLabel.textContent = `Question ${i + 1} of ${total}`;
-        const done = answered();
-        bar.style.width = (done / total * 100) + '%';
-        pct.textContent = Math.round(done / total * 100) + '%';
-        barWrap.setAttribute('aria-valuenow', done);
-        if (focus) steps[i].querySelector('legend').focus({ preventScroll: true });
-    }
-
-    let autoTimer;
-    form.addEventListener('change', () => {
-        show(cur, false);
-        // Move on automatically after a short pause so the choice is visible
-        clearTimeout(autoTimer);
-        if (cur < total - 1) autoTimer = setTimeout(() => show(cur + 1), 350);
-    });
-    form.addEventListener('submit', e => {
-        e.preventDefault();
-        clearTimeout(autoTimer);
-        if (!val(steps[cur].dataset.id)) return;
-        cur < total - 1 ? show(cur + 1) : finish();
-    });
-    back.addEventListener('click', () => { clearTimeout(autoTimer); if (cur > 0) show(cur - 1); });
-
-    document.getElementById('quiz-restart').addEventListener('click', () => {
-        form.reset();
-        result.classList.add('hidden');
-        form.classList.remove('hidden');
-        progressWrap.classList.remove('hidden');
-        show(0);
-        document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    const pages = {
-        tms:        ['TMS therapy', '/healthcare-services/tms-therapy/', 'FDA-cleared for major depressive disorder, often considered when antidepressants or talk therapy haven’t helped enough.'],
-        mert:       ['MeRT', '/healthcare-services/magnetic-eresonance-therapy/', 'Personalized, EEG-guided magnetic stimulation. Its use for this condition is off-label.'],
-        depression: ['Depression treatment', '/healthcare-services/depression-therapy/', 'How we approach depression that hasn’t responded to other care.'],
-        anxiety:    ['Anxiety treatment', '/healthcare-services/anxiety-treatment/', 'Learn how MeRT is being explored for anxiety.'],
-        ptsd:       ['PTSD treatment', '/healthcare-services/ptsd-treatment-with-mert/', 'Learn how MeRT is being explored for PTSD.'],
-        autism:     ['Autism and MeRT', '/healthcare-services/autism-therapy/', 'How MeRT is being explored for children and adults with autism.'],
-        tbi:        ['Brain injury treatment', '/healthcare-services/traumatic-brain-injury-treatment/', 'Learn how MeRT is being explored after traumatic brain injury.'],
-        services:   ['All treatments', '/healthcare-services/', 'See the conditions we treat and the therapies we offer.'],
-    };
-    const byCondition = {
-        depression: ['tms', 'depression'],
-        anxiety:    ['anxiety', 'ptsd'],
-        autism:     ['autism', 'mert'],
-        tbi:        ['tbi', 'mert'],
-        other:      ['services', 'mert'],
-    };
-    const therapyName = { depression: 'TMS or MeRT', anxiety: 'MeRT', autism: 'MeRT', tbi: 'MeRT', other: 'TMS or MeRT' };
-
-    function finish() {
-        const a = Object.fromEntries(steps.map(s => [s.dataset.id, val(s.dataset.id)]));
-
-        // Simple indicator of how much a specialist consultation is likely to add, not an eligibility score
-        let score = 0;
-        score += { minimal: 0, mild: 1, moderate: 2, severe: 3 }[a.impact];
-        score += { lt6: 0, '6-12': 1, '1-2': 1, gt2: 2 }[a.duration];
-        score += { significant: 0, some: 2, little: 3, returned: 2, na: 0 }[a.response];
-        score += { psychiatrist: 1, 'other-pro': 1, none: 0, evaluating: 0 }[a.diagnosis];
-        if (a.treatments === 'multiple') score += 1;
-
-        const therapy = therapyName[a.condition];
-        let title, body;
-        if (score >= 6) {
-            title = `Your answers suggest ${therapy} may be worth exploring.`;
-            body = 'You’ve described symptoms that are having a real effect on your life, and other approaches haven’t fully resolved them. That’s often when people look into TMS or MeRT. A free consultation with our team is the best next step to find out whether it’s suitable for you.';
-        } else if (score >= 3) {
-            title = `${therapy} could be an option to discuss.`;
-            body = 'Some of your answers suggest TMS or MeRT may be worth talking through with our team. In a free consultation we’ll look at your history, symptoms and goals, and explain your options honestly, including whether another approach makes more sense first.';
-        } else {
-            title = 'A conversation with our team is a good next step.';
-            body = 'Based on your answers, it’s too early to say whether TMS or MeRT is right for you. Many people start with medication or talk therapy, and that may be the best path. If you’d like to understand all your options, our patient coordinators are happy to talk, with no obligation.';
-        }
-        // Hand the answers to the HIPAA form (if one has been added to #quiz-lead-form)
-        window.novaraQuiz = { ...a, result: score >= 6 ? 'explore' : score >= 3 ? 'discuss' : 'conversation' };
-        document.dispatchEvent(new CustomEvent('novara:quiz-complete', { detail: window.novaraQuiz }));
-        const leadForm = document.getElementById('quiz-lead-form');
-        document.getElementById('quiz-lead').classList.toggle('hidden', !leadForm.children.length);
-
-        if (a.diagnosis === 'none' || a.diagnosis === 'evaluating') {
-            body += ' Because you don’t have a formal diagnosis yet, our clinicians will start with a full evaluation.';
-        }
-
-        const flags = [];
-        if (a.medical === 'seizures') flags.push('A history of seizures or epilepsy can affect whether TMS or MeRT is safe for you. Our clinicians will review your history carefully before recommending any treatment.');
-        if (a.medical === 'metal') flags.push('Metal implants or electronic devices in or near the head (for example cochlear implants, aneurysm clips or stimulators) may rule out magnetic stimulation. Please bring details of any implants to your consultation.');
-        if (a.medical === 'unsure') flags.push('You weren’t sure about your medical history. That’s fine: we’ll go through seizures, implants and neurological conditions with you before any treatment.');
-        if (a.medical === 'neuro' && a.condition !== 'tbi') flags.push('You mentioned a neurological condition or brain injury. Our clinicians will take this into account when planning care.');
-        if (a.age === 'u18') flags.push('For anyone under 18, a parent or guardian should book the consultation. Treatment options for children and teens are decided case by case.');
-        if (a.age === '65+') flags.push('Age alone doesn’t rule out treatment. We’ll review your overall health and medications as part of your evaluation.');
-
-        document.getElementById('res-title').textContent = title;
-        document.getElementById('res-body').textContent = body;
-        const flagBox = document.getElementById('res-flags');
-        document.getElementById('res-flags-list').innerHTML = flags.map(f => `<li class="flex gap-3"><span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true"></span><span>${f}</span></li>`).join('');
-        flagBox.classList.toggle('hidden', !flags.length);
-
-        const keys = [...byCondition[a.condition]];
-        if (a.condition === 'depression' && score >= 3) keys.splice(1, 0, 'mert');
-        document.getElementById('res-options').innerHTML = keys.slice(0, 2).map(k => {
-            const [name, href, text] = pages[k];
-            return `<a href="${href}" class="group rounded-[1.5rem] bg-white p-6 ring-1 ring-brand-900/10 transition hover:ring-brand-400">
-                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Learn more</p>
-                <p class="mt-2 font-display text-2xl text-brand-950 group-hover:text-brand-700">${name}</p>
-                <p class="mt-2 text-sm leading-relaxed text-slate-600">${text}</p></a>`;
-        }).join('');
-
-        document.getElementById('res-answers').innerHTML = steps.map(s => {
-            const q = s.querySelector('legend').textContent.replace(/^\d+\.\s*/, '');
-            return `<div><dt class="text-slate-500">${q}</dt><dd class="mt-0.5 font-semibold text-brand-950">${label(s.dataset.id)}</dd></div>`;
-        }).join('');
-
-        form.classList.add('hidden');
-        progressWrap.classList.add('hidden');
-        result.classList.remove('hidden');
-        document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        result.focus({ preventScroll: true });
-    }
-
-    show(0, false);
-})();
 </script>
 <?php include __DIR__ . '/partials/booking.php'; ?>
 </body>

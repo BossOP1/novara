@@ -267,7 +267,7 @@ $schema = [
             .eeg-path { animation: none; stroke-dashoffset: 0; }
         }
         /* LeadConnector form: sit above the loading note once shown */
-        #inline-VTaPJ2RsmQibnG0BVy7i { position: relative; z-index: 1; background: #fff !important; }
+        #inline-y1YRU5i5TlWvJkSP3laM { position: relative; z-index: 1; background: #fff !important; }
     </style>
 
     <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
@@ -783,7 +783,7 @@ $schema = [
     </div>
 </section>
 
-<?php $quizCta = ['title' => 'See if TMS <em class="text-teal-300">may suit you.</em>', 'text' => 'Answer 8 quick questions about your symptoms and what you’ve tried so far. It takes about 2 minutes, and your answers stay on your device.']; include __DIR__ . '/partials/quiz-cta.php'; ?>
+<?php $quizCta = ['title' => 'See if TMS <em class="text-teal-300">may suit you.</em>', 'text' => 'Answer 8 quick questions about your symptoms and what you’ve tried so far. It takes about 2 minutes, and our team can follow up with a free consultation.']; include __DIR__ . '/partials/quiz-cta.php'; ?>
 
 <!-- ===================== FAQ ===================== -->
 <section id="faq" class="bg-white py-20 lg:py-28" aria-labelledby="faq-title">
@@ -844,9 +844,9 @@ $schema = [
                             <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
                         </p>
                         <iframe
-                            src="https://api.leadconnectorhq.com/widget/form/VTaPJ2RsmQibnG0BVy7i"
-                            style="width:100%;height:100%;min-height:560px;border:none;border-radius:8px"
-                            id="inline-VTaPJ2RsmQibnG0BVy7i"
+                            src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
+                            style="width:100%;height:100%;min-height:847px;border:none;border-radius:8px"
+                            id="inline-y1YRU5i5TlWvJkSP3laM"
                             data-layout="{'id':'INLINE'}"
                             data-trigger-type="alwaysShow"
                             data-trigger-value=""
@@ -854,10 +854,10 @@ $schema = [
                             data-activation-value=""
                             data-deactivation-type="neverDeactivate"
                             data-deactivation-value=""
-                            data-form-name="Mykohi g ads"
-                            data-height="undefined"
-                            data-layout-iframe-id="inline-VTaPJ2RsmQibnG0BVy7i"
-                            data-form-id="VTaPJ2RsmQibnG0BVy7i"
+                            data-form-name="new-website-form"
+                            data-height="847"
+                            data-layout-iframe-id="inline-y1YRU5i5TlWvJkSP3laM"
+                            data-form-id="y1YRU5i5TlWvJkSP3laM"
                             data-cookie-consent="true"
                             data-cookie-consent-provider="auto"
                             title="See if TMS is right for you: enquiry form">
