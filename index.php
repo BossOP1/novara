@@ -347,7 +347,8 @@ $schema = [
         @keyframes tmsTarget { 0%, 100% { opacity: .45; transform: scale(.85); } 45% { opacity: 1; transform: scale(1.15); } }
         .tms-coil { animation: tmsCoil 5s ease-in-out infinite; }
         @keyframes tmsCoil { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-        @media (prefers-reduced-motion: reduce) {
+        /* No motion for visitors who ask for it, and on phones (under 768px) */
+        @media (prefers-reduced-motion: reduce), (max-width: 767px) {
             .reveal, .reveal[data-anim] { opacity: 1; transform: none; transition: none; }
             .reveal[data-anim="wipe"]::after { display: none; }
             .reveal[data-anim="wipe"] img { scale: 1; }
@@ -355,6 +356,11 @@ $schema = [
             .tms-ring { animation: none; opacity: .5; }
             .tms-target, .tms-coil { animation: none; }
             .hero-in { opacity: 1; animation: none; }
+            .animate-pulse { animation: none !important; }
+            .animate-ping { animation: none !important; opacity: 0; }
+        }
+        /* The EEG line keeps animating on phones; it only stops when the visitor asks for less motion */
+        @media (prefers-reduced-motion: reduce) {
             .eeg-path { animation: none; stroke-dashoffset: 0; }
         }
     </style>
@@ -1317,6 +1323,9 @@ $schema = [
         b.replaceWith(f);
     }));
 
+    // No motion on phones or when the visitor asks for less motion
+    const noMotion = () => window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches;
+
     // Reviews slider (native scroll-snap + buttons, progress and gentle autoplay)
     const track = document.getElementById('rv-track');
     if (track) {
@@ -1354,7 +1363,7 @@ $schema = [
 
         let timer = null;
         const play = () => {
-            if (timer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (timer || noMotion()) return;
             timer = setInterval(() => { track.scrollLeft >= max() - 4 ? track.scrollTo({ left: 0 }) : track.scrollBy({ left: step() }); setTimeout(update, 450); }, 6000);
         };
         const stop = () => { clearInterval(timer); timer = null; };
@@ -1381,9 +1390,10 @@ $schema = [
 
     // Gentle parallax on a few large visuals
     const parallax = [...document.querySelectorAll('[data-parallax]')];
-    if (parallax.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (parallax.length && !noMotion()) {
         let ticking = false;
         const move = () => {
+            if (noMotion()) { parallax.forEach(el => { el.style.translate = ''; }); ticking = false; return; }
             const vh = window.innerHeight;
             parallax.forEach(el => {
                 const r = el.getBoundingClientRect();
