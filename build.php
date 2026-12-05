@@ -131,6 +131,10 @@ function copy_dir(string $from, string $to): int {
 if (is_dir($root . '/assets')) {
     printf("✓ Copied %d file(s) from /assets\n", copy_dir($root . '/assets', $dist . '/assets'));
 }
+// /wp-content → dist/wp-content (files kept from the old WordPress site at their original URLs: research PDFs, images)
+if (is_dir($root . '/wp-content')) {
+    printf("✓ Copied %d file(s) from /wp-content\n", copy_dir($root . '/wp-content', $dist . '/wp-content'));
+}
 // /lp → dist/lp (landing page images; PHP sources and briefs are skipped)
 if (is_dir($root . '/lp')) {
     printf("✓ Copied %d file(s) from /lp\n", copy_dir($root . '/lp', $dist . '/lp'));

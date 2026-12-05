@@ -67,10 +67,10 @@ $services = [
     [
         'title'  => 'Autism Spectrum Disorder (ASD) Clinic',
         'text'   => 'A safe, sensory-friendly space for children and families, pairing MeRT with compassionate, individualized support.',
-        'img'    => '/assets/img/autism/aut-family-play.jpg',
-        'srcset' => '',
-        'pos'    => '55% center',
-        'alt'    => 'Family playing together with a young child on the living room floor',
+        'img'    => 'https://novarahc.com/wp-content/uploads/2026/04/hero-autism-Dj6R_GE2-1024x576.jpg',
+        'srcset' => 'https://novarahc.com/wp-content/uploads/2026/04/hero-autism-Dj6R_GE2-768x432.jpg 768w, https://novarahc.com/wp-content/uploads/2026/04/hero-autism-Dj6R_GE2-1024x576.jpg 1024w, https://novarahc.com/wp-content/uploads/2026/04/hero-autism-Dj6R_GE2.jpg 1920w',
+        'pos'    => '30% center',
+        'alt'    => 'Clinician comforting a smiling child at a sensory-friendly autism clinic',
         'href'   => '/healthcare-services/autism-therapy/',
         'tags'   => ['Children & families', 'Sensory-friendly'],
     ],
@@ -251,12 +251,12 @@ $schema = [
     <meta property="og:title" content="<?= e($site['title']) ?>">
     <meta property="og:description" content="<?= e($site['desc']) ?>">
     <meta property="og:url" content="<?= e($site['url']) ?>">
-    <meta property="og:image" content="https://novarahc.com/assets/img/apollo/apollo-clinician-patient.jpg">
+    <meta property="og:image" content="https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-1536x961.jpg">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?= e($site['title']) ?>">
     <meta name="twitter:description" content="<?= e($site['desc']) ?>">
-    <meta name="twitter:image" content="https://novarahc.com/assets/img/apollo/apollo-clinician-patient.jpg">
+    <meta name="twitter:image" content="https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-1536x961.jpg">
 
     <link rel="icon" href="<?= e($site['favicon']) ?>" sizes="192x192">
     <link rel="apple-touch-icon" href="https://novarahc.com/assets/img/favicon-180.png">
@@ -954,7 +954,7 @@ $schema = [
         <div class="reveal lg:col-span-7" data-anim="zoom">
             <div class="relative aspect-video overflow-hidden rounded-[2rem] bg-brand-950 shadow-soft">
                 <button type="button" data-yt="rj8oVwvnZ6E" data-title="The Doctors: MeRT as a brain treatment for autism" class="group absolute inset-0 h-full w-full" aria-label="Play video: The Doctors feature on MeRT for autism">
-                    <img src="/assets/img/autism/yt-rj8oVwvnZ6E.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+                    <img src="https://novarahc.com/wp-content/uploads/2026/03/video_00.png" alt="" width="1162" height="576" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
                     <span class="absolute inset-0 bg-brand-950/25 transition group-hover:bg-brand-950/10" aria-hidden="true"></span>
                     <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl backdrop-blur transition duration-300 group-hover:scale-110 group-hover:bg-teal-300 sm:h-24 sm:w-24" aria-hidden="true">
                         <span class="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2.4s]"></span>

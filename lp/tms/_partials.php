@@ -55,7 +55,7 @@ function lp_head(array $lp, string $title, string $desc, string $extraHead = '')
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= e($title) ?>">
     <meta property="og:description" content="<?= e($desc) ?>">
-    <meta property="og:image" content="https://novarahc.com/assets/img/apollo/apollo-clinician-patient.jpg">
+    <meta property="og:image" content="https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-1536x961.jpg">
     <link rel="icon" href="<?= e($lp['favicon']) ?>">
 
 <?php if (!empty($lp['gtm']) || !empty($lp['clarity'])): ?>
