@@ -51,7 +51,7 @@ $services = [
         'pos'    => '62% center',
         'alt'    => 'Patient relaxing in the Apollo TMS therapy chair during a session, with the Apollo unit beside him',
         'href'   => '/healthcare-services/tms-therapy/',
-        'tags'   => ['Depression', 'No sedation', 'FDA-cleared'],
+        'tags'   => ['Depression', 'OCD', 'No sedation', 'FDA-cleared'],
     ],
     [
         'title'  => 'Magnetic eResonance Therapy (MeRT)',
@@ -617,7 +617,7 @@ $schema = [
                 </div>
                 <div class="border-l border-white/15 py-6 pl-6 md:pl-8">
                     <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-white/60">Clinics</p>
-                    <p class="mt-3 font-display text-lg sm:text-xl">Sugar Land, TX<br><span class="text-white/65">&amp; DC Metro</span></p>
+                    <p class="mt-3 font-display text-lg sm:text-xl">Sugar Land, TX<br><span class="text-white/65">&amp; Gambrills, MD</span></p>
                 </div>
             </div>
         </div>
@@ -1130,7 +1130,7 @@ $schema = [
             <div class="text-white lg:col-span-5">
                 <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="contact-title" class="mt-5 font-display text-5xl font-normal leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-7xl">Things can get <em class="text-teal-300">better.</em></h2>
-                <p class="mt-6 max-w-md text-lg leading-relaxed text-brand-100/75">Get the information you need to decide whether MeRT may benefit you or your loved one. No pressure, no commitment.</p>
+                <p class="mt-6 max-w-md text-lg leading-relaxed text-brand-100/75">Get the information you need to decide whether MeRT or TMS may benefit you or your loved one. No pressure, no commitment.</p>
 
                 <dl class="mt-12 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-5">
