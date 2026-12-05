@@ -15,7 +15,7 @@ RewriteRule ^(.*)$ https://novarahc.com/$1 [R=301,L]
 
 # ---------- Old WordPress pages → new pages ----------
 RewriteRule ^novarahc-com-about/?$                  /about/   [R=301,L]
-RewriteRule ^https-novarahc-com-contact/referral/?$ /contact/ [R=301,L]
+RewriteRule ^https-novarahc-com-contact/referral/?$ /referral/ [R=301,L]
 RewriteRule ^https-novarahc-com-contact/?$          /contact/ [R=301,L]
 RewriteRule ^mert-fda-cleared-for-ptsd/?$           /healthcare-services/ptsd-treatment-with-mert/ [R=301,L]
 RewriteRule ^locations/?$                           /contact/ [R=301,L]

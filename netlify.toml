@@ -27,13 +27,13 @@
 
 [[redirects]]
   from = "/https-novarahc-com-contact/referral/"
-  to = "/contact/"
+  to = "/referral/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/https-novarahc-com-contact/referral"
-  to = "/contact/"
+  to = "/referral/"
   status = 301
   force = true
 

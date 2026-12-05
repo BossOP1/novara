@@ -305,7 +305,7 @@ $schema = [
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -368,7 +368,7 @@ $schema = [
                         'https://www.carecredit.com/apply/' => ['Flexible healthcare financing', 'card'],
                         '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/' => ['Hotels and things to do nearby', 'home'],
                         '/contact/' => ['Call, email or send a message', 'chat'],
-                        'https://novarahc.com/https-novarahc-com-contact/referral/' => ['For physicians and care teams', 'clip'],
+                        '/referral/' => ['For physicians and care teams', 'clip'],
                         '/locations/houston-sugar-land-tx/' => ['5501 Cabrera Dr, Sugar Land', 'pin'],
                         '/locations/washington-dc-metro/' => ['2401 Brandermill Blvd, Gambrills', 'pin'],
                         'https://novarahealthcare.clientsecure.me/' => ['Forms, appointments and messages', 'lock'],
@@ -653,7 +653,7 @@ $schema = [
                     <h3 class="mt-4 font-display text-3xl font-normal">Refer a patient</h3>
                     <p class="mt-4 leading-relaxed text-white/70">Thank you for trusting Novara Healthcare with your patient’s care. Complete our online referral form and upload any additional documentation, or follow the fax/email instructions on the page.</p>
                     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                        <a href="https://novarahc.com/https-novarahc-com-contact/referral/" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">Referral Form <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5"><?= $arrow ?></span></a>
+                        <a href="/referral/" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">Referral Form <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5"><?= $arrow ?></span></a>
                         <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold ring-1 ring-white/25 transition hover:bg-white/10"><?= e($site['phone']) ?></a>
                     </div>
                 </div>
@@ -863,7 +863,7 @@ $schema = [
                     <li><a class="hover:text-teal-600" href="/video-resources/">Video resources</a></li>
                     <li><a class="hover:text-teal-600" href="/events-specials/">Events &amp; specials</a></li>
                     <li><a class="hover:text-teal-600" href="/contact/">Contact us</a></li>
-                    <li><span class="">Referral form</span></li>
+                    <li><a class="hover:text-teal-600" href="/referral/">Referral form</a></li>
                 </ul>
             </nav>
             <div class="lg:col-span-3">

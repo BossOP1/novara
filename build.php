@@ -50,6 +50,7 @@ $pages = [
     'video-resources.php'         => 'video-resources/index.html',
     'faq.php'                     => 'faq/index.html',
     'tms-quiz.php'                => 'tms-quiz/index.html',
+    'referral.php'                => 'referral/index.html',
     'blog.php'                    => 'blog/index.html',
     'blog-sample-post.php'        => 'blog/sample-post/index.html',
     'reviews.php'                 => 'reviews/index.html',
