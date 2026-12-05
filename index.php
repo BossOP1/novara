@@ -1006,17 +1006,17 @@ $schema = [
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <?php section_label('Reviews', 'From families & providers'); ?>
 
-        <div class="mt-12 flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
-            <h2 id="reviews-title" class="reveal max-w-2xl text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">
+        <div class="mt-10 flex flex-col justify-between gap-6 sm:mt-12 md:flex-row md:items-end md:gap-8">
+            <h2 id="reviews-title" class="reveal max-w-2xl text-balance font-display text-[2.3rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-5xl lg:text-6xl">
                 Kind words from our <em class="text-brand-600">community.</em>
             </h2>
-            <div class="reveal flex items-center gap-5">
-                <p class="font-display text-lg text-brand-950" aria-hidden="true"><span id="rv-count">01</span> <span class="text-slate-400">/ <?= str_pad(count($reviews), 2, '0', STR_PAD_LEFT) ?></span></p>
+            <div class="reveal flex shrink-0 items-center gap-4 sm:gap-5">
+                <p class="whitespace-nowrap font-display text-lg text-brand-950" aria-hidden="true"><span id="rv-count">01</span> <span class="text-slate-400">/ <?= str_pad(count($reviews), 2, '0', STR_PAD_LEFT) ?></span></p>
                 <div class="flex gap-2">
-                    <button id="rv-prev" type="button" class="flex h-14 w-14 items-center justify-center rounded-full text-brand-900 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white hover:ring-brand-700 disabled:pointer-events-none disabled:opacity-30" aria-label="Previous review" aria-controls="rv-track">
+                    <button id="rv-prev" type="button" class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full text-brand-900 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white hover:ring-brand-700 disabled:pointer-events-none disabled:opacity-30" aria-label="Previous review" aria-controls="rv-track">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
                     </button>
-                    <button id="rv-next" type="button" class="flex h-14 w-14 items-center justify-center rounded-full bg-brand-700 text-white transition hover:bg-brand-800 disabled:pointer-events-none disabled:opacity-30" aria-label="Next review" aria-controls="rv-track">
+                    <button id="rv-next" type="button" class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-brand-700 text-white transition hover:bg-brand-800 disabled:pointer-events-none disabled:opacity-30" aria-label="Next review" aria-controls="rv-track">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                     </button>
                 </div>
@@ -1025,16 +1025,16 @@ $schema = [
 
     </div>
 
-    <div id="rv-track" class="rv-pad reveal mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-400 [&::-webkit-scrollbar]:hidden" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Patient and provider reviews">
+    <div id="rv-track" class="rv-pad reveal mt-8 flex snap-x sm:mt-12 snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-400 [&::-webkit-scrollbar]:hidden" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Patient and provider reviews">
             <?php foreach ($reviews as $i => [$q, $who, $role]): $dark = $i % 2 === 0; ?>
-            <figure class="relative flex min-h-[380px] shrink-0 basis-[86%] snap-start flex-col justify-between overflow-hidden rounded-[2rem] p-8 sm:basis-[62%] sm:p-10 lg:basis-[560px] <?= $dark ? 'bg-brand-900 text-white' : 'bg-white text-brand-950 ring-1 ring-inset ring-brand-900/5' ?>" aria-roledescription="slide" aria-label="Review <?= $i + 1 ?> of <?= count($reviews) ?>">
-                <svg class="pointer-events-none absolute -right-3 -top-4 h-40 w-40 <?= $dark ? 'text-white/[.05]' : 'text-brand-900/[.04]' ?>" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.3 4.5 10 4.5 13.4c0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.3-3.3-3.1-3.3-.3 0-.7 0-.9.1.5-1.7 2-3.3 3.8-4.2L9.6 6zm9 0c-3.1 1.3-5.1 4-5.1 7.4 0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.3-3.3-3.1-3.3-.3 0-.7 0-.9.1.5-1.7 2-3.3 3.8-4.2L18.6 6z"/></svg>
+            <figure class="relative flex shrink-0 basis-[88%] snap-start flex-col justify-between overflow-hidden rounded-[1.5rem] p-6 sm:basis-[62%] sm:rounded-[2rem] sm:p-8 lg:min-h-[380px] lg:basis-[560px] lg:p-10 <?= $dark ? 'bg-brand-900 text-white' : 'bg-white text-brand-950 ring-1 ring-inset ring-brand-900/5' ?>" aria-roledescription="slide" aria-label="Review <?= $i + 1 ?> of <?= count($reviews) ?>">
+                <svg class="pointer-events-none absolute -right-3 -top-4 h-28 w-28 sm:h-40 sm:w-40 <?= $dark ? 'text-white/[.05]' : 'text-brand-900/[.04]' ?>" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.3 4.5 10 4.5 13.4c0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.3-3.3-3.1-3.3-.3 0-.7 0-.9.1.5-1.7 2-3.3 3.8-4.2L9.6 6zm9 0c-3.1 1.3-5.1 4-5.1 7.4 0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.3-3.3-3.1-3.3-.3 0-.7 0-.9.1.5-1.7 2-3.3 3.8-4.2L18.6 6z"/></svg>
                 <div class="relative">
                     <div class="flex gap-1 <?= $dark ? 'text-teal-300' : 'text-amber-400' ?>" aria-label="5 out of 5 stars"><?php for ($s = 0; $s < 5; $s++): ?><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg><?php endfor; ?></div>
-                    <blockquote class="mt-7 font-display text-xl font-normal leading-[1.4] sm:text-[1.6rem]">“<?= e($q) ?>”</blockquote>
+                    <blockquote class="mt-5 font-display text-[1.08rem] font-normal leading-[1.5] sm:mt-7 sm:text-xl sm:leading-[1.45] lg:text-[1.6rem] lg:leading-[1.4]">“<?= e($q) ?>”</blockquote>
                 </div>
-                <figcaption class="relative mt-10 flex items-center gap-4 border-t pt-6 <?= $dark ? 'border-white/10' : 'border-brand-900/10' ?>">
-                    <span class="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold <?= $dark ? 'bg-teal-300 text-brand-950' : 'bg-brand-50 text-brand-800' ?>"><?= e(str_replace('.', '', $who)) ?></span>
+                <figcaption class="relative mt-6 flex sm:mt-10 items-center gap-4 border-t pt-6 <?= $dark ? 'border-white/10' : 'border-brand-900/10' ?>">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold sm:h-12 sm:w-12 <?= $dark ? 'bg-teal-300 text-brand-950' : 'bg-brand-50 text-brand-800' ?>"><?= e(str_replace('.', '', $who)) ?></span>
                     <span>
                         <span class="block font-bold"><?= e($who) ?></span>
                         <span class="text-sm <?= $dark ? 'text-white/60' : 'text-slate-500' ?>"><?= e($role) ?></span>
@@ -1343,7 +1343,13 @@ $schema = [
             if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
         });
         track.addEventListener('scroll', update, { passive: true });
-        window.addEventListener('resize', update);
+        // Keep the current review in place when the screen is resized or rotated
+        let rvIdx = 0, rvT = null;
+        track.addEventListener('scroll', () => { if (!rvT) rvIdx = track.scrollLeft >= max() - 4 ? slides.length - 1 : Math.round(track.scrollLeft / step()); }, { passive: true });
+        window.addEventListener('resize', () => {
+            clearTimeout(rvT);
+            rvT = setTimeout(() => { track.scrollTo({ left: rvIdx === slides.length - 1 ? max() : Math.min(rvIdx * step(), max()), behavior: 'instant' }); rvT = null; update(); }, 150);
+        });
         update();
 
         let timer = null;
