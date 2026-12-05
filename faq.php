@@ -4,6 +4,7 @@
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
  * MeRT answers from novarahc.com/faq/; TMS answers from the TMS therapy page.
  */
+require_once __DIR__ . '/partials/seo-head.php';
 
 $site = [
     'name'      => 'Novara Healthcare',
@@ -70,6 +71,11 @@ $nav = [
         ['Events & Specials', '/events-specials/'],
         ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
+    ['Locations', null, [
+        ['Houston / Sugar Land, TX (77479)', '/locations/houston-sugar-land-tx/'],
+        ['Washington DC Metro / Gambrills, MD (21054)', '/locations/washington-dc-metro/'],
+        ['Sugar Land Hotels & Lodging Guide', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
+    ]],
     ['Contact', '/contact/', []],
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
@@ -85,6 +91,7 @@ $page = [
     'desc'  => 'Answers to common questions about MeRT and TMS at Novara Healthcare: how sessions work, side effects, results, sleep tips, safety, insurance and payment.',
     'image' => $site['url'] . 'assets/img/apollo/apollo-clinician-consult.jpg',
 ];
+$seoKeywords = 'MeRT FAQ, TMS FAQ, MeRT therapy side effects safety, is TMS covered by insurance, MeRT cost CareCredit, Sugar Land TX TMS questions, Gambrills MD MeRT answers';
 
 /* ---------- FAQ content ----------
    MeRT answers: novarahc.com/faq/ (wording kept, typos fixed). TMS answers: the TMS therapy page.
@@ -159,6 +166,15 @@ $schema = [
             'mainEntity'  => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1] . (isset($f[2]) ? ' ' . implode('; ', $f[2]) . '.' : '')]], $allFaqs),
         ],
         [
+            '@type'     => 'MedicalClinic',
+            '@id'       => $site['url'] . '#clinic',
+            'name'      => $site['name'],
+            'url'       => $site['url'],
+            'logo'      => $site['logo'],
+            'telephone' => $site['phone_raw'],
+            'address'   => ['@type' => 'PostalAddress', 'streetAddress' => '5501 Cabrera Dr Suite 503', 'addressLocality' => 'Sugar Land', 'addressRegion' => 'TX', 'postalCode' => '77479', 'addressCountry' => 'US'],
+        ],
+        [
             '@type' => 'BreadcrumbList',
             'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $site['url']],
@@ -167,6 +183,7 @@ $schema = [
         ],
     ],
 ];
+$schema = novara_enrich_schema($schema, $seoKeywords);
 ?>
 <!DOCTYPE html>
 <html lang="en-US" class="scroll-smooth scroll-pt-28">
@@ -177,8 +194,9 @@ $schema = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page['title']) ?></title>
     <meta name="description" content="<?= e($page['desc']) ?>">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="<?= e($page['url']) ?>">
+    <?php novara_seo_meta(['keywords' => $seoKeywords]); ?>
     <meta name="theme-color" content="#061a35">
 
     <meta property="og:type" content="website">
@@ -279,7 +297,7 @@ $schema = [
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="is-solid fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -358,6 +376,7 @@ $schema = [
                     'Treatments' => ['Not sure which is right for you?', 'Book a free consultation', '/contact/#consult'],
                     'Conditions' => ['Not sure where to start?', 'Talk to our team', '/contact/'],
                     'Resources'  => ['Have a question?', 'Talk to our team', '/contact/'],
+                    'Locations'  => ['Texas (77479) & Maryland (21054)', 'Contact our team', '/contact/'],
                     'Contact Us' => ['New Patient Coordinator', $site['phone'], 'tel:' . $site['phone_raw']],
                 ][$label] ?? null;
                 if ($footer && !$navLive($footer[2])) $footer = null;
@@ -404,7 +423,7 @@ $schema = [
             <a href="tel:<?= e($site['phone_raw']) ?>" class="nav-link hidden h-11 w-11 items-center justify-center rounded-full sm:flex xl:hidden 2xl:flex" aria-label="Call <?= e($site['phone']) ?>" title="<?= e($site['phone']) ?>">
                 <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
             </a>
-            <a href="/contact/#consult" class="nav-cta group hidden items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-sm font-bold sm:inline-flex">
+            <a href="#consult" class="nav-cta group hidden items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-sm font-extrabold sm:inline-flex">
                 <span class="xl:hidden 2xl:inline">Book a Consultation</span><span class="hidden xl:inline 2xl:hidden">Book Now</span>
                 <span class="nav-cta-dot flex h-8 w-8 items-center justify-center rounded-full transition group-hover:translate-x-0.5"><?= $arrow ?></span>
             </a>
@@ -445,7 +464,7 @@ $schema = [
         </ul>
         <div class="mt-2 grid grid-cols-2 gap-2 border-t border-brand-100 p-2 pt-4">
             <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call <?= e($site['phone']) ?></a>
-            <a href="/contact/#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Book a Consultation</a>
+            <a href="#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-extrabold text-white">Book a Consultation</a>
         </div>
     </div>
 </header>
@@ -468,7 +487,13 @@ $schema = [
                     Questions? <em class="text-teal-600">We’ve got answers.</em>
                 </span>
             </h1>
-            <p class="hero-in text-lg leading-relaxed text-slate-600 [animation-delay:.2s] lg:col-span-5 lg:pb-3">Everything you need to know about MeRT and TMS at Novara Healthcare: how sessions work, what to expect, how to get the most from treatment, and how to pay for it.</p>
+            <div class="hero-in [animation-delay:.2s] lg:col-span-5 lg:pb-3">
+                <p class="text-lg leading-relaxed text-slate-600">Everything you need to know about MeRT and TMS at Novara Healthcare: how sessions work, what to expect, how to get the most from treatment, and how to pay for it.</p>
+                <div class="mt-6 flex flex-wrap gap-2.5">
+                    <a href="#consult" class="inline-flex items-center justify-center rounded-full bg-brand-700 px-6 py-3 text-sm font-extrabold text-white shadow-soft transition hover:bg-brand-800">Book a Free Consultation</a>
+                    <a href="/tms-quiz/" class="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-900 ring-1 ring-brand-900/15 transition hover:bg-brand-50">Take Candidacy Quiz</a>
+                </div>
+            </div>
         </div>
 
         <!-- Search -->
@@ -480,6 +505,22 @@ $schema = [
         <p id="faq-count" class="mt-4 hidden pl-6 text-sm font-semibold text-slate-500" aria-live="polite"></p>
     </div>
 </section>
+<?php
+$aeoSummary = [
+    'eyebrow' => 'Quick clinical answers',
+    'title' => 'MeRT & TMS Frequently Asked Questions at a Glance',
+    'summary' => 'Both TMS and MeRT at Novara Healthcare are non-invasive, drug-free outpatient therapies performed awake without sedation. rTMS is FDA-cleared for major depressive disorder and OCD (often insurance-eligible), while MeRT adds quantitative EEG/EKG personalization and offers CareCredit financing.',
+    'facts' => [
+        ['Session Comfort', 'Awake, alert, zero anesthesia, resume driving immediately'],
+        ['Side Effects', 'Mild transient headache or scalp tapping sensitivity only'],
+        ['MeRT Schedule', 'Mon–Fri ~30–45 min/day; 2-week clinical EEG reassessment cycles'],
+        ['Financing & Cost', 'Insurance coverage options for FDA-cleared rTMS + CareCredit'],
+    ],
+    'primaryCta' => ['#consult', 'Ask a Specialist Free'],
+    'secondaryCta' => ['/research/', 'View Clinical Research'],
+];
+include __DIR__ . '/partials/aeo-summary.php';
+?>
 
 <!-- ===================== Questions ===================== -->
 <section class="bg-white py-16 lg:py-24" aria-label="Questions by topic">
@@ -497,7 +538,7 @@ $schema = [
                     <p class="font-display text-xl">Still have questions?</p>
                     <p class="mt-2 text-sm leading-relaxed text-white/65">Our New Patient Coordinator is here Mon–Fri, 9–5.</p>
                     <a href="tel:<?= e($site['phone_raw']) ?>" class="mt-4 block font-display text-2xl text-teal-300 hover:text-white"><?= e($site['phone']) ?></a>
-                    <a href="/contact/#consult" class="mt-4 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-brand-950 transition hover:bg-teal-100">Send a message</a>
+                    <a href="#consult" class="mt-4 inline-flex rounded-full bg-teal-300 px-4 py-2 text-sm font-extrabold text-brand-950 transition hover:bg-white">Send a message</a>
                 </div>
             </div>
         </nav>
@@ -561,53 +602,15 @@ $schema = [
 
 <?php $quizCta = ['bg' => 'bg-white']; include __DIR__ . '/partials/quiz-cta.php'; ?>
 
-<!-- ===================== CTA ===================== -->
-<section class="bg-white px-3 pb-3 sm:px-5 sm:pb-5" aria-labelledby="cta-title">
-    <div class="relative isolate mx-auto grid max-w-[96rem] overflow-hidden rounded-[2.5rem] bg-brand-950 text-white lg:grid-cols-12">
-        <div class="pointer-events-none absolute -left-24 -top-24 -z-10 h-80 w-80 rounded-full bg-teal-500/20 blur-3xl" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute bottom-0 left-1/3 -z-10 h-64 w-64 rounded-full bg-brand-600/30 blur-3xl" aria-hidden="true"></div>
-
-        <!-- Copy -->
-        <div class="px-6 py-14 sm:px-10 lg:col-span-7 lg:py-16 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
-            <p class="reveal flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">
-                <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-300 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-teal-300"></span></span>
-                Free consultation
-            </p>
-            <h2 id="cta-title" class="reveal mt-5 max-w-xl text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-5xl">Schedule an appointment with <em class="text-teal-300">Novara.</em></h2>
-            <p class="reveal mt-5 max-w-lg text-lg leading-relaxed text-brand-100/75">Partner with a team dedicated to renewing minds, reshaping lives, and restoring hope. Book a free consultation to see if MeRT or TMS could be part of your healing journey.</p>
-
-            <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="/contact/#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">
-                    Schedule a consultation now
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5 group-hover:bg-teal-500"><?= $arrow ?></span>
-                </a>
-                <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-3.5 font-semibold ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20">
-                    <svg class="h-4 w-4 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-                    <?= e($site['phone']) ?>
-                </a>
-            </div>
-
-            <dl class="reveal mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-6 text-sm">
-                <div><dt class="text-white/45">Hours</dt><dd class="mt-1 font-semibold">Mon–Fri, 9–5</dd></div>
-                <div><dt class="text-white/45">Texas</dt><dd class="mt-1 font-semibold">Sugar Land</dd></div>
-                <div><dt class="text-white/45">Maryland</dt><dd class="mt-1 font-semibold">Gambrills</dd></div>
-            </dl>
-            <p class="mt-6 text-xs text-white/40">In crisis? Call or text <a href="tel:988" class="font-bold text-white/75 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7).</p>
-        </div>
-
-        <!-- Photo, fading into the navy -->
-        <div class="relative hidden lg:col-span-5 lg:block">
-            <img src="/assets/img/apollo/apollo-clinician-consult-800.jpg" srcset="/assets/img/apollo/apollo-clinician-consult-800.jpg 800w, /assets/img/apollo/apollo-clinician-consult.jpg 1600w" sizes="40vw"
-                 alt="Clinician talking with a patient seated in the Apollo TMS chair" width="1600" height="1067" loading="lazy" decoding="async"
-                 class="absolute inset-0 h-full w-full object-cover object-[30%_center]">
-            <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/30 to-transparent" aria-hidden="true"></div>
-            <div class="absolute bottom-8 right-8 flex items-center gap-3 rounded-full bg-white/90 py-2 pl-2 pr-4 text-sm font-semibold text-brand-950 shadow-lg backdrop-blur">
-                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-300"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></span>
-                No pressure, no commitment
-            </div>
-        </div>
-    </div>
-</section>
+<?php
+$consultCfg = [
+    'bg' => 'bg-white',
+    'eyebrow' => 'Free consultation',
+    'title' => 'Still have questions? <em class="text-teal-300">Ask our team.</em>',
+    'text' => 'Submit your question or schedule a free consultation with our New Patient Coordinator to review eligibility, insurance coverage for rTMS, or CareCredit options for MeRT.',
+];
+include __DIR__ . '/partials/consult-form.php';
+?>
 
 </main>
 
@@ -658,9 +661,11 @@ $schema = [
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <span class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10">Apply for CareCredit</span>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit &rarr;</a>
             </div>
         </div>
+
+        <?php include __DIR__ . '/partials/footer-areas.php'; ?>
 
         <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
@@ -678,7 +683,7 @@ $schema = [
 <!-- Mobile sticky CTA -->
 <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-brand-100 bg-white/95 p-3 backdrop-blur sm:hidden">
     <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call Now</a>
-    <a href="/contact/#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Free Consultation</a>
+    <a href="#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-extrabold text-white">Free Consultation</a>
 </div>
 <div class="h-20 sm:hidden" aria-hidden="true"></div>
 

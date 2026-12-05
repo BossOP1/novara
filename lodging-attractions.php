@@ -4,6 +4,7 @@
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
  * Hotels and attractions from novarahc.com/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/.
  */
+require_once __DIR__ . '/partials/seo-head.php';
 
 $site = [
     'name'      => 'Novara Healthcare',
@@ -70,6 +71,11 @@ $nav = [
         ['Events & Specials', '/events-specials/'],
         ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
+    ['Locations', null, [
+        ['Houston / Sugar Land, TX (77479)', '/locations/houston-sugar-land-tx/'],
+        ['Washington DC Metro / Gambrills, MD (21054)', '/locations/washington-dc-metro/'],
+        ['Sugar Land Hotels & Lodging Guide', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
+    ]],
     ['Contact', '/contact/', []],
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
@@ -85,6 +91,7 @@ $page = [
     'desc'  => 'Traveling to Sugar Land, TX for MeRT or TMS? Nearby hotels with prices and distance to our clinic, plus family-friendly attractions around Houston.',
     'image' => $site['url'] . 'assets/img/lodging/sugar-land-memorial-park.jpg',
 ];
+$seoKeywords = 'Sugar Land TX hotels near Novara Healthcare, MeRT therapy travel guide Houston, Sugar Land family attractions, out of town TMS treatment Sugar Land';
 
 /* ---------- Content from novarahc.com/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/ ----------
    Prices and distances as listed there; prices change, so the page tells visitors to check before booking. */
@@ -172,6 +179,7 @@ $schema = [
         ],
     ],
 ];
+$schema = novara_enrich_schema($schema, $seoKeywords);
 ?>
 <!DOCTYPE html>
 <html lang="en-US" class="scroll-smooth scroll-pt-28">
@@ -182,8 +190,9 @@ $schema = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page['title']) ?></title>
     <meta name="description" content="<?= e($page['desc']) ?>">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="<?= e($page['url']) ?>">
+    <?php novara_seo_meta(['keywords' => $seoKeywords, 'geo_region' => 'US-TX', 'geo_place' => 'Sugar Land, Texas', 'geo_pos' => '29.5912;-95.6377']); ?>
     <meta name="theme-color" content="#061a35">
 
     <meta property="og:type" content="website">
@@ -285,7 +294,7 @@ $schema = [
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="is-solid fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -364,6 +373,7 @@ $schema = [
                     'Treatments' => ['Not sure which is right for you?', 'Book a free consultation', '/contact/#consult'],
                     'Conditions' => ['Not sure where to start?', 'Talk to our team', '/contact/'],
                     'Resources'  => ['Have a question?', 'Talk to our team', '/contact/'],
+                    'Locations'  => ['Texas (77479) & Maryland (21054)', 'Contact our team', '/contact/'],
                     'Contact Us' => ['New Patient Coordinator', $site['phone'], 'tel:' . $site['phone_raw']],
                 ][$label] ?? null;
                 if ($footer && !$navLive($footer[2])) $footer = null;
@@ -410,7 +420,7 @@ $schema = [
             <a href="tel:<?= e($site['phone_raw']) ?>" class="nav-link hidden h-11 w-11 items-center justify-center rounded-full sm:flex xl:hidden 2xl:flex" aria-label="Call <?= e($site['phone']) ?>" title="<?= e($site['phone']) ?>">
                 <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
             </a>
-            <a href="/contact/#consult" class="nav-cta group hidden items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-sm font-bold sm:inline-flex">
+            <a href="#consult" class="nav-cta group hidden items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-sm font-extrabold sm:inline-flex">
                 <span class="xl:hidden 2xl:inline">Book a Consultation</span><span class="hidden xl:inline 2xl:hidden">Book Now</span>
                 <span class="nav-cta-dot flex h-8 w-8 items-center justify-center rounded-full transition group-hover:translate-x-0.5"><?= $arrow ?></span>
             </a>
@@ -451,7 +461,7 @@ $schema = [
         </ul>
         <div class="mt-2 grid grid-cols-2 gap-2 border-t border-brand-100 p-2 pt-4">
             <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call <?= e($site['phone']) ?></a>
-            <a href="/contact/#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Book a Consultation</a>
+            <a href="#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-extrabold text-white">Book a Consultation</a>
         </div>
     </div>
 </header>
@@ -478,11 +488,12 @@ $schema = [
                     Many families travel to our Sugar Land clinic for MeRT and TMS. Here’s where to stay nearby, and how to enjoy your downtime between sessions.
                 </p>
                 <div class="hero-in mt-9 flex w-full flex-col justify-center gap-3 [animation-delay:.3s] sm:w-auto sm:flex-row">
-                    <a href="#hotels" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-7 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">
-                        Find a hotel
-                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-y-0.5 group-hover:bg-teal-500"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m0 0l6.75-6.75M12 19.5l-6.75-6.75"/></svg></span>
+                    <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-teal-300 py-2.5 pl-7 pr-2.5 font-extrabold text-brand-950 shadow-soft transition hover:bg-white">
+                        Plan Your Visit &amp; Free Consultation
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-950 text-white transition group-hover:translate-x-0.5"><?= $arrow ?></span>
                     </a>
-                    <a href="#things-to-do" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">Things to do</a>
+                    <a href="#hotels" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-bold ring-1 ring-white/30 backdrop-blur transition hover:bg-white/25">Find a nearby hotel</a>
+                    <a href="#things-to-do" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20">Things to do</a>
                 </div>
             </div>
 
@@ -503,6 +514,22 @@ $schema = [
         </div>
     </div>
 </section>
+<?php
+$aeoSummary = [
+    'eyebrow' => 'Out-of-town patient guide',
+    'title' => 'Visiting Sugar Land, Texas for MeRT or TMS Therapy',
+    'summary' => 'Families regularly travel from across Texas and out of state to Novara Healthcare in Sugar Land (5501 Cabrera Dr Suite 503, Sugar Land, TX 77479). Weekday treatment cycles typically run Monday through Friday for 2 to 6 weeks, with hotels starting 2.2 miles from the clinic.',
+    'facts' => [
+        ['Clinic Address', '5501 Cabrera Dr Suite 503, Sugar Land, TX 77479'],
+        ['Closest Lodging', 'Fairfield Inn & Suites (2.2 mi) & Spark by Hilton (2.3 mi)'],
+        ['Treatment Hours', 'Monday–Friday, 9:00 AM – 5:00 PM'],
+        ['Travel Help', 'Our coordinator helps schedule qEEG before you travel'],
+    ],
+    'primaryCta' => ['#consult', 'Schedule Pre-Travel Consultation'],
+    'secondaryCta' => ['/locations/houston-sugar-land-tx/', 'View Sugar Land Clinic Details'],
+];
+include __DIR__ . '/partials/aeo-summary.php';
+?>
 
 <!-- ===================== Hotels ===================== -->
 <section id="hotels" class="scroll-mt-24 bg-white py-20 lg:py-28" aria-labelledby="hotels-title">
@@ -616,9 +643,9 @@ $schema = [
                     <?php endforeach; ?>
                 </ol>
                 <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-                    <a href="/contact/#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">
+                    <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-teal-300 py-2 pl-6 pr-2 font-extrabold text-brand-950 transition hover:bg-white">
                         Talk to our coordinator
-                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5 group-hover:bg-teal-500"><?= $arrow ?></span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition group-hover:translate-x-0.5"><?= $arrow ?></span>
                     </a>
                     <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center rounded-full bg-white/10 px-6 py-3.5 font-semibold ring-1 ring-white/25 transition hover:bg-white/20"><?= e($site['phone']) ?></a>
                 </div>
@@ -626,6 +653,16 @@ $schema = [
         </div>
     </div>
 </section>
+
+<?php
+$consultCfg = [
+    'bg' => 'bg-sand-50',
+    'eyebrow' => 'Travel planning & consultation',
+    'title' => 'Planning a visit to <em class="text-teal-300">Sugar Land?</em>',
+    'text' => 'Request a free pre-travel consultation below. Our New Patient Coordinator can walk you through qEEG scheduling, timelines, and CareCredit financing before you book lodging.',
+];
+include __DIR__ . '/partials/consult-form.php';
+?>
 
 </main>
 
@@ -676,9 +713,11 @@ $schema = [
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <span class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10">Apply for CareCredit</span>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit &rarr;</a>
             </div>
         </div>
+
+        <?php include __DIR__ . '/partials/footer-areas.php'; ?>
 
         <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
@@ -696,7 +735,7 @@ $schema = [
 <!-- Mobile sticky CTA -->
 <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-brand-100 bg-white/95 p-3 backdrop-blur sm:hidden">
     <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call Now</a>
-    <a href="/contact/#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Free Consultation</a>
+    <a href="#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-extrabold text-white">Free Consultation</a>
 </div>
 <div class="h-20 sm:hidden" aria-hidden="true"></div>
 

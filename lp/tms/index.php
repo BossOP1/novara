@@ -41,7 +41,9 @@ $schema = [
             '@type'     => 'MedicalClinic',
             'name'      => $lp['name'] . ' – Gambrills, MD',
             'url'       => $lp['url'],
+            'medicalSpecialty' => 'Psychiatric',
             'address'   => ['@type' => 'PostalAddress', 'streetAddress' => $lp['street'], 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
+            'geo'       => ['@type' => 'GeoCoordinates', 'latitude' => 39.0762, 'longitude' => -76.6694],
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday','Tuesday','Wednesday','Thursday','Friday'], 'opens' => '09:00', 'closes' => '17:00']],
         ],
         ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faqs)],
@@ -56,7 +58,8 @@ lp_head($lp, $title, $desc,
         #inline-VTaPJ2RsmQibnG0BVy7i { z-index: 1; background: #fff !important; }
         .hl { background: linear-gradient(transparent 62%, #a2eadd 62%, #a2eadd 92%, transparent 92%); }
     </style>
-    <script>document.documentElement.classList.add('js')</script>"
+    <script>document.documentElement.classList.add('js')</script>",
+    'TMS therapy Gambrills MD, depression TMS treatment Maryland, FDA cleared TMS Annapolis Crofton, drug-free depression therapy Novara Healthcare'
 );
 ?>
 <body class="bg-white font-sans text-slate-700 antialiased">

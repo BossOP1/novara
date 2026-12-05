@@ -40,14 +40,19 @@ if (!function_exists('e')) {
     function e($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
 }
 
-function lp_head(array $lp, string $title, string $desc, string $extraHead = ''): void { ?>
+function lp_head(array $lp, string $title, string $desc, string $extraHead = '', string $keywords = 'TMS therapy Maryland, TMS depression Gambrills MD, transcranial magnetic stimulation Anne Arundel, FDA-cleared depression treatment'): void { ?>
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-US" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title) ?></title>
     <meta name="description" content="<?= e($desc) ?>">
+    <meta name="keywords" content="<?= e($keywords) ?>">
+    <meta name="author" content="Novara Healthcare — Clinical Review by Dr. Gabriel N. Agbanyim, MD">
+    <meta name="geo.region" content="US-MD">
+    <meta name="geo.placename" content="Gambrills, Maryland">
+    <meta name="geo.position" content="39.0762;-76.6694">
     <!-- Paid-traffic landing page: kept out of search so it doesn't compete with the main site -->
     <meta name="robots" content="noindex, follow">
     <?php if ($lp['lp_url'] !== ''): ?><link rel="canonical" href="<?= e($lp['lp_url']) ?>"><?php endif; ?>

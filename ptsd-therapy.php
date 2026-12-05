@@ -6,6 +6,7 @@
  * by Novara's clinical team before publishing. Stock photos: see assets/img/ptsd/SOURCES.md.
  */
 
+require_once __DIR__ . '/partials/seo-head.php';
 $site = [
     'name'      => 'Novara Healthcare',
     'url'       => 'https://novarahc.com/',
@@ -16,10 +17,11 @@ $site = [
     'favicon'   => 'https://novarahc.com/assets/img/favicon-192.png',
 ];
 $page = [
-    'url'   => $site['url'] . 'healthcare-services/ptsd-treatment-with-mert/',
-    'title' => 'PTSD Treatment with MeRT | Sugar Land, TX & Gambrills, MD',
-    'desc'  => 'Drug-free, EEG-guided MeRT for PTSD in Sugar Land (Houston), TX & Gambrills, MD. Trusted by veterans; TRICARE & VA CCN accepted. Free consult.',
-    'image' => $site['url'] . 'assets/img/ptsd/ptsd-lake-calm.jpg',
+    'url'      => $site['url'] . 'healthcare-services/ptsd-treatment-with-mert/',
+    'title'    => 'PTSD Treatment with MeRT | Sugar Land, TX & Gambrills, MD',
+    'desc'     => 'Drug-free, EEG-guided MeRT for PTSD in Sugar Land (Houston), TX & Gambrills, MD. Trusted by veterans; TRICARE & VA CCN accepted. Free consult.',
+    'keywords' => 'PTSD treatment Sugar Land TX, MeRT for PTSD Gambrills MD, veteran PTSD brain therapy Houston, TRICARE MeRT coverage, VA Community Care TMS, trauma brain stimulation, Novara Healthcare',
+    'image'    => $site['url'] . 'assets/img/ptsd/ptsd-lake-calm.jpg',
 ];
 
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
@@ -77,6 +79,11 @@ $nav = [
         ['TMS & MeRT Quiz', '/tms-quiz/'],
         ['Events & Specials', '/events-specials/'],
         ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
+    ]],
+    ['Locations', null, [
+        ['Houston / Sugar Land, TX (77479)', '/locations/houston-sugar-land-tx/'],
+        ['Washington DC Metro / Gambrills, MD (21054)', '/locations/washington-dc-metro/'],
+        ['Sugar Land Hotels & Lodging Guide', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
     ['Contact', '/contact/', []],
     ['Log In', null, [
@@ -172,6 +179,7 @@ $schema = [
         ],
     ],
 ];
+$schema = novara_enrich_schema($schema, $page['keywords']);
 ?>
 <!DOCTYPE html>
 <html lang="en-US" class="scroll-smooth scroll-pt-28">
@@ -182,8 +190,9 @@ $schema = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page['title']) ?></title>
     <meta name="description" content="<?= e($page['desc']) ?>">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="<?= e($page['url']) ?>">
+<?php novara_seo_meta(['keywords' => $page['keywords']]); ?>
     <meta name="theme-color" content="#061a35">
 
     <meta property="og:type" content="website">
@@ -283,7 +292,7 @@ $schema = [
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -362,6 +371,7 @@ $schema = [
                     'Treatments' => ['Not sure which is right for you?', 'Book a free consultation', '/contact/#consult'],
                     'Conditions' => ['Not sure where to start?', 'Talk to our team', '/contact/'],
                     'Resources'  => ['Have a question?', 'Talk to our team', '/contact/'],
+                    'Locations'  => ['Texas (77479) & Maryland (21054)', 'Contact our team', '/contact/'],
                     'Contact Us' => ['New Patient Coordinator', $site['phone'], 'tel:' . $site['phone_raw']],
                 ][$label] ?? null;
                 if ($footer && !$navLive($footer[2])) $footer = null;
@@ -490,15 +500,16 @@ $schema = [
             </p>
 
             <div class="hero-in mt-10 flex w-full flex-col justify-center gap-3 [animation-delay:.3s] sm:w-auto sm:flex-row">
-                <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-7 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">
-                    Book a Free Consultation
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5 group-hover:bg-teal-500"><?= $arrow ?></span>
+                <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-teal-300 py-2 pl-7 pr-2 font-extrabold text-brand-950 shadow-xl ring-2 ring-white/25 transition hover:bg-white">
+                    Book Your Free PTSD Consultation
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition group-hover:translate-x-0.5 group-hover:bg-brand-700"><?= $arrow ?></span>
                 </a>
-                <a href="#tricare" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">
+                <a href="#tricare" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">
                     <svg class="h-4 w-4 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-                    TRICARE &amp; Insurance
+                    TRICARE &amp; VA CCN Coverage
                 </a>
             </div>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Veterans &amp; First Responders · TRICARE, TriWest, TriEast &amp; VA CCN accepted</p>
 
             <a href="#stories" class="hero-in mt-8 flex items-center gap-2 text-sm font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline [animation-delay:.4s]">
                 <?= str_replace('text-amber-400', 'text-amber-300', $stars) ?>
@@ -521,6 +532,25 @@ $schema = [
         </dl>
     </div>
 </section>
+
+<?php
+$aeo = [
+    'bg'       => 'bg-sand-50',
+    'label'    => 'Quick Answer · PTSD & MeRT',
+    'right'    => 'TRICARE & VA CCN Accepted',
+    'question' => 'How does EEG-guided MeRT help veterans and trauma survivors with PTSD?',
+    'answer'   => '<strong class="font-semibold text-brand-950">MeRT (Magnetic eResonance Therapy)</strong> uses a qEEG brain map and EKG to pinpoint trauma-related brainwave dysregulation and deliver personalized, non-invasive magnetic pulses. Offered off-label for PTSD in Sugar Land, TX and Gambrills, MD, sessions take 30–45 minutes without medication or sedation.',
+    'facts'    => [
+        ['Veteran Coverage', 'TRICARE (TriWest/TriEast), VA CCN & Humana Military'],
+        ['Session Length', '30–45 min Mon–Fri, zero downtime'],
+        ['Evaluation First', 'qEEG + EKG + clinician review before starting'],
+        ['FDA Clarity', 'Off-label for PTSD; rTMS cleared for MDD & OCD'],
+    ],
+    'cta'      => ['Check TRICARE / VA Benefits & Book Consult', '#consult'],
+    'cta2'     => ['Read PTSD Research', '#research'],
+];
+include __DIR__ . '/partials/aeo-summary.php';
+?>
 
 <!-- Crisis line -->
 <div class="border-b border-brand-900/5 bg-teal-50">
@@ -920,9 +950,11 @@ $schema = [
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <span class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10">Apply for CareCredit</span>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
             </div>
         </div>
+
+        <?php include __DIR__ . '/partials/footer-areas.php'; ?>
 
         <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>

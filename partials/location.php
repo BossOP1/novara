@@ -6,6 +6,7 @@
  * Content from novarahc.com/locations/houston-sugar-land-tx/ and /locations/washington-dc-metro/.
  */
 
+require_once __DIR__ . '/seo-head.php';
 $site = [
     'name'      => 'Novara Healthcare',
     'url'       => 'https://novarahc.com/',
@@ -74,6 +75,11 @@ $nav = [
         ['Events & Specials', '/events-specials/'],
         ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
+    ['Locations', null, [
+        ['Houston / Sugar Land, TX (77479)', '/locations/houston-sugar-land-tx/'],
+        ['Washington DC Metro / Gambrills, MD (21054)', '/locations/washington-dc-metro/'],
+        ['Sugar Land Hotels & Lodging Guide', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
+    ]],
     ['Contact', '/contact/', []],
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
@@ -85,10 +91,11 @@ $nav = [
 
 /* Page data comes from the location file that includes this template ($loc). */
 $page = [
-    'url'   => $site['url'] . $loc['path'],
-    'title' => $loc['title'],
-    'desc'  => $loc['desc'],
-    'image' => rtrim($site['url'], '/') . $loc['hero'],
+    'url'      => $site['url'] . $loc['path'],
+    'title'    => $loc['title'],
+    'desc'     => $loc['desc'],
+    'keywords' => $loc['keywords'] ?? ('MeRT therapy ' . $loc['city'] . ', TMS therapy ' . $loc['city'] . ', brain treatment center ' . $loc['locality'] . ', autism depression PTSD TBI, Novara Healthcare'),
+    'image'    => rtrim($site['url'], '/') . $loc['hero'],
 ];
 
 /* ---------- Structured data ---------- */
@@ -96,7 +103,7 @@ $schema = [
     '@context' => 'https://schema.org',
     '@graph'   => [
         [
-            '@type'       => 'WebPage',
+            '@type'       => 'MedicalWebPage',
             '@id'         => $page['url'] . '#webpage',
             'url'         => $page['url'],
             'name'        => $page['title'],
@@ -143,6 +150,7 @@ $schema = [
         ],
     ],
 ];
+$schema = novara_enrich_schema($schema, $page['keywords']);
 ?>
 <!DOCTYPE html>
 <html lang="en-US" class="scroll-smooth scroll-pt-28">
@@ -153,8 +161,14 @@ $schema = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page['title']) ?></title>
     <meta name="description" content="<?= e($page['desc']) ?>">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="<?= e($page['url']) ?>">
+<?php novara_seo_meta([
+    'keywords'   => $page['keywords'],
+    'geo_region' => 'US-' . $loc['region'],
+    'geo_place'  => $loc['cityline'],
+    'geo_pos'    => $loc['geo'][0] . ';' . $loc['geo'][1],
+]); ?>
     <meta name="theme-color" content="#061a35">
 
     <meta property="og:type" content="website">
@@ -253,7 +267,7 @@ $schema = [
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="is-solid fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -332,6 +346,7 @@ $schema = [
                     'Treatments' => ['Not sure which is right for you?', 'Book a free consultation', '/contact/#consult'],
                     'Conditions' => ['Not sure where to start?', 'Talk to our team', '/contact/'],
                     'Resources'  => ['Have a question?', 'Talk to our team', '/contact/'],
+                    'Locations'  => ['Texas (77479) & Maryland (21054)', 'Contact our team', '/contact/'],
                     'Contact Us' => ['New Patient Coordinator', $site['phone'], 'tel:' . $site['phone_raw']],
                 ][$label] ?? null;
                 if ($footer && !$navLive($footer[2])) $footer = null;
@@ -453,12 +468,14 @@ $schema = [
                 </h1>
                 <p class="hero-in mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_16px_rgba(6,26,53,.6)] [animation-delay:.2s] sm:text-xl"><?= e($loc['lead']) ?></p>
                 <div class="hero-in mt-9 flex w-full flex-col justify-center gap-3 [animation-delay:.3s] sm:w-auto sm:flex-row">
-                    <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-7 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">
-                        Book a Free Consultation
-                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5 group-hover:bg-teal-500"><?= $arrow ?></span>
+                    <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-teal-300 py-2 pl-7 pr-2 font-extrabold text-brand-950 shadow-xl ring-2 ring-white/25 transition hover:bg-white">
+                        Book Your Free Consultation
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition group-hover:translate-x-0.5 group-hover:bg-brand-700"><?= $arrow ?></span>
                     </a>
-                    <a href="tel:<?= e($loc['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">Call <?= e($loc['phone']) ?></a>
+                    <a href="tel:<?= e($loc['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">Call <?= e($loc['phone']) ?></a>
+                    <a href="#map" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-3.5 font-bold ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">Interactive Map &darr;</a>
                 </div>
+                <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]"><?= e($loc['street']) ?> · Insurance &amp; CareCredit accepted</p>
             </div>
 
             <dl class="hero-in mb-8 grid grid-cols-2 overflow-hidden rounded-3xl bg-white/10 text-left ring-1 ring-white/15 backdrop-blur-md [animation-delay:.4s] lg:grid-cols-4">
@@ -478,6 +495,13 @@ $schema = [
         </div>
     </div>
 </section>
+
+<?php
+if (!empty($loc['aeo'])) {
+    $aeo = $loc['aeo'];
+    include __DIR__ . '/aeo-summary.php';
+}
+?>
 
 <!-- ===================== Welcome + gallery ===================== -->
 <section class="bg-white py-20 lg:py-28" aria-labelledby="welcome-title">
@@ -627,6 +651,19 @@ $schema = [
             <?php endforeach; ?>
         </ul>
         <p class="reveal mt-8 text-xs leading-relaxed text-white/45">TMS is FDA-cleared for major depressive disorder and OCD; other uses are off-label. Results vary from person to person.</p>
+        <?php
+        require_once __DIR__ . '/condloc-data.php';
+        $clHubKey = $loc['region'] === 'TX' ? 'tx' : 'md';
+        $clList = array_filter($condLocPages, fn($v) => $v['hub'] === $clHubKey);
+        ?>
+        <div class="reveal mt-10 border-t border-white/10 pt-8">
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300"><?= e($loc['city']) ?> Specialty Condition Pages</p>
+            <ul class="mt-4 grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+                <?php foreach ($clList as $clItem): ?>
+                <li><a href="/<?= e($clItem['path']) ?>" class="flex items-center justify-between rounded-xl bg-white/10 px-4 py-2.5 font-semibold text-white ring-1 ring-white/15 transition hover:bg-teal-300 hover:text-brand-950"><span><?= e($clItem['cond']['short']) ?> in <?= e($loc['short']) ?></span><span aria-hidden="true">&rarr;</span></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
     </div>
 </section>
 
@@ -696,20 +733,92 @@ $schema = [
 </section>
 <?php endif; ?>
 
+<!-- ===================== Interactive Clinic Map & Directions ===================== -->
+<section id="map" class="scroll-mt-24 bg-sand-50 py-16 lg:py-24" aria-labelledby="map-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <?php section_label('Location & interactive map', $loc['street'] . ' · ' . $loc['cityline']); ?>
+        <div class="mt-8 grid items-stretch gap-8 lg:grid-cols-12">
+            <div class="flex flex-col justify-between rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-brand-900/10 sm:p-9 lg:col-span-5">
+                <div>
+                    <h2 id="map-title" class="font-display text-3xl font-normal leading-tight text-brand-950 sm:text-4xl">Visit our <em class="text-teal-600"><?= e($loc['short']) ?> clinic.</em></h2>
+                    <dl class="mt-6 space-y-4 text-sm">
+                        <div class="border-b border-brand-900/10 pb-3">
+                            <dt class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-700">Clinic Address</dt>
+                            <dd class="mt-1 font-semibold text-brand-950"><?= e($loc['street']) ?>, <?= e($loc['cityline']) ?></dd>
+                        </div>
+                        <div class="border-b border-brand-900/10 pb-3">
+                            <dt class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-700">Direct Phone &amp; Hours</dt>
+                            <dd class="mt-1 font-semibold text-brand-950"><a href="tel:<?= e($loc['phone_raw']) ?>" class="text-brand-700 hover:underline"><?= e($loc['phone']) ?></a> &middot; <?= e($loc['hours']) ?></dd>
+                        </div>
+                        <?php if (!empty($loc['corridors'])): ?>
+                        <div class="border-b border-brand-900/10 pb-3">
+                            <dt class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-700">Major Highway Corridors</dt>
+                            <dd class="mt-1 text-slate-600"><?= e($loc['corridors']) ?></dd>
+                        </div>
+                        <?php endif; ?>
+                        <?php if (!empty($loc['parking'])): ?>
+                        <div>
+                            <dt class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-700">Parking &amp; Landmarks</dt>
+                            <dd class="mt-1 text-slate-600"><?= e($loc['parking']) ?> <?= e($loc['landmarks'] ?? '') ?></dd>
+                        </div>
+                        <?php endif; ?>
+                    </dl>
+                </div>
+                <div class="mt-7 flex flex-wrap gap-3">
+                    <a href="<?= e($loc['mapLink']) ?>" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full bg-brand-700 px-6 py-3 text-sm font-extrabold text-white shadow-soft transition hover:bg-brand-800">Open Google Maps Directions &nearr;</a>
+                    <a href="#consult" class="inline-flex items-center justify-center rounded-full bg-teal-300 px-5 py-3 text-sm font-extrabold text-brand-950 transition hover:bg-teal-200">Book Visit &rarr;</a>
+                </div>
+            </div>
+
+            <div class="relative min-h-[380px] overflow-hidden rounded-[2rem] bg-brand-950 shadow-soft ring-1 ring-brand-900/10 lg:col-span-7">
+                <iframe
+                    src="<?= e($loc['mapEmbed']) ?>"
+                    title="Google Map of Novara Healthcare <?= e($loc['city']) ?> clinic at <?= e($loc['street']) ?>"
+                    class="absolute inset-0 h-full w-full border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ===================== Areas served ===================== -->
 <section class="bg-white py-20 lg:py-24 <?= empty($loc['stories']) ? '' : 'pt-0 lg:pt-0' ?>" aria-labelledby="areas-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <div class="reveal grid gap-8 rounded-[2rem] bg-sand-50 p-8 ring-1 ring-brand-900/5 sm:p-12 lg:grid-cols-12 lg:items-center">
-            <div class="lg:col-span-5">
-                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">Areas we serve</p>
-                <h2 id="areas-title" class="mt-4 font-display text-3xl text-brand-950 sm:text-4xl"><?= $loc['areasTitle'] ?></h2>
-                <p class="mt-4 leading-relaxed text-slate-600"><?= e($loc['areasLead']) ?></p>
+        <?php
+        require __DIR__ . '/areas-data.php';
+        $hubKey = $loc['region'] === 'TX' ? 'tx' : 'md';
+        $hubServedList = array_filter($areasServed, fn($a) => $a['hub'] === $hubKey);
+        ?>
+        <div class="reveal rounded-[2rem] bg-sand-50 p-8 ring-1 ring-brand-900/5 sm:p-12">
+            <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+                <div class="lg:col-span-5">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">Areas we serve from <?= e($loc['zip']) ?></p>
+                    <h2 id="areas-title" class="mt-4 font-display text-3xl text-brand-950 sm:text-4xl"><?= $loc['areasTitle'] ?></h2>
+                    <p class="mt-4 leading-relaxed text-slate-600"><?= e($loc['areasLead']) ?></p>
+                </div>
+                <ul class="flex flex-wrap gap-2 lg:col-span-7">
+                    <?php foreach ($loc['areas'] as $a): ?>
+                    <li class="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-900 ring-1 ring-brand-900/10"><svg class="h-3.5 w-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg><?= e($a) ?></li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
-            <ul class="flex flex-wrap gap-2 lg:col-span-7">
-                <?php foreach ($loc['areas'] as $a): ?>
-                <li class="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-900 ring-1 ring-brand-900/10"><svg class="h-3.5 w-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg><?= e($a) ?></li>
-                <?php endforeach; ?>
-            </ul>
+
+            <div class="mt-10 border-t border-brand-900/10 pt-8">
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">Nearby ZIP Codes &amp; Driving Directions to <?= e($loc['short']) ?> (<?= e($loc['zip']) ?>)</p>
+                <ul class="mt-4 grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                    <?php foreach ($hubServedList as $aSlug => $aInfo): ?>
+                    <li>
+                        <a href="/areas-served/<?= e($aSlug) ?>/" class="flex items-center justify-between rounded-xl bg-white px-4 py-2.5 font-semibold text-brand-950 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white">
+                            <span><?= e($aInfo['city']) ?> (<?= e($aInfo['zip']) ?>)</span>
+                            <span class="text-xs opacity-70"><?= e($aInfo['distance']) ?> &rarr;</span>
+                        </a>
+                    </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
         </div>
     </div>
 </section>
@@ -783,12 +892,9 @@ $schema = [
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-right text-lg"><?= e($loc['hours']) ?><span class="block text-sm text-white/50">Sat–Sun closed</span></dd></div>
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Address</dt><dd class="text-right text-lg"><address class="not-italic"><?= e($loc['street']) ?><br><?= e($loc['cityline']) ?></address></dd></div>
                 </dl>
-                <!-- Map loads on click -->
-                <div class="reveal relative mt-6 aspect-[16/9] overflow-hidden rounded-[1.5rem] bg-white/5 ring-1 ring-white/10" data-map="<?= e($loc['mapEmbed']) ?>" data-title="Map of Novara Healthcare <?= e($loc['city']) ?>">
-                    <button type="button" class="group absolute inset-0 flex w-full flex-col items-center justify-center gap-3">
-                        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-teal-300 text-brand-950 shadow-lg transition group-hover:scale-110"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg></span>
-                        <span class="rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold ring-1 ring-white/20">Show map</span>
-                    </button>
+                <!-- Live clinic map -->
+                <div class="reveal relative mt-6 aspect-[16/9] overflow-hidden rounded-[1.5rem] bg-white/5 ring-1 ring-white/15">
+                    <iframe src="<?= e($loc['mapEmbed']) ?>" title="Map of Novara Healthcare <?= e($loc['city']) ?>" class="absolute inset-0 h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                 </div>
                 <a href="<?= e($loc['mapLink']) ?>" target="_blank" rel="noopener" class="reveal mt-4 inline-flex items-center gap-2 font-bold text-teal-300 hover:text-white">Get directions ↗</a>
                 <p class="reveal mt-6 text-xs text-white/45">In crisis? Call or text <a href="tel:988" class="font-bold text-white/75 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7).</p>
@@ -884,9 +990,11 @@ $schema = [
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <span class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10">Apply for CareCredit</span>
+                <a href="<?= e($loc['carecredit']) ?>" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
             </div>
         </div>
+
+        <?php include __DIR__ . '/footer-areas.php'; ?>
 
         <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>

@@ -6,6 +6,7 @@
  * have Novara's clinical team sign off before publishing.
  */
 
+require_once __DIR__ . '/partials/seo-head.php';
 $site = [
     'name'      => 'Novara Healthcare',
     'url'       => 'https://novarahc.com/',
@@ -16,10 +17,11 @@ $site = [
     'favicon'   => 'https://novarahc.com/assets/img/favicon-192.png',
 ];
 $page = [
-    'url'   => $site['url'] . 'healthcare-services/tms-therapy/',
-    'title' => 'TMS Therapy for Depression | Sugar Land, TX & Gambrills, MD',
-    'desc'  => 'FDA-cleared, non-invasive TMS therapy for depression in Sugar Land (Houston), TX & Gambrills, MD. No sedation, 20–40 min sessions. Book a free consultation.',
-    'image' => $site['url'] . 'assets/img/apollo/apollo-clinician-session.jpg',
+    'url'      => $site['url'] . 'healthcare-services/tms-therapy/',
+    'title'    => 'TMS Therapy for Depression | Sugar Land, TX & Gambrills, MD',
+    'desc'     => 'FDA-cleared, non-invasive TMS therapy for depression in Sugar Land (Houston), TX & Gambrills, MD. No sedation, 20–40 min sessions. Book a free consultation.',
+    'keywords' => 'TMS therapy Sugar Land TX, TMS therapy Gambrills MD, Transcranial Magnetic Stimulation Houston, FDA-cleared depression treatment, Apollo TMS system, treatment-resistant depression TMS, Novara Healthcare',
+    'image'    => $site['url'] . 'assets/img/apollo/apollo-clinician-session.jpg',
 ];
 
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
@@ -77,6 +79,11 @@ $nav = [
         ['TMS & MeRT Quiz', '/tms-quiz/'],
         ['Events & Specials', '/events-specials/'],
         ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
+    ]],
+    ['Locations', null, [
+        ['Houston / Sugar Land, TX (77479)', '/locations/houston-sugar-land-tx/'],
+        ['Washington DC Metro / Gambrills, MD (21054)', '/locations/washington-dc-metro/'],
+        ['Sugar Land Hotels & Lodging Guide', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
     ['Contact', '/contact/', []],
     ['Log In', null, [
@@ -168,6 +175,7 @@ $schema = [
         ],
     ],
 ];
+$schema = novara_enrich_schema($schema, $page['keywords']);
 ?>
 <!DOCTYPE html>
 <html lang="en-US" class="scroll-smooth scroll-pt-28">
@@ -178,8 +186,9 @@ $schema = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page['title']) ?></title>
     <meta name="description" content="<?= e($page['desc']) ?>">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="<?= e($page['url']) ?>">
+<?php novara_seo_meta(['keywords' => $page['keywords']]); ?>
     <meta name="theme-color" content="#061a35">
 
     <meta property="og:type" content="website">
@@ -279,7 +288,7 @@ $schema = [
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -358,6 +367,7 @@ $schema = [
                     'Treatments' => ['Not sure which is right for you?', 'Book a free consultation', '/contact/#consult'],
                     'Conditions' => ['Not sure where to start?', 'Talk to our team', '/contact/'],
                     'Resources'  => ['Have a question?', 'Talk to our team', '/contact/'],
+                    'Locations'  => ['Texas (77479) & Maryland (21054)', 'Contact our team', '/contact/'],
                     'Contact Us' => ['New Patient Coordinator', $site['phone'], 'tel:' . $site['phone_raw']],
                 ][$label] ?? null;
                 if ($footer && !$navLive($footer[2])) $footer = null;
@@ -486,15 +496,16 @@ $schema = [
             </p>
 
             <div class="hero-in mt-10 flex w-full flex-col justify-center gap-3 [animation-delay:.3s] sm:w-auto sm:flex-row">
-                <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-7 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">
-                    Book a Free Consultation
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5 group-hover:bg-teal-500"><?= $arrow ?></span>
+                <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-teal-300 py-2 pl-7 pr-2 font-extrabold text-brand-950 shadow-xl ring-2 ring-white/25 transition hover:bg-white">
+                    Book Your Free TMS Consultation
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition group-hover:translate-x-0.5 group-hover:bg-brand-700"><?= $arrow ?></span>
                 </a>
-                <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-bold ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">
+                <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">
                     <svg class="h-4 w-4 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
                     Call <?= e($site['phone']) ?>
                 </a>
             </div>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">FDA-cleared · Insurance benefits verified upfront · No sedation</p>
 
             <p class="hero-in mt-8 flex items-center gap-2 text-sm font-semibold text-white/80 [animation-delay:.4s]">
                 <span class="flex text-amber-300" aria-label="5 out of 5 stars"><?php for ($s = 0; $s < 5; $s++): ?><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg><?php endfor; ?></span>
@@ -518,6 +529,25 @@ $schema = [
         </dl>
     </div>
 </section>
+
+<?php
+$aeo = [
+    'bg'       => 'bg-sand-50',
+    'label'    => 'Quick Answer · TMS Therapy',
+    'right'    => 'FDA-Cleared Depression Treatment',
+    'question' => 'What is TMS therapy, and who is it for at Novara Healthcare?',
+    'answer'   => '<strong class="font-semibold text-brand-950">Transcranial Magnetic Stimulation (TMS)</strong> is an FDA-cleared, non-invasive, drug-free treatment for adults with Major Depressive Disorder (MDD) or OCD who have not found adequate relief from medication or therapy. Using the German-engineered Apollo TMS system, 20–40 minute outpatient sessions require no anesthesia or downtime.',
+    'facts'    => [
+        ['FDA Clearance', 'Major Depressive Disorder & OCD (adults)'],
+        ['Schedule', '20–40 min sessions, 5 days/week for several weeks'],
+        ['Insurance', 'Aetna, BCBS TX, Cigna, Humana, Medicare, TRICARE/VA'],
+        ['Clinics', 'Sugar Land, TX & Gambrills, MD'],
+    ],
+    'cta'      => ['Check Your Insurance & Book Free Consult', '#consult'],
+    'cta2'     => ['Take 2-Min TMS Quiz', '/tms-quiz/'],
+];
+include __DIR__ . '/partials/aeo-summary.php';
+?>
 
 <!-- ===================== Trust bar ===================== -->
 <section class="border-y border-brand-900/5 bg-white" aria-label="Why patients choose Novara for TMS">
@@ -928,9 +958,11 @@ $schema = [
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <span class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10">Apply for CareCredit</span>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
             </div>
         </div>
+
+        <?php include __DIR__ . '/partials/footer-areas.php'; ?>
 
         <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>

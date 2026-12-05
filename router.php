@@ -18,6 +18,14 @@ if ($path !== '/' && is_file($root . $path)) {
     return false;
 }
 
+// Serve generated technical SEO/GEO files from dist/ during local preview
+if (in_array($path, ['/sitemap.xml', '/robots.txt', '/llms.txt'], true) && is_file($root . '/dist' . $path)) {
+    $types = ['/sitemap.xml' => 'application/xml; charset=UTF-8', '/robots.txt' => 'text/plain; charset=UTF-8', '/llms.txt' => 'text/plain; charset=UTF-8'];
+    header('Content-Type: ' . $types[$path]);
+    readfile($root . '/dist' . $path);
+    return true;
+}
+
 // Build the route table from build.php's $pages list: 'src.php' => 'dest/index.html'
 static $routes = null;
 if ($routes === null) {

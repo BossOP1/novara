@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/seo-head.php';
 /** Novara Healthcare: shared blog template. $slug = null renders the list, otherwise that post. Shell matches partials/legal.php. */
 
 $site = [
@@ -66,6 +67,11 @@ $nav = [
         ['Events & Specials', '/events-specials/'],
         ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
+    ['Locations', null, [
+        ['Houston / Sugar Land, TX (77479)', '/locations/houston-sugar-land-tx/'],
+        ['Washington DC Metro / Gambrills, MD (21054)', '/locations/washington-dc-metro/'],
+        ['Sugar Land Hotels & Lodging Guide', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
+    ]],
     ['Contact', '/contact/', []],
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
@@ -76,17 +82,107 @@ $nav = [
 ];
 
 $posts = require __DIR__ . '/blog-posts.php';
+$publishedPosts = array_filter($posts, fn($p) => empty($p['draft']));
 $post  = $slug === null ? null : $posts[$slug];
 $page  = [
     'url'   => $site['url'] . 'blog/' . ($post ? $slug . '/' : ''),
-    'title' => ($post ? $post['title'] : 'Blog') . ' | Novara Healthcare',
-    'desc'  => $post ? $post['excerpt'] : 'Articles and updates from Novara Healthcare.',
+    'title' => $post ? ($post['seo_title'] ?? ($post['title'] . ' | Novara Healthcare')) : 'Novara Healthcare Blog | TMS, MeRT & Mental Health Insights',
+    'desc'  => $post ? $post['excerpt'] : 'Evidence-informed articles on TMS therapy, qEEG-guided MeRT, depression care, disability guidance, and brain stimulation at Novara Healthcare in Sugar Land, TX and Gambrills, MD.',
     'image' => rtrim($site['url'], '/') . ($post ? $post['img'] : '/assets/img/about/team-community.jpg'),
-    'draft' => $post ? !empty($post['draft']) : !array_filter($posts, fn($p) => empty($p['draft'])),
+    'draft' => $post ? !empty($post['draft']) : !count($publishedPosts),
 ];
-$schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' : 'Blog', 'url' => $page['url'], 'description' => $page['desc'],
-    'publisher' => ['@type' => 'MedicalClinic', 'name' => $site['name'], 'url' => $site['url']]]
-    + ($post ? ['headline' => $post['title'], 'datePublished' => $post['date'], 'image' => $page['image'], 'author' => ['@type' => 'Organization', 'name' => $site['name']]] : ['name' => $page['title']]);
+$seoKeywords = $post
+    ? ($post['keywords'] ?? 'Novara Healthcare blog, MeRT therapy insights, TMS therapy education, Sugar Land TX, Gambrills MD')
+    : 'Novara Healthcare blog, TMS therapy articles, MeRT brain stimulation guide, depression disability SSDI, Sugar Land TX Gambrills MD';
+
+$clinicNode = [
+    '@type'     => 'MedicalClinic',
+    '@id'       => $site['url'] . '#clinic',
+    'name'      => $site['name'],
+    'url'       => $site['url'],
+    'logo'      => $site['logo'],
+    'telephone' => $site['phone_raw'],
+    'email'     => $site['email'],
+    'address'   => ['@type' => 'PostalAddress', 'streetAddress' => '5501 Cabrera Dr Suite 503', 'addressLocality' => 'Sugar Land', 'addressRegion' => 'TX', 'postalCode' => '77479', 'addressCountry' => 'US'],
+];
+
+if ($post) {
+    $graph = [
+        [
+            '@type'       => 'WebPage',
+            '@id'         => $page['url'] . '#webpage',
+            'url'         => $page['url'],
+            'name'        => $page['title'],
+            'description' => $page['desc'],
+            'isPartOf'    => ['@id' => $site['url'] . '#website'],
+            'about'       => ['@id' => $site['url'] . '#clinic'],
+            'primaryImageOfPage' => $page['image'],
+        ],
+        [
+            '@type'            => 'BlogPosting',
+            '@id'              => $page['url'] . '#article',
+            'mainEntityOfPage' => ['@id' => $page['url'] . '#webpage'],
+            'headline'         => $post['title'],
+            'description'      => $post['excerpt'],
+            'image'            => $page['image'],
+            'datePublished'    => $post['date'],
+            'dateModified'     => $post['updated'] ?? $post['date'],
+            'inLanguage'       => 'en-US',
+            'keywords'         => $seoKeywords,
+            'author'           => ['@type' => 'Organization', 'name' => $site['name'], 'url' => $site['url']],
+            'reviewedBy'       => ['@type' => 'Physician', 'name' => 'Gabriel N. Agbanyim, MD', 'jobTitle' => 'Medical Director'],
+            'publisher'        => ['@id' => $site['url'] . '#clinic'],
+        ],
+        $clinicNode,
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $site['url']],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => $site['url'] . 'blog/'],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $post['title'], 'item' => $page['url']],
+            ],
+        ],
+    ];
+    if (!empty($post['faqs'])) {
+        $graph[] = [
+            '@type'      => 'FAQPage',
+            '@id'        => $page['url'] . '#faq',
+            'mainEntity' => array_map(fn($f) => [
+                '@type' => 'Question',
+                'name'  => $f[0],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]],
+            ], $post['faqs']),
+        ];
+    }
+} else {
+    $graph = [
+        [
+            '@type'       => 'Blog',
+            '@id'         => $page['url'] . '#webpage',
+            'url'         => $page['url'],
+            'name'        => $page['title'],
+            'description' => $page['desc'],
+            'publisher'   => ['@id' => $site['url'] . '#clinic'],
+            'blogPost'    => array_values(array_map(fn($p, $s) => [
+                '@type'         => 'BlogPosting',
+                'headline'      => $p['title'],
+                'url'           => $site['url'] . 'blog/' . $s . '/',
+                'datePublished' => $p['date'],
+                'image'         => rtrim($site['url'], '/') . $p['img'],
+            ], $publishedPosts, array_keys($publishedPosts))),
+        ],
+        $clinicNode,
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $site['url']],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => $page['url']],
+            ],
+        ],
+    ];
+}
+
+$schema = novara_enrich_schema(['@context' => 'https://schema.org', '@graph' => $graph], $seoKeywords, $post['updated'] ?? '2026-12-05');
 ?>
 <!DOCTYPE html>
 <html lang="en-US" class="scroll-smooth scroll-pt-28">
@@ -97,11 +193,12 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page['title']) ?></title>
     <meta name="description" content="<?= e($page['desc']) ?>">
-    <meta name="robots" content="<?= $page['draft'] ? 'noindex, follow' : 'index, follow, max-image-preview:large' ?>">
+    <meta name="robots" content="<?= $page['draft'] ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' ?>">
     <link rel="canonical" href="<?= e($page['url']) ?>">
+    <?php novara_seo_meta(['keywords' => $seoKeywords]); ?>
     <meta name="theme-color" content="#061a35">
 
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="<?= $post ? 'article' : 'website' ?>">
     <meta property="og:site_name" content="<?= e($site['name']) ?>">
     <meta property="og:title" content="<?= e($page['title']) ?>">
     <meta property="og:description" content="<?= e($page['desc']) ?>">
@@ -188,9 +285,12 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
             .eeg-path { animation: none; stroke-dashoffset: 0; }
         }
         .post-body > * + * { margin-top: 1.25rem; }
-        .post-body h2 { margin-top: 2.75rem; font-family: Fraunces, Georgia, serif; font-size: 2rem; line-height: 1.15; color: #061a35; }
-        .post-body ul { list-style: disc; padding-left: 1.5rem; }
-        .post-body a { color: #0f4c9a; font-weight: 600; text-decoration: underline; }
+        .post-body h2 { margin-top: 2.75rem; scroll-margin-top: 7.5rem; font-family: Fraunces, Georgia, serif; font-size: 1.9rem; line-height: 1.18; color: #061a35; }
+        .post-body h3 { margin-top: 1.85rem; scroll-margin-top: 7.5rem; font-family: Fraunces, Georgia, serif; font-size: 1.38rem; line-height: 1.28; color: #0a2b55; }
+        .post-body ul { list-style: disc; padding-left: 1.5rem; space-y: 0.45rem; }
+        .post-body li + li { margin-top: 0.45rem; }
+        .post-body a { color: #0f4c9a; font-weight: 700; text-decoration: underline; text-decoration-color: #6cd9c8; text-underline-offset: 3px; }
+        .post-body a:hover { color: #061a35; }
     </style>
 
     <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
@@ -200,7 +300,7 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="is-solid fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -279,6 +379,7 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
                     'Treatments' => ['Not sure which is right for you?', 'Book a free consultation', '/contact/#consult'],
                     'Conditions' => ['Not sure where to start?', 'Talk to our team', '/contact/'],
                     'Resources'  => ['Have a question?', 'Talk to our team', '/contact/'],
+                    'Locations'  => ['Texas (77479) & Maryland (21054)', 'Contact our team', '/contact/'],
                     'Contact Us' => ['New Patient Coordinator', $site['phone'], 'tel:' . $site['phone_raw']],
                 ][$label] ?? null;
                 if ($footer && !$navLive($footer[2])) $footer = null;
@@ -325,7 +426,7 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
             <a href="tel:<?= e($site['phone_raw']) ?>" class="nav-link hidden h-11 w-11 items-center justify-center rounded-full sm:flex xl:hidden 2xl:flex" aria-label="Call <?= e($site['phone']) ?>" title="<?= e($site['phone']) ?>">
                 <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
             </a>
-            <a href="/contact/#consult" class="nav-cta group hidden items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-sm font-bold sm:inline-flex">
+            <a href="#consult" class="nav-cta group hidden items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-sm font-extrabold sm:inline-flex">
                 <span class="xl:hidden 2xl:inline">Book a Consultation</span><span class="hidden xl:inline 2xl:hidden">Book Now</span>
                 <span class="nav-cta-dot flex h-8 w-8 items-center justify-center rounded-full transition group-hover:translate-x-0.5"><?= $arrow ?></span>
             </a>
@@ -366,7 +467,7 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
         </ul>
         <div class="mt-2 grid grid-cols-2 gap-2 border-t border-brand-100 p-2 pt-4">
             <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call <?= e($site['phone']) ?></a>
-            <a href="/contact/#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Book a Consultation</a>
+            <a href="#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-extrabold text-white">Book a Consultation</a>
         </div>
     </div>
 </header>
@@ -374,9 +475,10 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
 <main id="main">
 <?php if ($post): ?>
 
-<!-- ===================== Article ===================== -->
-<article class="bg-sand-50 pb-20 pt-36 sm:pt-44 lg:pb-28">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+<!-- ===================== Article Hero (with Hero CTAs) ===================== -->
+<section class="relative isolate overflow-hidden bg-sand-50 pb-12 pt-36 sm:pt-44 lg:pb-16" aria-labelledby="post-hero-title">
+    <div class="pointer-events-none absolute -right-40 -top-32 -z-10 h-[520px] w-[520px] rounded-full bg-teal-200/40 blur-3xl" aria-hidden="true"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <nav aria-label="Breadcrumb" class="text-sm text-slate-500">
             <ol class="flex flex-wrap items-center gap-2">
                 <li><a href="/" class="hover:text-brand-700">Home</a></li>
@@ -386,13 +488,138 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
                 <li aria-current="page" class="font-semibold text-brand-950"><?= e($post['title']) ?></li>
             </ol>
         </nav>
-        <h1 class="mt-8 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-6xl"><?= e($post['title']) ?></h1>
-        <p class="mt-6 text-sm font-semibold text-slate-500"><time datetime="<?= e($post['date']) ?>"><?= date('F j, Y', strtotime($post['date'])) ?></time> · Novara Healthcare</p>
-        <img src="<?= e($post['img']) ?>" alt="<?= e($post['alt']) ?>" class="mt-10 aspect-[16/9] w-full rounded-[2rem] object-cover">
-        <div class="post-body mt-10 text-lg leading-relaxed text-slate-700"><?= $post['body'] ?></div>
-        <a href="/blog/" class="mt-12 inline-flex font-bold text-brand-700 underline decoration-teal-400 decoration-2 underline-offset-4 hover:text-brand-900">Back to all posts</a>
+
+        <div class="mt-8 grid items-center gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em]">
+                    <span class="rounded-full bg-teal-300 px-3.5 py-1 text-brand-950"><?= e($post['category'] ?? 'Patient Guide') ?></span>
+                    <?php if (!empty($post['read_time'])): ?><span class="text-slate-500"><?= e($post['read_time']) ?></span><?php endif; ?>
+                </div>
+                <h1 id="post-hero-title" class="mt-5 text-balance font-display text-[2.35rem] font-normal leading-[1.06] tracking-[-0.02em] text-brand-950 sm:text-5xl lg:text-[3.5rem]"><?= e($post['title']) ?></h1>
+                <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600"><?= e($post['excerpt']) ?></p>
+                <p class="mt-4 text-sm font-semibold text-slate-500">
+                    <time datetime="<?= e($post['date']) ?>"><?= date('F j, Y', strtotime($post['date'])) ?></time>
+                    &middot; Medically reviewed by <span class="text-brand-900">Gabriel N. Agbanyim, MD</span>
+                </p>
+
+                <!-- Bold Hero CTAs -->
+                <div class="mt-7 flex flex-wrap gap-3">
+                    <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-brand-700 py-2.5 pl-6 pr-2.5 text-sm font-extrabold text-white shadow-soft transition hover:bg-brand-800">
+                        Book a Free Consultation
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-400 text-brand-950 transition group-hover:translate-x-0.5"><?= $arrow ?></span>
+                    </a>
+                    <a href="/tms-quiz/" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-extrabold text-brand-950 ring-1 ring-brand-900/15 transition hover:bg-teal-50 hover:ring-teal-500">Take the 2-Min TMS Quiz</a>
+                    <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center rounded-full bg-white px-5 py-3.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:bg-brand-50">Call <?= e($site['phone']) ?></a>
+                </div>
+                <p class="mt-3 text-xs font-semibold text-slate-500">Free consultation &middot; No referral needed &middot; Sugar Land, TX &amp; Gambrills, MD</p>
+            </div>
+
+            <div class="lg:col-span-5">
+                <figure class="overflow-hidden rounded-[2rem] bg-white p-2 shadow-soft ring-1 ring-brand-900/10">
+                    <img src="<?= e($post['img']) ?>" alt="<?= e($post['alt']) ?>" width="1200" height="800" fetchpriority="high" class="aspect-[4/3] w-full rounded-[1.5rem] object-cover">
+                </figure>
+            </div>
+        </div>
     </div>
-</article>
+</section>
+
+<?php
+if (!empty($post['aeo'])) {
+    $aeo = $post['aeo'];
+    include __DIR__ . '/aeo-summary.php';
+}
+?>
+
+<!-- ===================== Two-Column Article + Sticky Side CTA ===================== -->
+<section class="bg-white py-14 lg:py-20" aria-label="Article content">
+    <div class="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-12">
+        <!-- Main Content -->
+        <article class="lg:col-span-8">
+            <div class="post-body text-[17px] leading-[1.78] text-slate-700"><?= $post['body'] ?></div>
+
+            <?php if (!empty($post['faqs'])): ?>
+            <section id="faqs" class="mt-14 scroll-mt-28 border-t border-brand-900/10 pt-10" aria-labelledby="blog-faq-title">
+                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">Common questions</p>
+                <h2 id="blog-faq-title" class="mt-3 font-display text-3xl font-normal text-brand-950 sm:text-4xl">Frequently Asked Questions</h2>
+                <div class="mt-6 divide-y divide-brand-900/10 border-y border-brand-900/10">
+                    <?php foreach ($post['faqs'] as [$fq, $fa]): ?>
+                    <details class="group py-1">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 font-display text-xl text-brand-950">
+                            <?= e($fq) ?>
+                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full ring-1 ring-brand-900/15 transition group-open:rotate-45 group-open:bg-brand-700 group-open:text-white" aria-hidden="true">+</span>
+                        </summary>
+                        <p class="pb-5 pr-8 text-base leading-relaxed text-slate-600"><?= e($fa) ?></p>
+                    </details>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+            <?php endif; ?>
+
+            <!-- Editorial & Medical Review Box -->
+            <div class="mt-12 rounded-[1.75rem] bg-sand-50 p-6 ring-1 ring-brand-900/10 sm:p-8">
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-700">Clinical Review</p>
+                <p class="mt-2 font-display text-2xl text-brand-950">Gabriel N. Agbanyim, MD</p>
+                <p class="mt-1 text-sm font-semibold text-slate-500">Medical Director, Novara Healthcare &middot; Sugar Land, TX &amp; Gambrills, MD</p>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">Educational content is reviewed for clinical accuracy and reflects current FDA-cleared TMS protocols and off-label qEEG-guided MeRT practice. Information on this page is not legal, disability-determination, or individualized medical advice.</p>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-brand-900/10 pt-6">
+                <a href="/blog/" class="inline-flex items-center gap-2 font-bold text-brand-700 underline decoration-teal-400 decoration-2 underline-offset-4 hover:text-brand-950">&larr; Back to all blog articles</a>
+                <a href="#consult" class="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-extrabold text-white transition hover:bg-brand-800">Schedule a Consultation &rarr;</a>
+            </div>
+        </article>
+
+        <!-- Sticky Right Sidebar (CTAs + TOC + Related Care) -->
+        <aside class="space-y-6 lg:sticky lg:top-28 lg:col-span-4" aria-label="Consultation and article navigation">
+            <!-- Primary Side CTA Card -->
+            <div class="rounded-[2rem] bg-brand-950 p-7 text-white shadow-soft">
+                <p class="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300">
+                    <span class="h-2 w-2 rounded-full bg-teal-300" aria-hidden="true"></span>
+                    Free Consultation
+                </p>
+                <h2 class="mt-4 font-display text-2xl font-normal leading-snug">Explore whether <em class="text-teal-300">TMS or MeRT</em> fits your care plan.</h2>
+                <p class="mt-3 text-sm leading-relaxed text-brand-100/80">Speak with Novara Healthcare’s New Patient Coordinator about FDA-cleared rTMS, individualized qEEG-guided MeRT, and insurance or CareCredit options.</p>
+                <ul class="mt-5 space-y-2.5 text-xs font-semibold text-white/90">
+                    <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-teal-300" aria-hidden="true"></span>Free 15-min phone or clinic consult</li>
+                    <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-teal-300" aria-hidden="true"></span>Insurance benefits checked before starting</li>
+                    <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-teal-300" aria-hidden="true"></span>Sugar Land, TX &amp; Gambrills, MD</li>
+                </ul>
+                <div class="mt-6 grid gap-2.5">
+                    <a href="#consult" class="flex w-full items-center justify-center gap-2 rounded-full bg-teal-300 px-5 py-3.5 text-sm font-extrabold text-brand-950 transition hover:bg-white">
+                        Book Free Consultation
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
+                    </a>
+                    <a href="/tms-quiz/" class="flex w-full items-center justify-center rounded-full bg-white/10 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/25 transition hover:bg-white/20">Take 2-Min TMS Quiz</a>
+                    <a href="tel:<?= e($site['phone_raw']) ?>" class="flex w-full items-center justify-center gap-2 py-2 text-sm font-bold text-teal-300 hover:text-white">Call <?= e($site['phone']) ?></a>
+                </div>
+            </div>
+
+            <?php if (!empty($post['toc'])): ?>
+            <!-- Table of Contents -->
+            <nav class="rounded-[1.75rem] bg-sand-50 p-6 ring-1 ring-brand-900/10" aria-label="In this article">
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400">In this article</p>
+                <ol class="mt-4 space-y-2.5 text-sm font-semibold text-brand-950">
+                    <?php foreach ($post['toc'] as [$anchor, $label]): ?>
+                    <li><a href="#<?= e($anchor) ?>" class="block leading-snug transition hover:text-teal-700 hover:underline"><?= e($label) ?></a></li>
+                    <?php endforeach; ?>
+                </ol>
+            </nav>
+            <?php endif; ?>
+
+            <!-- Related Treatment Links -->
+            <div class="rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-900/10">
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400">Related Care &amp; Clinics</p>
+                <ul class="mt-4 space-y-2.5 text-sm font-bold text-brand-800">
+                    <li><a href="/healthcare-services/tms-therapy/" class="flex items-center justify-between hover:text-teal-700"><span>FDA-Cleared TMS Therapy</span><span aria-hidden="true">&rarr;</span></a></li>
+                    <li><a href="/healthcare-services/magnetic-eresonance-therapy/" class="flex items-center justify-between hover:text-teal-700"><span>Personalized MeRT Therapy</span><span aria-hidden="true">&rarr;</span></a></li>
+                    <li><a href="/healthcare-services/depression-therapy/" class="flex items-center justify-between hover:text-teal-700"><span>Depression Treatment</span><span aria-hidden="true">&rarr;</span></a></li>
+                    <li><a href="/locations/houston-sugar-land-tx/" class="flex items-center justify-between hover:text-teal-700"><span>Sugar Land / Houston Clinic</span><span aria-hidden="true">&rarr;</span></a></li>
+                    <li><a href="/locations/washington-dc-metro/" class="flex items-center justify-between hover:text-teal-700"><span>Gambrills / DC Metro Clinic</span><span aria-hidden="true">&rarr;</span></a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
 <?php else: ?>
 
 <!-- ===================== Blog list ===================== -->
@@ -405,17 +632,32 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
                 <li aria-current="page" class="font-semibold text-brand-950">Blog</li>
             </ol>
         </nav>
-        <h1 id="blog-title" class="mt-8 font-display text-5xl font-normal leading-[1] tracking-[-0.03em] text-brand-950 sm:text-7xl">Blog</h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">Articles and updates from Novara Healthcare.</p>
-        <ul class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            <?php foreach ($posts as $s => $p): ?>
+        <div class="mt-8 grid items-end gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+                <p class="text-xs font-bold uppercase tracking-[0.28em] text-teal-600">Clinical Journal &amp; Guides</p>
+                <h1 id="blog-title" class="mt-4 font-display text-5xl font-normal leading-[1] tracking-[-0.03em] text-brand-950 sm:text-7xl">Novara <em class="text-teal-600">Blog.</em></h1>
+            </div>
+            <div class="lg:col-span-5">
+                <p class="text-lg leading-relaxed text-slate-600">Evidence-based patient guides on TMS therapy, MeRT brain mapping, depression benefits, and recovery across Texas and Maryland.</p>
+                <div class="mt-6 flex flex-wrap gap-2.5">
+                    <a href="#consult" class="inline-flex items-center justify-center rounded-full bg-brand-700 px-6 py-3 text-sm font-extrabold text-white shadow-soft transition hover:bg-brand-800">Book a Free Consultation</a>
+                    <a href="/tms-quiz/" class="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-900 ring-1 ring-brand-900/15 transition hover:bg-brand-50">Take 2-Min Quiz</a>
+                </div>
+            </div>
+        </div>
+        <ul class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
+            <?php foreach ($publishedPosts as $s => $p): ?>
             <li>
-                <a href="/blog/<?= e($s) ?>/" class="group block h-full overflow-hidden rounded-[2rem] bg-white ring-1 ring-brand-900/10 transition hover:ring-brand-400">
-                    <img src="<?= e($p['img']) ?>" alt="" loading="lazy" class="aspect-[16/10] w-full object-cover">
-                    <div class="p-7">
-                        <p class="text-sm font-semibold text-slate-500"><time datetime="<?= e($p['date']) ?>"><?= date('F j, Y', strtotime($p['date'])) ?></time></p>
-                        <h2 class="mt-3 font-display text-2xl leading-tight text-brand-950 group-hover:text-brand-700"><?= e($p['title']) ?></h2>
-                        <p class="mt-3 leading-relaxed text-slate-600"><?= e($p['excerpt']) ?></p>
+                <a href="/blog/<?= e($s) ?>/" class="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white ring-1 ring-brand-900/10 transition hover:-translate-y-1 hover:shadow-soft hover:ring-brand-400">
+                    <img src="<?= e($p['img']) ?>" alt="<?= e($p['alt']) ?>" loading="lazy" class="aspect-[16/10] w-full object-cover">
+                    <div class="flex flex-1 flex-col p-7 sm:p-8">
+                        <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-teal-600">
+                            <span><?= e($p['category'] ?? 'Guide') ?></span>
+                            <span class="text-slate-400"><time datetime="<?= e($p['date']) ?>"><?= date('F j, Y', strtotime($p['date'])) ?></time></span>
+                        </div>
+                        <h2 class="mt-3 font-display text-2xl leading-tight text-brand-950 group-hover:text-brand-700 sm:text-3xl"><?= e($p['title']) ?></h2>
+                        <p class="mt-3 flex-1 leading-relaxed text-slate-600"><?= e($p['excerpt']) ?></p>
+                        <span class="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-brand-700">Read full guide &rarr;</span>
                     </div>
                 </a>
             </li>
@@ -424,6 +666,15 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
     </div>
 </section>
 <?php endif; ?>
+<?php
+$consultCfg = [
+    'bg' => 'bg-white',
+    'eyebrow' => 'Free consultation',
+    'title' => 'Questions about <em class="text-teal-300">MeRT or TMS?</em>',
+    'text' => 'Speak with our New Patient Coordinator in Sugar Land, TX or Gambrills, MD for personalized answers and a no-cost consultation.',
+];
+include __DIR__ . '/consult-form.php';
+?>
 </main>
 
 <!-- ===================== Footer ===================== -->
@@ -473,9 +724,11 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <span class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10">Apply for CareCredit</span>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit &rarr;</a>
             </div>
         </div>
+
+        <?php include __DIR__ . '/footer-areas.php'; ?>
 
         <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
@@ -493,7 +746,7 @@ $schema = ['@context' => 'https://schema.org', '@type' => $post ? 'BlogPosting' 
 <!-- Mobile sticky CTA -->
 <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-brand-100 bg-white/95 p-3 backdrop-blur sm:hidden">
     <a href="tel:<?= e($site['phone_raw']) ?>" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call Now</a>
-    <a href="/contact/#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white">Free Consultation</a>
+    <a href="#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-extrabold text-white">Free Consultation</a>
 </div>
 <div class="h-20 sm:hidden" aria-hidden="true"></div>
 

@@ -12,6 +12,8 @@ if (PHP_SAPI === 'cli-server' && !defined('STATIC_BUILD')) {
 }
 
 
+require_once __DIR__ . '/partials/seo-head.php';
+
 $site = [
     'name'      => 'Novara Healthcare',
     'url'       => 'https://novarahc.com/',
@@ -21,7 +23,8 @@ $site = [
     'logo'      => 'https://novarahc.com/assets/img/novara-logo.png',
     'favicon'   => 'https://novarahc.com/assets/img/favicon-192.png',
     'title'     => 'TMS & MeRT Therapy in Houston & Sugar Land, TX | Novara Healthcare',
-    'desc'      => 'Non-invasive TMS therapy for depression, plus EEG-guided MeRT for autism, PTSD and more, at Novara Healthcare in Sugar Land (Houston), TX and the Washington DC Metro. Book a free consultation.',
+    'desc'      => 'FDA-cleared TMS therapy for depression & EEG-guided MeRT for autism, PTSD, anxiety & TBI in Sugar Land (Houston), TX & Gambrills, MD. Book a free consultation.',
+    'keywords'  => 'TMS therapy Sugar Land TX, MeRT therapy Houston TX, TMS therapy Gambrills MD, Magnetic eResonance Therapy, autism MeRT clinic, depression TMS treatment, PTSD MeRT therapy, qEEG brain mapping, Novara Healthcare',
 ];
 
 /* Set by build.php when rendering the static site for Netlify. */
@@ -112,6 +115,11 @@ $nav = [
         ['Events & Specials', '/events-specials/'],
         ['Lodging & Attractions in Sugar Land Texas', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
     ]],
+    ['Locations', null, [
+        ['Houston / Sugar Land, TX (77479)', '/locations/houston-sugar-land-tx/'],
+        ['Washington DC Metro / Gambrills, MD (21054)', '/locations/washington-dc-metro/'],
+        ['Sugar Land Hotels & Lodging Guide', '/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/'],
+    ]],
     ['Contact', '/contact/', []],
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
@@ -169,19 +177,33 @@ $schema = [
     '@context' => 'https://schema.org',
     '@graph'   => [
         [
+            '@type'              => 'WebPage',
+            '@id'                => $site['url'] . '#webpage',
+            'url'                => $site['url'],
+            'name'               => $site['title'],
+            'description'        => $site['desc'],
+            'isPartOf'           => ['@id' => $site['url'] . '#website'],
+            'about'              => ['@id' => $site['url'] . '#clinic'],
+            'primaryImageOfPage' => 'https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-1536x961.jpg',
+        ],
+        [
             '@type'       => 'MedicalClinic',
             '@id'         => $site['url'] . '#clinic',
             'name'        => $site['name'],
             'url'         => $site['url'],
             'logo'        => $site['logo'],
-            'image'       => $site['logo'],
+            'image'       => 'https://novarahc.com/wp-content/uploads/2026/06/TMS-and-MeRt-by-apollo-1536x961.jpg',
             'description' => $site['desc'],
             'telephone'   => $site['phone_raw'],
             'email'       => $site['email'],
+            'priceRange'  => 'Free consultation',
+            'paymentAccepted' => 'Insurance, HSA, CareCredit, Credit Card, Debit Card',
             'medicalSpecialty' => ['Neurologic', 'Psychiatric'],
+            'employee'    => ['@type' => 'Physician', 'name' => 'Gabriel N. Agbanyim, MD', 'jobTitle' => 'Medical Director'],
             'availableService' => [
-                ['@type' => 'MedicalTherapy', 'name' => 'Transcranial Magnetic Stimulation (TMS)', 'description' => 'Non-invasive magnetic stimulation of the brain areas linked to mood, for depression that has not responded to medication or therapy.'],
-                ['@type' => 'MedicalTherapy', 'name' => 'Magnetic eResonance Therapy (MeRT)'],
+                ['@type' => 'MedicalTherapy', 'name' => 'Transcranial Magnetic Stimulation (TMS)', 'description' => 'FDA-cleared, non-invasive magnetic stimulation of brain areas linked to mood for major depressive disorder and OCD.'],
+                ['@type' => 'MedicalTherapy', 'name' => 'Magnetic eResonance Therapy (MeRT)', 'description' => 'Personalized, qEEG-guided brain stimulation tailored to each patient’s unique brainwave patterns.'],
+                ['@type' => 'MedicalTest', 'name' => 'Quantitative EEG (qEEG) Brain Mapping'],
             ],
             'address' => [
                 '@type' => 'PostalAddress',
@@ -191,11 +213,12 @@ $schema = [
                 'postalCode'      => '77479',
                 'addressCountry'  => 'US',
             ],
+            'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 29.5526033, 'longitude' => -95.5847319],
             'openingHoursSpecification' => [[
                 '@type'     => 'OpeningHoursSpecification',
                 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-                'opens'     => '09:00',
-                'closes'    => '17:00',
+                'opens'     => '07:00',
+                'closes'    => '18:00',
             ]],
             'sameAs' => [
                 'https://www.facebook.com/people/Novara-Health-Care-Brain-Treatment-Center/61570570193895/',
@@ -205,7 +228,7 @@ $schema = [
             'department' => [[
                 '@type' => 'MedicalClinic',
                 'name'  => 'Novara Healthcare — Washington DC Metro',
-                'telephone' => $site['phone_raw'],
+                'telephone' => '+13013810293',
                 'address' => [
                     '@type' => 'PostalAddress',
                     'streetAddress'   => '2401 Brandermill Suite 330',
@@ -214,6 +237,13 @@ $schema = [
                     'postalCode'      => '21054',
                     'addressCountry'  => 'US',
                 ],
+                'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 39.0349303, 'longitude' => -76.6815162],
+                'openingHoursSpecification' => [[
+                    '@type'     => 'OpeningHoursSpecification',
+                    'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                    'opens'     => '09:00',
+                    'closes'    => '17:00',
+                ]],
             ]],
         ],
         [
@@ -221,6 +251,7 @@ $schema = [
             '@id'   => $site['url'] . '#website',
             'url'   => $site['url'],
             'name'  => $site['name'],
+            'inLanguage' => 'en-US',
             'publisher' => ['@id' => $site['url'] . '#clinic'],
         ],
         [
@@ -233,6 +264,7 @@ $schema = [
         ],
     ],
 ];
+$schema = novara_enrich_schema($schema, $site['keywords']);
 ?>
 <!DOCTYPE html>
 <html lang="en-US" class="scroll-smooth scroll-pt-28">
@@ -243,8 +275,9 @@ $schema = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($site['title']) ?></title>
     <meta name="description" content="<?= e($site['desc']) ?>">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="<?= e($site['url']) ?>">
+<?php novara_seo_meta(['keywords' => $site['keywords']]); ?>
     <meta name="theme-color" content="#061a35">
 
     <!-- Open Graph / Twitter -->
@@ -374,7 +407,7 @@ $schema = [
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -453,6 +486,7 @@ $schema = [
                     'Treatments' => ['Not sure which is right for you?', 'Book a free consultation', '/contact/#consult'],
                     'Conditions' => ['Not sure where to start?', 'Talk to our team', '/contact/'],
                     'Resources'  => ['Have a question?', 'Talk to our team', '/contact/'],
+                    'Locations'  => ['Texas (77479) & Maryland (21054)', 'Contact our team', '/contact/'],
                     'Contact Us' => ['New Patient Coordinator', $site['phone'], 'tel:' . $site['phone_raw']],
                 ][$label] ?? null;
                 if ($footer && !$navLive($footer[2])) $footer = null;
@@ -574,7 +608,7 @@ $schema = [
                 <h1 id="hero-title" class="[text-shadow:0_2px_30px_rgba(6,26,53,.35)]">
                     <span class="hero-in flex items-center gap-4 text-xs font-bold uppercase tracking-[0.28em] text-teal-300 sm:text-sm">
                         <span class="h-px w-10 bg-teal-300" aria-hidden="true"></span>
-                        Sugar Land, TX, and Gambrills, MD
+                        TMS &amp; MeRT Brain Therapy · Sugar Land, TX &amp; Gambrills, MD
                     </span>
                     <span class="hero-in mt-7 block font-display text-[2.75rem] font-normal leading-[1.02] tracking-[-0.02em] text-white [animation-delay:.1s] sm:text-6xl lg:text-[5.25rem]">
                         Every brain has<br class="hidden sm:block"> its own rhythm.<br>
@@ -586,17 +620,21 @@ $schema = [
                     Non-invasive TMS therapy for depression, and EEG-guided MeRT for autism, PTSD and more. Gentle magnetic pulses help the brain areas that aren’t connecting as they should.
                 </p>
 
-                <div class="hero-in mt-10 flex flex-col gap-4 sm:flex-row sm:items-center [animation-delay:.3s]">
-                    <a href="#contact" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-7 pr-2 text-base font-bold text-brand-950 transition hover:bg-teal-100">
-                        Book a Free Consultation
-                        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5 group-hover:bg-teal-500">
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
+                <div class="hero-in mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center [animation-delay:.3s]">
+                    <a href="#contact" class="group inline-flex items-center justify-center gap-3 rounded-full bg-teal-300 py-2 pl-7 pr-2 text-base font-extrabold text-brand-950 shadow-xl ring-2 ring-white/25 transition hover:bg-white">
+                        Book Your Free Consultation
+                        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-950 text-white transition group-hover:translate-x-0.5 group-hover:bg-brand-700">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
                         </span>
                     </a>
-                    <a href="#tms" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-4 text-base font-semibold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">
-                        Explore TMS Therapy
+                    <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-6 py-4 text-base font-extrabold text-white ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">
+                        Call <?= e($site['phone']) ?>
+                    </a>
+                    <a href="#tms" class="inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-teal-200 underline decoration-teal-300/60 underline-offset-4 transition hover:text-white">
+                        Explore TMS &amp; MeRT ↓
                     </a>
                 </div>
+                <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Free 15-min call · Insurance &amp; CareCredit accepted · No referral required</p>
 
                 <p class="hero-in mt-12 flex items-center gap-3 text-sm text-white/75 [animation-delay:.4s]">
                     <svg class="h-5 w-5 shrink-0 text-teal-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="12" rx="2"/><path stroke-linecap="round" d="M8 21h8M12 17v4"/></svg>
@@ -632,6 +670,25 @@ $schema = [
     </div>
 </section>
 
+<?php
+$aeo = [
+    'bg'       => 'bg-sand-50',
+    'label'    => 'At a Glance · Clinical Overview',
+    'right'    => 'Led by Gabriel N. Agbanyim, MD',
+    'question' => 'What treatments does Novara Healthcare offer in Sugar Land, TX and Gambrills, MD?',
+    'answer'   => 'Novara Healthcare provides non-invasive, drug-free brain stimulation using <strong class="font-semibold text-brand-950">Transcranial Magnetic Stimulation (TMS)</strong>—FDA-cleared for major depressive disorder and OCD—and <strong class="font-semibold text-brand-950">Magnetic eResonance Therapy (MeRT)</strong>, an EEG-guided, off-label protocol personalized via qEEG and EKG for autism, PTSD, anxiety, traumatic brain injury, ADHD, and sleep disorders.',
+    'facts'    => [
+        ['Texas Clinic', '5501 Cabrera Dr Suite 503, Sugar Land, TX 77479 · (281) 249-9445'],
+        ['Maryland Clinic', '2401 Brandermill Suite 330, Gambrills, MD 21054 · (301) 381-0293'],
+        ['Insurance & Pay', 'Aetna, BCBS TX, Cigna, Humana, Medicare, TRICARE/VA, HSA & CareCredit'],
+        ['First Step', 'Free 15-minute consultation · No sedation or downtime'],
+    ],
+    'cta'      => ['Book Your Free Consultation', '#contact'],
+    'cta2'     => ['Take 2-Min TMS/MeRT Quiz', '/tms-quiz/'],
+];
+include __DIR__ . '/partials/aeo-summary.php';
+?>
+
 <!-- ===================== TMS Therapy ===================== -->
 <section id="tms" class="relative overflow-hidden bg-white py-16 lg:py-24" aria-labelledby="tms-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
@@ -664,11 +721,11 @@ $schema = [
                 </ul>
 
                 <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <a href="#contact" class="group inline-flex items-center justify-center gap-3 rounded-full bg-brand-700 py-2 pl-7 pr-2 font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
-                        Ask If TMS Is Right for You
-                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span>
+                    <a href="#contact" class="group inline-flex items-center justify-center gap-3 rounded-full bg-brand-700 py-2 pl-7 pr-2 font-extrabold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
+                        Book Your Free TMS Consultation
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-teal-400 text-brand-950 transition group-hover:translate-x-0.5"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg></span>
                     </a>
-                    <a href="/healthcare-services/tms-therapy/" class="inline-flex items-center justify-center px-4 py-3 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">How TMS Works</a>
+                    <a href="/healthcare-services/tms-therapy/" class="inline-flex items-center justify-center rounded-full bg-sand-50 px-5 py-3 text-sm font-extrabold text-brand-900 ring-1 ring-brand-900/15 transition hover:bg-teal-50">How TMS Works →</a>
                 </div>
             </div>
 
@@ -708,21 +765,34 @@ $schema = [
             <?php endforeach; ?>
         </dl>
 
-        <!-- TMS vs MeRT + research -->
+        <!-- TMS vs MeRT comparison table + research -->
         <div class="mt-6 grid gap-6 lg:grid-cols-12">
             <div class="reveal rounded-[2rem] bg-sand-50 p-7 ring-1 ring-brand-900/5 sm:p-10 lg:col-span-7" data-anim="left">
-                <h3 class="font-display text-2xl text-brand-950 sm:text-3xl">TMS or MeRT?</h3>
-                <div class="mt-6 grid gap-6 sm:grid-cols-2">
-                    <div class="border-l-2 border-brand-600 pl-5">
-                        <p class="font-bold text-brand-950">TMS</p>
-                        <p class="mt-2 leading-relaxed text-slate-600">A proven, standardized protocol that stimulates the brain’s mood centers. A well-established option for depression.</p>
-                    </div>
-                    <div class="border-l-2 border-teal-400 pl-5">
-                        <p class="font-bold text-brand-950">MeRT</p>
-                        <p class="mt-2 leading-relaxed text-slate-600">An evolution of TMS. Location, frequency and intensity are tailored to your own qEEG brain map.</p>
-                    </div>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="font-display text-2xl text-brand-950 sm:text-3xl">TMS vs. MeRT: Which Is Right for You?</h3>
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">Side-by-side comparison</span>
                 </div>
-                <p class="mt-6 text-sm text-slate-500">Not sure which fits? We’ll talk it through at your free consultation.</p>
+                <div class="mt-5 overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-brand-900/15 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
+                                <th class="py-2.5 pr-4">Feature</th>
+                                <th class="py-2.5 pr-4 text-brand-950">TMS Therapy</th>
+                                <th class="py-2.5 text-teal-700">MeRT Therapy</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-brand-900/10 text-slate-700">
+                            <tr><td class="py-2.5 pr-4 font-semibold text-brand-950">Personalization</td><td class="py-2.5 pr-4">Standardized mood-center protocol</td><td class="py-2.5">Custom-tuned via qEEG + EKG brain map</td></tr>
+                            <tr><td class="py-2.5 pr-4 font-semibold text-brand-950">FDA Status</td><td class="py-2.5 pr-4">FDA-cleared for MDD &amp; OCD</td><td class="py-2.5">Off-label using FDA-cleared TMS hardware</td></tr>
+                            <tr><td class="py-2.5 pr-4 font-semibold text-brand-950">Primary Focus</td><td class="py-2.5 pr-4">Adult depression &amp; OCD</td><td class="py-2.5">Autism, PTSD, depression, anxiety, TBI, sleep</td></tr>
+                            <tr><td class="py-2.5 pr-4 font-semibold text-brand-950">Sessions</td><td class="py-2.5 pr-4">20–40 min, 5 days/week</td><td class="py-2.5">30–45 min, 5 days/week + mid-care qEEG</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                    <p class="text-sm text-slate-500">Not sure which fits? We’ll help you decide at your free consultation.</p>
+                    <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-700 hover:text-brand-900">Compare on a Free Call →</a>
+                </div>
             </div>
 
             <figure class="reveal flex flex-col justify-between rounded-[2rem] bg-teal-50 p-7 ring-1 ring-teal-200/60 sm:p-10 lg:col-span-5" data-anim="right">
@@ -1131,6 +1201,7 @@ $schema = [
 </section>
 
 <!-- ===================== Contact ===================== -->
+<span id="consult" class="scroll-mt-24"></span>
 <section id="contact" class="bg-sand-50 px-3 py-3 sm:px-5 sm:py-5" aria-labelledby="contact-title">
     <div class="relative isolate mx-auto max-w-[96rem] overflow-hidden rounded-[2.5rem] bg-brand-950 px-4 py-16 sm:px-6 lg:py-20">
         <div class="pointer-events-none absolute -left-32 bottom-0 -z-10 h-96 w-96 rounded-full bg-teal-500/15 blur-3xl" aria-hidden="true"></div>
@@ -1139,6 +1210,11 @@ $schema = [
                 <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="contact-title" class="mt-5 font-display text-5xl font-normal leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-7xl">Things can get <em class="text-teal-300">better.</em></h2>
                 <p class="mt-6 max-w-md text-lg leading-relaxed text-brand-100/75">Get the information you need to decide whether MeRT or TMS may benefit you or your loved one. No pressure, no commitment.</p>
+                <ul class="mt-6 space-y-2.5 text-sm font-semibold text-white/90">
+                    <li class="flex items-center gap-2.5"><span class="h-2 w-2 rounded-full bg-teal-300" aria-hidden="true"></span>Free 15-minute phone or clinic consultation</li>
+                    <li class="flex items-center gap-2.5"><span class="h-2 w-2 rounded-full bg-teal-300" aria-hidden="true"></span>Insurance &amp; CareCredit verified before you start</li>
+                    <li class="flex items-center gap-2.5"><span class="h-2 w-2 rounded-full bg-teal-300" aria-hidden="true"></span>Same-day or next-business-day callback</li>
+                </ul>
 
                 <dl class="mt-12 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-5">
@@ -1252,9 +1328,11 @@ $schema = [
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <span class="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10">Apply for CareCredit</span>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
             </div>
         </div>
+
+        <?php include __DIR__ . '/partials/footer-areas.php'; ?>
 
         <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>

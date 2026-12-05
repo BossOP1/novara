@@ -83,7 +83,12 @@ $bookingLinks = [
             a.addEventListener('click', open);
         });
         dlg.querySelector('#book-close').addEventListener('click', () => dlg.close());
-        dlg.querySelector('.book-skip').addEventListener('click', () => dlg.close());
+        const skip = dlg.querySelector('.book-skip');
+        if (document.getElementById('consult')) {
+            skip.setAttribute('href', '#consult');
+            skip.textContent = 'Fill out the form below';
+        }
+        skip.addEventListener('click', () => dlg.close());
         dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     })();
 </script>
