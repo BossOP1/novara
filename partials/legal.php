@@ -117,6 +117,8 @@ $schema = [
 <html lang="en-US" class="scroll-smooth scroll-pt-28">
 <head>
     <meta charset="UTF-8">
+    <!-- Cookie consent: must load before any analytics or ad tags -->
+    <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page['title']) ?></title>
     <meta name="description" content="<?= e($page['desc']) ?>">
@@ -427,8 +429,8 @@ $schema = [
             <div class="lg:sticky lg:top-32">
                 <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">On this page</p>
                 <ol class="mt-4 space-y-1 text-sm">
-                    <?php foreach ($doc['sections'] as $i => $sec): ?>
-                    <li><a href="#s<?= $i + 1 ?>" class="flex gap-3 rounded-xl px-3 py-2 font-semibold text-brand-800 transition hover:bg-sand-50"><span class="text-slate-400"><?= $i + 1 ?>.</span><?= e($sec[0]) ?></a></li>
+                    <?php $num = 0; foreach ($doc['sections'] as $key => $sec): $num++; $sid = is_string($key) ? $key : 's' . $num; ?>
+                    <li><a href="#<?= e($sid) ?>" class="flex gap-3 rounded-xl px-3 py-2 font-semibold text-brand-800 transition hover:bg-sand-50"><span class="text-slate-400"><?= $num ?>.</span><?= e($sec[0]) ?></a></li>
                     <?php endforeach; ?>
                 </ol>
                 <div class="mt-8 hidden space-y-2 border-t border-brand-900/10 pt-6 text-sm lg:block">
@@ -447,9 +449,9 @@ $schema = [
                 <p class="mt-2 leading-relaxed"><?= $doc['callout'][1] ?></p>
             </div>
             <?php endif; ?>
-            <?php foreach ($doc['sections'] as $i => $sec): ?>
-            <section id="s<?= $i + 1 ?>" class="scroll-mt-28 border-t border-brand-900/10 py-10 first:border-t-0 first:pt-0">
-                <h2 class="font-display text-3xl font-normal text-brand-950"><span class="text-teal-600"><?= $i + 1 ?>.</span> <?= e($sec[0]) ?></h2>
+            <?php $num = 0; foreach ($doc['sections'] as $key => $sec): $num++; $sid = is_string($key) ? $key : 's' . $num; // a section can have a named anchor, e.g. 'cookies' => [...] ?>
+            <section id="<?= e($sid) ?>" class="scroll-mt-28 border-t border-brand-900/10 py-10 first:border-t-0 first:pt-0">
+                <h2 class="font-display text-3xl font-normal text-brand-950"><span class="text-teal-600"><?= $num ?>.</span> <?= e($sec[0]) ?></h2>
                 <?php foreach (array_slice($sec, 1) as $block): ?>
                 <?php if (is_array($block)): ?>
                 <ul class="mt-5 space-y-2.5">
@@ -531,10 +533,11 @@ $schema = [
 
         <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
-            <ul class="flex gap-6">
+            <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
                 <li><a class="hover:text-brand-900" href="/disclaimer/">Disclaimer</a></li>
                 <li><a class="hover:text-brand-900" href="/privacy/">Privacy</a></li>
                 <li><a class="hover:text-brand-900" href="/terms/">Terms</a></li>
+                <li><a class="nv-consent-open hover:text-brand-900" href="/privacy/#cookies">Do Not Sell or Share My Personal Information</a></li>
             </ul>
         </div>
     </div>

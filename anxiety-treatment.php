@@ -175,6 +175,8 @@ $schema = [
 <html lang="en-US" class="scroll-smooth scroll-pt-28">
 <head>
     <meta charset="UTF-8">
+    <!-- Cookie consent: must load before any analytics or ad tags -->
+    <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page['title']) ?></title>
     <meta name="description" content="<?= e($page['desc']) ?>">
@@ -813,10 +815,11 @@ $schema = [
 
         <div class="flex flex-col items-center justify-between gap-3 py-6 text-sm sm:flex-row">
             <p>&copy; <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
-            <ul class="flex gap-6">
+            <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
                 <li><a class="hover:text-brand-900" href="/disclaimer/">Disclaimer</a></li>
                 <li><a class="hover:text-brand-900" href="/privacy/">Privacy</a></li>
                 <li><a class="hover:text-brand-900" href="/terms/">Terms</a></li>
+                <li><a class="nv-consent-open hover:text-brand-900" href="/privacy/#cookies">Do Not Sell or Share My Personal Information</a></li>
             </ul>
         </div>
     </div>
