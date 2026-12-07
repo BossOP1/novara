@@ -76,3 +76,21 @@ if (!function_exists('novara_enrich_schema')) {
         return $schema;
     }
 }
+
+if (!function_exists('novara_fit_title')) {
+    /** Keep a <title> within $max characters: drop trailing " | " segments first, then cut at a word. */
+    function novara_fit_title(string $t, int $max = 60): string {
+        $segs = explode(' | ', $t);
+        while (count($segs) > 1 && mb_strlen(implode(' | ', $segs)) > $max) array_pop($segs);
+        $t = implode(' | ', $segs);
+        if (mb_strlen($t) > $max) $t = rtrim(preg_replace('/\s+\S*$/u', '', mb_substr($t, 0, $max + 1)), " ,&|-:");
+        return $t;
+    }
+    /** Keep a meta description within $max characters, ending on a sentence or word boundary. */
+    function novara_fit_desc(string $d, int $max = 155): string {
+        if (mb_strlen($d) <= $max) return $d;
+        $cut = mb_substr($d, 0, $max + 1);
+        if (preg_match('/^(.{60,}[.!?])\s/us', $cut, $m) && mb_strlen($m[1]) <= $max) return $m[1];
+        return rtrim(preg_replace('/\s+\S*$/u', '', mb_substr($d, 0, $max - 1)), " ,;:&-") . '…';
+    }
+}

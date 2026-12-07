@@ -131,7 +131,7 @@ lp_head($lp, $title, $desc,
                         data-activation-value=""
                         data-deactivation-type="neverDeactivate"
                         data-deactivation-value=""
-                        data-form-name="Mykohi g ads"
+                        data-form-name="Novara TMS landing page"
                         data-height="undefined"
                         data-layout-iframe-id="inline-VTaPJ2RsmQibnG0BVy7i"
                         data-form-id="VTaPJ2RsmQibnG0BVy7i"

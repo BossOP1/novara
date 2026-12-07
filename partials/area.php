@@ -98,8 +98,8 @@ $mapsDirectionsUrl = 'https://www.google.com/maps/dir/?api=1&origin=' . rawurlen
 
 $page = [
     'url'   => $site['url'] . 'areas-served/' . $areaSlug . '/',
-    'title' => 'TMS & MeRT Therapy Near ' . $area['city'] . ', ' . $area['state'] . ' ' . $area['zip'] . ' | Novara Healthcare ' . $hub['city'],
-    'desc'  => 'Looking for TMS or MeRT therapy near ' . $cityZip . '? Novara Healthcare serves ' . $area['city'] . ' from our nearby ' . $hub['short'] . ' clinic just ' . $area['distance'] . ' (' . $area['drive_time'] . ') away.',
+    'title' => novara_fit_title('TMS & MeRT Near ' . $area['city'] . ', ' . $area['state'] . ' ' . $area['zip'] . ' | Novara Healthcare'),
+    'desc'  => novara_fit_desc('TMS and MeRT therapy near ' . $cityZip . '. Our ' . $hub['short'] . ' clinic is ' . $area['distance'] . ' (' . $area['drive_time'] . ') away. Book a consultation.'),
     'image' => rtrim($site['url'], '/') . $hub['img'],
 ];
 $seoKeywords = 'TMS therapy near ' . $area['city'] . ' ' . $area['zip'] . ', MeRT treatment near ' . $area['city'] . ' ' . $area['state'] . ', depression therapy ' . $area['zip'] . ', autism brain stimulation ' . $area['city'] . ', ' . $hub['city'] . ' TMS clinic directions';
@@ -207,8 +207,8 @@ $siblingAreas = array_slice(
     <meta charset="UTF-8">
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($page['title']) ?></title>
-    <meta name="description" content="<?= e($page['desc']) ?>">
+    <title><?= e(novara_fit_title($page['title'])) ?></title>
+    <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="<?= e($page['url']) ?>">
     <?php novara_seo_meta([
@@ -221,14 +221,14 @@ $siblingAreas = array_slice(
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="<?= e($site['name']) ?>">
-    <meta property="og:title" content="<?= e($page['title']) ?>">
-    <meta property="og:description" content="<?= e($page['desc']) ?>">
+    <meta property="og:title" content="<?= e(novara_fit_title($page['title'])) ?>">
+    <meta property="og:description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta property="og:url" content="<?= e($page['url']) ?>">
     <meta property="og:image" content="<?= e($page['image']) ?>">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= e($page['title']) ?>">
-    <meta name="twitter:description" content="<?= e($page['desc']) ?>">
+    <meta name="twitter:title" content="<?= e(novara_fit_title($page['title'])) ?>">
+    <meta name="twitter:description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta name="twitter:image" content="<?= e($page['image']) ?>">
 
     <link rel="icon" href="<?= e($site['favicon']) ?>" sizes="192x192">

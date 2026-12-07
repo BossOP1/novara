@@ -54,7 +54,15 @@ if (isset($routes[$path])) {
     return true;
 }
 
-http_response_code(404);
-echo '<!doctype html><meta charset="utf-8"><title>Not found</title><p style="font:16px system-ui;padding:2rem">Not found: '
-   . htmlspecialchars($path) . '. <a href="/">Go home</a></p>';
+// Blog posts added after build.php was written: /blog/<slug>/ → blog-<slug>.php
+if (preg_match('#^/blog/([a-z0-9-]+)(/?)$#', $path, $m) && is_file($root . '/blog-' . $m[1] . '.php')) {
+    if ($m[2] === '') {
+        header('Location: ' . $path . '/', true, 301);
+        return true;
+    }
+    chdir($root);
+    require $root . '/blog-' . $m[1] . '.php';
+    return true;
+}
+require $root . '/404.php';
 return true;

@@ -6,7 +6,7 @@
 $loc = [
     'path'   => 'locations/washington-dc-metro/',
     'title'  => 'MeRT & TMS Brain Treatment Center in Gambrills, MD | DC Metro',
-    'desc'   => 'Novara Healthcare in Gambrills, MD offers MeRT, TMS and qEEG brain mapping for autism, depression, anxiety, PTSD and TBI across the Washington DC metro area.',
+    'desc'   => 'Novara Healthcare in Gambrills, MD offers MeRT, TMS and qEEG brain mapping for autism, depression, anxiety, PTSD and TBI for the DC metro area.',
     'keywords' => 'MeRT therapy Gambrills MD, TMS therapy Washington DC metro, brain treatment center Annapolis Crofton Baltimore, autism MeRT Northern Virginia, depression TMS Maryland, TRICARE MeRT Maryland, Novara Healthcare Gambrills',
     'aeo' => [
         'bg'       => 'bg-sand-50',

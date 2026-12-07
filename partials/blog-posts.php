@@ -2,20 +2,23 @@
 /**
  * Blog posts, newest first: slug => details. To add one:
  *   1. Add an entry here.
- *   2. Copy blog-sample-post.php and set its $slug.
- *   3. Add that file to $pages in build.php.
+ *   2. Copy blog-what-does-tms-therapy-help-with.php to blog-<slug>.php and set its $slug.
+ *      router.php serves /blog/<slug>/ from that file on the live server (build.php only matters for Netlify).
  * 'draft' => true keeps a post out of search engines and the public blog index.
  */
 return [
+    // BLOG-SCHEDULER:CARDS
     'what-does-tms-therapy-help-with' => [
         'title'     => 'What Does TMS Therapy Help With? Conditions, Symptoms, and Benefits',
-        'seo_title' => 'What Does TMS Therapy Help With? Conditions, Symptoms & Benefits | Novara Healthcare',
+        'seo_title' => 'What Does TMS Therapy Help With? | Novara Healthcare',
         'date'      => '2026-11-25',
         'updated'   => '2026-12-05',
         'category'  => 'TMS & Brain Stimulation',
         'read_time' => '11 min read',
         'draft'     => false,
+        'reviewed'  => true,
         'keywords'  => 'what does TMS therapy help with, TMS therapy benefits, FDA-cleared TMS depression OCD, TMS for anxiety PTSD, TMS therapy Sugar Land TX, Gambrills MD TMS',
+        'meta_desc' => 'FDA-cleared TMS for major depression and OCD: what TMS therapy helps with, who may benefit, what sessions involve and what to ask first.',
         'excerpt'   => 'TMS therapy uses targeted magnetic pulses to stimulate mood-regulating brain circuits—FDA-cleared for major depressive disorder, OCD, and smoking cessation, without anesthesia or systemic medication.',
         'img'       => '/assets/img/apollo/apollo-system-800.jpg',
         'alt'       => 'Apollo Transcranial Magnetic Stimulation (TMS) chair and coil system at Novara Healthcare',
@@ -232,13 +235,15 @@ HTML,
     ],
     'can-you-get-disability-for-depression' => [
         'title'     => 'Can You Get Disability for Depression? Eligibility and Benefits',
-        'seo_title' => 'Can You Get Disability for Depression? Eligibility & Benefits | Novara Healthcare',
+        'seo_title' => 'Disability for Depression: Eligibility | Novara Healthcare',
         'date'      => '2026-11-18',
         'updated'   => '2026-12-05',
         'category'  => 'Depression & Benefits',
         'read_time' => '10 min read',
         'draft'     => false,
+        'reviewed'  => true,
         'keywords'  => 'can you get disability for depression, SSDI depression eligibility, SSI for depression, SSA Listing 12.04 depression, treatment-resistant depression disability, MeRT depression treatment Sugar Land TX',
+        'meta_desc' => 'Can severe depression qualify for SSDI or SSI? How the SSA evaluates it, what evidence helps and how to apply.',
         'excerpt'   => 'Severe depression can qualify for Social Security disability (SSDI or SSI) under SSA Listing 12.04 when symptoms prevent substantial gainful activity and are supported by medical documentation.',
         'img'       => '/assets/img/depression/dep-hope-sunlight.jpg',
         'alt'       => 'Person walking outdoors in morning sunlight while navigating depression recovery and support options',
@@ -441,22 +446,6 @@ HTML,
 <p>Depression can be a serious condition that affects a person’s ability to work, maintain relationships, and manage everyday responsibilities. If symptoms are severe and persistent, you may qualify for Social Security disability benefits through SSDI or SSI, depending on your medical condition, functional limitations, work history, and financial eligibility.</p>
 <p>A diagnosis alone does not guarantee approval. Detailed medical documentation, consistent treatment records, and an accurate description of how depression affects your daily functioning are essential during the evaluation process.</p>
 <p>Seeking professional care is equally important. With the right support, individuals may be able to better understand their symptoms, explore treatment options, and work toward improved well-being. If depression is affecting your life, you do not have to navigate it alone.</p>
-HTML,
-    ],
-    'sample-post' => [
-        'title'   => 'Sample Blog Post',
-        'date'    => '2026-12-04',
-        'draft'   => true,
-        'excerpt' => 'This is a dummy post. Replace this text with a short summary of your article.',
-        'img'     => '/assets/img/about/team-community.jpg',
-        'alt'     => 'Novara Healthcare team at a community event',
-        'body'    => <<<'HTML'
-<p>This is a dummy post that shows how an article will look. Replace this text with your opening paragraph.</p>
-<h2>First section heading</h2>
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-<ul><li>First list item</li><li>Second list item</li><li>Third list item</li></ul>
-<h2>Second section heading</h2>
-<p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
 HTML,
     ],
 ];

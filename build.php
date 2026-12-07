@@ -54,7 +54,6 @@ $pages = [
     'blog.php'                    => 'blog/index.html',
     'blog-disability-for-depression.php' => 'blog/can-you-get-disability-for-depression/index.html',
     'blog-what-does-tms-therapy-help-with.php' => 'blog/what-does-tms-therapy-help-with/index.html',
-    'blog-sample-post.php'        => 'blog/sample-post/index.html',
     'reviews.php'                 => 'reviews/index.html',
     'disclaimer.php'              => 'disclaimer/index.html',
     'privacy.php'                 => 'privacy/index.html',

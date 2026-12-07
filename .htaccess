@@ -38,6 +38,7 @@ RewriteRule ^(comments/)?feed/?$                    /          [R=301,L]
 # /index.php → /
 RewriteCond %{THE_REQUEST} \s/+index\.php[\s?]
 RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^lp/tms/_partials\.php$ - [R=404,L]
 # Any other .php typed in the browser is hidden (the landing page's own .php files stay reachable)
 RewriteCond %{THE_REQUEST} \s/+([^?\s]*\.php)[\s?]
 RewriteCond %1 !^lp/

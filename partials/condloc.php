@@ -92,8 +92,8 @@ $mapLink = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode(
 
 $page = [
     'url'   => $site['url'] . $cl['path'],
-    'title' => $c['short'] . ' Treatment in ' . $hub['city'] . ', ' . $hub['state'] . ' (' . $hub['zip'] . ') | ' . $c['therapy'] . ' | Novara',
-    'desc'  => 'Seeking ' . strtolower($c['name']) . ' support in ' . $hub['short'] . '? Novara Healthcare offers non-invasive ' . $c['therapy'] . ' at ' . $hub['full_addr'] . '. Verify benefits today.',
+    'title' => novara_fit_title($c['short'] . ' Treatment in ' . $hub['city'] . ', ' . $hub['state'] . ' | Novara Healthcare'),
+    'desc'  => novara_fit_desc($c['short'] . ' care in ' . $hub['short'] . ': ' . $c['therapy'] . ' at Novara Healthcare. Call to book a consultation.'),
     'image' => rtrim($site['url'], '/') . $c['img'],
 ];
 $seoKeywords = $c['short'] . ' treatment ' . $hub['city'] . ' ' . $hub['state'] . ', ' . $c['therapy'] . ' ' . $hub['zip'] . ', non-drug ' . strtolower($c['short']) . ' clinic ' . $hub['state_full'] . ', Novara Healthcare ' . $hub['city'];
@@ -170,8 +170,8 @@ $siblingConds = array_filter($condLocPages, fn($v) => $v['hub'] === $cl['hub'] &
     <meta charset="UTF-8">
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($page['title']) ?></title>
-    <meta name="description" content="<?= e($page['desc']) ?>">
+    <title><?= e(novara_fit_title($page['title'])) ?></title>
+    <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="<?= e($page['url']) ?>">
     <?php novara_seo_meta([
@@ -184,14 +184,14 @@ $siblingConds = array_filter($condLocPages, fn($v) => $v['hub'] === $cl['hub'] &
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="<?= e($site['name']) ?>">
-    <meta property="og:title" content="<?= e($page['title']) ?>">
-    <meta property="og:description" content="<?= e($page['desc']) ?>">
+    <meta property="og:title" content="<?= e(novara_fit_title($page['title'])) ?>">
+    <meta property="og:description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta property="og:url" content="<?= e($page['url']) ?>">
     <meta property="og:image" content="<?= e($page['image']) ?>">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= e($page['title']) ?>">
-    <meta name="twitter:description" content="<?= e($page['desc']) ?>">
+    <meta name="twitter:title" content="<?= e(novara_fit_title($page['title'])) ?>">
+    <meta name="twitter:description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta name="twitter:image" content="<?= e($page['image']) ?>">
 
     <link rel="icon" href="<?= e($site['favicon']) ?>" sizes="192x192">

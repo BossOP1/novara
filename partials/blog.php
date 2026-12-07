@@ -86,8 +86,8 @@ $publishedPosts = array_filter($posts, fn($p) => empty($p['draft']));
 $post  = $slug === null ? null : $posts[$slug];
 $page  = [
     'url'   => $site['url'] . 'blog/' . ($post ? $slug . '/' : ''),
-    'title' => $post ? ($post['seo_title'] ?? ($post['title'] . ' | Novara Healthcare')) : 'Novara Healthcare Blog | TMS, MeRT & Mental Health Insights',
-    'desc'  => $post ? $post['excerpt'] : 'Evidence-informed articles on TMS therapy, qEEG-guided MeRT, depression care, disability guidance, and brain stimulation at Novara Healthcare in Sugar Land, TX and Gambrills, MD.',
+    'title' => $post ? novara_fit_title($post['seo_title'] ?? ($post['title'] . ' | Novara Healthcare')) : 'TMS & MeRT Blog | Novara Healthcare',
+    'desc'  => novara_fit_desc($post ? ($post['meta_desc'] ?? $post['excerpt']) : 'Articles on TMS therapy, qEEG-guided MeRT and depression care from Novara Healthcare in Sugar Land, TX and Gambrills, MD.'),
     'image' => rtrim($site['url'], '/') . ($post ? $post['img'] : '/assets/img/about/team-community.jpg'),
     'draft' => $post ? !empty($post['draft']) : !count($publishedPosts),
 ];
@@ -130,7 +130,6 @@ if ($post) {
             'inLanguage'       => 'en-US',
             'keywords'         => $seoKeywords,
             'author'           => ['@type' => 'Organization', 'name' => $site['name'], 'url' => $site['url']],
-            'reviewedBy'       => ['@type' => 'Physician', 'name' => 'Gabriel N. Agbanyim, MD', 'jobTitle' => 'Medical Director'],
             'publisher'        => ['@id' => $site['url'] . '#clinic'],
         ],
         $clinicNode,
@@ -143,6 +142,9 @@ if ($post) {
             ],
         ],
     ];
+    if (!empty($post['reviewed'])) {
+        $graph[1]['reviewedBy'] = ['@type' => 'Physician', 'name' => 'Gabriel N. Agbanyim, MD', 'jobTitle' => 'Medical Director'];
+    }
     if (!empty($post['faqs'])) {
         $graph[] = [
             '@type'      => 'FAQPage',
@@ -191,8 +193,8 @@ $schema = novara_enrich_schema(['@context' => 'https://schema.org', '@graph' => 
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($page['title']) ?></title>
-    <meta name="description" content="<?= e($page['desc']) ?>">
+    <title><?= e(novara_fit_title($page['title'])) ?></title>
+    <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta name="robots" content="<?= $page['draft'] ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' ?>">
     <link rel="canonical" href="<?= e($page['url']) ?>">
     <?php novara_seo_meta(['keywords' => $seoKeywords]); ?>
@@ -200,14 +202,14 @@ $schema = novara_enrich_schema(['@context' => 'https://schema.org', '@graph' => 
 
     <meta property="og:type" content="<?= $post ? 'article' : 'website' ?>">
     <meta property="og:site_name" content="<?= e($site['name']) ?>">
-    <meta property="og:title" content="<?= e($page['title']) ?>">
-    <meta property="og:description" content="<?= e($page['desc']) ?>">
+    <meta property="og:title" content="<?= e(novara_fit_title($page['title'])) ?>">
+    <meta property="og:description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta property="og:url" content="<?= e($page['url']) ?>">
     <meta property="og:image" content="<?= e($page['image']) ?>">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= e($page['title']) ?>">
-    <meta name="twitter:description" content="<?= e($page['desc']) ?>">
+    <meta name="twitter:title" content="<?= e(novara_fit_title($page['title'])) ?>">
+    <meta name="twitter:description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta name="twitter:image" content="<?= e($page['image']) ?>">
 
     <link rel="icon" href="<?= e($site['favicon']) ?>" sizes="192x192">

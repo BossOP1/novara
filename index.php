@@ -22,8 +22,8 @@ $site = [
     'email'     => 'info@novarahealthtx.com',
     'logo'      => 'https://novarahc.com/assets/img/novara-logo.png',
     'favicon'   => 'https://novarahc.com/assets/img/favicon-192.png',
-    'title'     => 'TMS & MeRT Therapy in Houston & Sugar Land, TX | Novara Healthcare',
-    'desc'      => 'FDA-cleared TMS therapy for depression & EEG-guided MeRT for autism, PTSD, anxiety & TBI in Sugar Land (Houston), TX & Gambrills, MD. Book a free consultation.',
+    'title'     => 'TMS & MeRT Therapy in Houston & Sugar Land, TX | Novara',
+    'desc'      => 'FDA-cleared TMS for depression and EEG-guided MeRT in Sugar Land (Houston), TX and Gambrills, MD. Call (713) 818-4809 to book a consultation.',
     'keywords'  => 'TMS therapy Sugar Land TX, MeRT therapy Houston TX, TMS therapy Gambrills MD, Magnetic eResonance Therapy, autism MeRT clinic, depression TMS treatment, PTSD MeRT therapy, qEEG brain mapping, Novara Healthcare',
 ];
 

@@ -88,7 +88,7 @@ $nav = [
 $page = [
     'url'   => $site['url'] . 'tms-quiz/',
     'title' => 'TMS & MeRT Pre-Screening Quiz | Novara Healthcare',
-    'desc'  => 'Take our free 2-minute TMS and MeRT pre-screening quiz to see whether TMS or MeRT therapy may be worth exploring for you. Then talk it through with our team in a free consultation.',
+    'desc'  => novara_fit_desc('Take our free 2-minute TMS and MeRT pre-screening quiz to see whether TMS or MeRT therapy may be worth exploring for you. Then talk it through with our team in a free consultation.'),
     'image' => $site['url'] . 'assets/img/about/team-community.jpg',
 ];
 
@@ -125,8 +125,8 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($page['title']) ?></title>
-    <meta name="description" content="<?= e($page['desc']) ?>">
+    <title><?= e(novara_fit_title($page['title'])) ?></title>
+    <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="<?= e($page['url']) ?>">
     <?php novara_seo_meta(['keywords' => $seoKeywords]); ?>
@@ -134,14 +134,14 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="<?= e($site['name']) ?>">
-    <meta property="og:title" content="<?= e($page['title']) ?>">
-    <meta property="og:description" content="<?= e($page['desc']) ?>">
+    <meta property="og:title" content="<?= e(novara_fit_title($page['title'])) ?>">
+    <meta property="og:description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta property="og:url" content="<?= e($page['url']) ?>">
     <meta property="og:image" content="<?= e($page['image']) ?>">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= e($page['title']) ?>">
-    <meta name="twitter:description" content="<?= e($page['desc']) ?>">
+    <meta name="twitter:title" content="<?= e(novara_fit_title($page['title'])) ?>">
+    <meta name="twitter:description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
     <meta name="twitter:image" content="<?= e($page['image']) ?>">
 
     <link rel="icon" href="<?= e($site['favicon']) ?>" sizes="192x192">
