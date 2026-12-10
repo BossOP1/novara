@@ -8,6 +8,98 @@
  */
 return [
     // BLOG-SCHEDULER:CARDS
+/* data-post-slug="tms-therapy-sugar-land-houston-what-a-course-involves" */
+    'tms-therapy-sugar-land-houston-what-a-course-involves' => [
+        'title'     => 'TMS Therapy in Sugar Land and Houston: What a Course Involves',
+        'seo_title' => 'TMS Therapy in Sugar Land and Houston, TX: What to Expect',
+        'date'      => '2026-12-10',
+        'category'  => 'TMS & Brain Stimulation',
+        'read_time' => '7 min read',
+        'draft'     => false,
+        'keywords'  => 'TMS therapy Sugar Land TX, Novara Healthcare, TMS therapy Sugar Land TX, TMS therapy Gambrills MD',
+        'excerpt'   => 'What a TMS course involves at Novara Healthcare in Sugar Land, who it is for, and the steps from the first call to your first session.',
+        'img'       => '/assets/img/about/sugarland-consult-800.jpg',
+        'alt'       => 'Clinician talking with a patient at the Novara Healthcare clinic in Sugar Land, Texas',
+        'toc'       => [
+            ['what-tms-is-and-what-the-fda-has-cleared-it-for', 'What TMS is, and what the FDA has cleared it for'],
+            ['who-usually-considers-it', 'Who usually considers it'],
+            ['step-one-a-discovery-call', 'Step one: a discovery call'],
+            ['step-two-a-consultation-with-an-eeg', 'Step two: a consultation with an EEG'],
+            ['step-three-the-sessions', 'Step three: the sessions'],
+            ['getting-to-the-sugar-land-clinic', 'Getting to the Sugar Land clinic'],
+            ['questions-worth-asking-on-the-first-call', 'Questions worth asking on the first call'],
+            ['living-with-the-schedule', 'Living with the schedule'],
+            ['what-it-costs-and-how-insurance-fits-in', 'What it costs and how insurance fits in'],
+            ['faqs', 'Frequently Asked Questions'],
+        ],
+        'faqs'      => [
+            ['Is TMS therapy painful?', 'Most people feel a tapping sensation on the scalp, and some find it uncomfortable at first. The team can adjust the settings. A mild headache at the treatment site is the most common side effect and usually fades.'],
+            ['How long is a full course of TMS?', 'Sessions are typically five days a week for several weeks, each lasting about 20 to 40 minutes. Your clinician sets the exact plan after your consultation.'],
+            ['Can I keep taking my medication during TMS?', 'Many people continue their medicine during a course. Your prescriber should guide any change, so do not stop or adjust a medication on your own.'],
+            ['Do I need a referral to start?', 'Check with the clinic and your insurance plan. Requirements differ by plan, and the patient coordinator can tell you what yours asks for.'],
+        ],
+        'body'      => <<<'HTML'
+<p>If you live around Houston and your depression has not lifted with medication, you have probably heard of TMS. The harder part is knowing what it asks of you: how many visits, how long each one takes, and what happens before the first session. This guide walks through it for the Novara Healthcare clinic in Sugar Land.</p>
+<h2 id="what-tms-is-and-what-the-fda-has-cleared-it-for">What TMS is, and what the FDA has cleared it for</h2>
+<p>Transcranial magnetic stimulation (TMS) uses short magnetic pulses, delivered through a coil resting against your scalp, to stimulate an area of the brain linked to mood. You stay awake and seated. There is no sedation and no surgery.</p>
+<p>The FDA has cleared TMS for adults with major depressive disorder who have not improved enough with antidepressant medicine. Some devices are also cleared for obsessive-compulsive disorder. TMS is not a fit for every condition, and nobody can promise how it will work for you. Responses vary from person to person.</p>
+<p>For a deeper look at the conditions involved, read our guide to <a href="/blog/what-does-tms-therapy-help-with/">what TMS therapy helps with</a>.</p>
+<h2 id="who-usually-considers-it">Who usually considers it</h2>
+<p>Most people who ask about TMS have already tried one or more antidepressants, often with talk therapy as well. Some did not feel better. Others felt better but could not tolerate the side effects. If that sounds like you, TMS is one of the options worth asking a clinician about.</p>
+<p>It is not suitable for everyone. Metal implants in or near the head, certain medical devices and a history of seizures all matter, so the clinical team screens for safety before anything is planned.</p>
+<h2 id="step-one-a-discovery-call">Step one: a discovery call</h2>
+<p>The first contact is a phone call with a patient coordinator. You describe what you have tried so far and ask your questions. The coordinator explains how a course works and can start checking your insurance benefits.</p>
+<p>You do not need to have everything worked out. Some callers are still deciding whether TMS makes sense at all, and that is a normal place to start.</p>
+<h2 id="step-two-a-consultation-with-an-eeg">Step two: a consultation with an EEG</h2>
+<p>Next you visit the clinic. The clinical team goes through your history, your current medicines and the treatments you have already tried. Novara also records an EEG, a non-invasive reading of your brain's electrical activity, as part of its assessment.</p>
+<p>By the end of the visit you should know whether TMS looks appropriate, what the plan would be, and what it is likely to cost after insurance.</p>
+<h2 id="step-three-the-sessions">Step three: the sessions</h2>
+<p>A course is a routine, so it helps to picture it as one. The pattern at Novara looks like this:</p>
+<ul>
+    <li>Sessions run about 20 to 40 minutes.</li>
+    <li>You come in five days a week, usually for several weeks.</li>
+    <li>You sit in a chair while the coil is positioned. Most people describe a tapping feeling on the scalp.</li>
+    <li>You can drive yourself home afterward and go back to work or your day.</li>
+</ul>
+<p>The clinic uses the Apollo TMS system made by neurocare. The team adjusts the plan based on how you are doing, and your clinician decides how long the course should last.</p>
+<h2 id="getting-to-the-sugar-land-clinic">Getting to the Sugar Land clinic</h2>
+<p>Novara Healthcare is at 5501 Cabrera Dr Suite 503, Sugar Land, TX 77479, and there is ample parking. Because you will visit most weekdays for a stretch, drive time matters. From the clinic's area pages, typical drives are:</p>
+<ul>
+    <li><a href="/areas-served/sugar-land-tx-77478/">Sugar Land 77478</a>: about 7 to 10 minutes</li>
+    <li><a href="/areas-served/missouri-city-tx-77459/">Missouri City 77459</a>: about 10 to 14 minutes</li>
+    <li><a href="/areas-served/katy-tx-77494/">Katy 77494</a>: about 20 to 25 minutes</li>
+</ul>
+<p>Many people schedule sessions around work or school drop-off. Ask the coordinator what time slots are open before you commit. For clinic details, see the <a href="/locations/houston-sugar-land-tx/">Sugar Land location page</a>.</p>
+<h2 id="questions-worth-asking-on-the-first-call">Questions worth asking on the first call</h2>
+<p>A short list keeps the call useful. You might ask:</p>
+<ul>
+    <li>How many sessions does the clinic usually plan for, and what happens if I miss a day?</li>
+    <li>Which times are open for my commute and work hours?</li>
+    <li>What will my plan cover, and what would I owe out of pocket?</li>
+    <li>Is anything about my health history a reason to be careful?</li>
+    <li>What happens after the last session?</li>
+</ul>
+<p>Write your answers down as you go. Having them in one place makes it easier to compare options and to talk it over with family.</p>
+<h2 id="living-with-the-schedule">Living with the schedule</h2>
+<p>The daily schedule is the part people underestimate. Five visits a week for several weeks is a real commitment, even if each visit is under an hour. Tell your employer or school only what you are comfortable sharing, and plan for the first week to feel like a new routine. Some people find that anchoring sessions to the same time each day makes it easier to keep going.</p>
+<p>If you hit a snag, such as a missed day, a headache or a scheduling conflict, tell the team early. They would rather adjust the plan than have you quietly drop out.</p>
+<h2 id="what-it-costs-and-how-insurance-fits-in">What it costs and how insurance fits in</h2>
+<p>Coverage depends on your plan, so the clinic reviews your benefits and tells you what to expect before you start. The site lists plans the Texas clinic works with, including Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE, and also accepts HSA funds and CareCredit financing. Whether your own plan pays is something only your plan can confirm.</p>
+<h2 id="if-you-are-in-crisis">If you are in crisis</h2>
+<div class="my-6 rounded-[1.5rem] bg-sand-50 p-6 ring-1 ring-brand-900/10">
+    <p class="text-sm leading-relaxed text-slate-700">If you are thinking about harming yourself, or you are in crisis, call or text <strong>988</strong> (the Suicide &amp; Crisis Lifeline) at any time. Veterans and service members can call 988 and press 1. In an emergency, call 911.</p>
+</div>
+<h2 id="take-the-next-step">Take the next step</h2>
+<div class="my-8 rounded-[1.75rem] bg-brand-950 p-7 text-white sm:p-8">
+    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300">Novara Healthcare</p>
+    <p class="mt-2 font-display text-2xl font-normal leading-snug">Questions about TMS? Start with a conversation.</p>
+    <p class="mt-2 text-sm text-brand-100/80">A patient coordinator can explain the first steps and review your insurance benefits. Coverage depends on your plan.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+        <a href="/contact/" class="inline-flex items-center justify-center rounded-full bg-teal-300 px-6 py-3 text-sm font-bold text-brand-950 transition hover:bg-white">Contact Novara Healthcare</a>
+    </div>
+</div>
+HTML,
+    ],
     'what-does-tms-therapy-help-with' => [
         'title'     => 'What Does TMS Therapy Help With? Conditions, Symptoms, and Benefits',
         'seo_title' => 'What Does TMS Therapy Help With? | Novara Healthcare',
