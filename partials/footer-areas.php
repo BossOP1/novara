@@ -75,3 +75,4 @@ $faEsc = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
         </div>
     </details>
 </div>
+<div class="tmslist-badge" style="display:flex;justify-content:center;padding:20px 0 4px"><a href="https://tmslist.com/clinic/novara-healthcare-sugar-land-tx/" title="Novara Healthcare on TMS List" style="display:inline-block;line-height:0"><img src="https://tmslist.com/badge/novara-healthcare-sugar-land-tx.svg?type=verified&amp;layout=pill" width="192" height="40" alt="Novara Healthcare is a verified TMS clinic on TMS List" loading="lazy" style="border:0;max-width:100%;height:auto"></a></div>
