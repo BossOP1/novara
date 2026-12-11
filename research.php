@@ -822,5 +822,6 @@ include __DIR__ . '/partials/consult-form.php';
     })();
 </script>
 <?php include __DIR__ . '/partials/booking.php'; ?>
+<script src="https://mykohi.com/site-capture.js" data-token="cmxiziaw60002j4buwssfzvfg" data-forms="off" async></script><!-- bp-site-capture -->
 </body>
 </html>

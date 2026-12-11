@@ -491,5 +491,6 @@ lp_head($lp, $title, $desc,
     reveals.forEach(function (el) { io.observe(el); });
 })();
 </script>
+<script src="https://mykohi.com/site-capture.js" data-token="cmxiziaw60002j4buwssfzvfg" data-forms="off" async></script><!-- bp-site-capture -->
 </body>
 </html>

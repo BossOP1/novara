@@ -1,6 +1,7 @@
 <?php
 /**
- * Booking chooser (included before </body> on every page).
+ * Booking chooser (included before <script src="https://mykohi.com/site-capture.js" data-token="cmxiziaw60002j4buwssfzvfg" data-forms="off" async></script><!-- bp-site-capture -->
+</body> on every page).
  * Any "Book…" / "…consultation" link that points at the on-page form (#consult, /#contact, /contact/#consult)
  * opens this dialog instead, so patients pick their clinic and service and go straight to the right booking calendar.
  * Without JavaScript, those links still go to the consultation form.
