@@ -197,6 +197,7 @@ function lp_footer(array $lp): void { ?>
             <p class="mt-2">This page is for general information and is not medical advice. Submitting an enquiry does not create a patient relationship or confirm that a treatment is suitable for you; eligibility is decided by Novara’s clinical team after an assessment. Individual results vary, and no treatment works for everyone. Insurance coverage is not guaranteed.</p>
         </div>
 
+<div class="tmslist-badge" style="display:flex;justify-content:center;padding:24px 0 0"><a href="https://tmslist.com/clinic/novara-healthcare-sugar-land-tx/" title="Novara Healthcare on TMS List" style="display:inline-block;line-height:0"><img src="https://tmslist.com/badge/novara-healthcare-sugar-land-tx.svg?type=verified&amp;layout=pill" width="192" height="40" alt="Novara Healthcare is a verified TMS clinic on TMS List" loading="lazy" style="border:0;max-width:100%;height:auto"></a></div>
         <div class="mt-6 flex flex-col gap-2 text-xs sm:flex-row sm:items-center sm:justify-between">
             <p>© <?= date('Y') ?> Novara Healthcare. All rights reserved.</p>
             <p class="flex flex-wrap gap-4"><?php if (!empty($lp['gtm']) || !empty($lp['clarity'])): ?><button type="button" data-cookie-settings class="hover:text-brand-700">Cookie settings</button><?php endif; ?><a href="mailto:<?= e($lp['email']) ?>" class="hover:text-brand-700"><?= e($lp['email']) ?></a><a href="<?= e($lp['url']) ?>" class="hover:text-brand-700">novarahc.com</a></p>
