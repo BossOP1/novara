@@ -123,7 +123,7 @@ $studies = [
 $videos = [
     ['gD366Dvx3Pw', '/assets/img/mert/yt-gD366Dvx3Pw.jpg', 'Novara family', 'A family shares their son’s MeRT journey'],
     ['C3M6DxKeY08', '/assets/img/mert/yt-C3M6DxKeY08.jpg', 'Novara family', 'A father on his experience with our team'],
-    ['rj8oVwvnZ6E', '/assets/img/autism/yt-rj8oVwvnZ6E.jpg', 'As seen on TV', 'The Doctors: MeRT and its role in autism care'],
+    ['QPL1yE9THvo', '/assets/img/videos/short-QPL1yE9THvo.jpg', 'Novara explains', 'How MeRT therapy helps children with autism'],
     ['p8VofvI4Huw', '/assets/img/mert/yt-p8VofvI4Huw.jpg', 'Novara explains', 'Can MeRT help autism?'],
 ];
 
@@ -481,7 +481,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-950 pt-28 text-white sm:pt-32 lg:min-h-[800px]" aria-labelledby="aut-title">
-    <img src="/assets/img/autism/aut-bubbles.jpg" alt="" width="960" height="640" fetchpriority="high" decoding="async"
+    <img src="/assets/img/autism/aut-bubbles.jpg" alt="Young girl blowing a giant soap bubble outdoors" width="960" height="640" fetchpriority="high" decoding="async"
          class="absolute inset-0 -z-20 h-full w-full object-cover object-[40%_center]">
     <div class="absolute inset-0 -z-10 bg-brand-950/55" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden="true"></div>
@@ -632,7 +632,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 
         <div class="mt-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <h2 id="stories-title" class="reveal max-w-2xl text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">Hear it from our <em class="text-brand-600">families.</em></h2>
-            <p class="reveal max-w-md text-slate-600">Parents share their experience with MeRT for autism, plus MeRT’s feature on “The Doctors”.</p>
+            <p class="reveal max-w-md text-slate-600">Parents share their experience with MeRT for autism, and our team explains how it works.</p>
         </div>
 
         <div class="mt-12 grid gap-6 lg:grid-cols-12">
@@ -640,7 +640,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <figure class="reveal lg:col-span-7" data-anim="zoom">
                 <div class="relative aspect-video overflow-hidden rounded-[2rem] bg-black shadow-soft">
                     <button type="button" data-yt="<?= e($id) ?>" data-title="<?= e($title) ?>" class="group absolute inset-0 h-full w-full" aria-label="Play video: <?= e($title) ?>">
-                        <img src="<?= e($thumb) ?>" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+                        <img src="<?= e($thumb) ?>" alt="Video: <?= e($title) ?>" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
                         <span class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-transparent" aria-hidden="true"></span>
                         <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true">
                             <span class="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2.4s]"></span>
@@ -658,7 +658,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <li class="reveal">
                     <button type="button" data-yt-open="<?= e($id) ?>" data-title="<?= e($title) ?>" class="group flex w-full items-center gap-4 rounded-[1.5rem] bg-sand-50 p-3 text-left ring-1 ring-brand-900/5 transition hover:bg-brand-50" aria-label="Play video: <?= e($title) ?>">
                         <span class="relative aspect-video w-40 shrink-0 overflow-hidden rounded-xl sm:w-48">
-                            <img src="<?= e($thumb) ?>" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            <img src="<?= e($thumb) ?>" alt="Video: <?= e($title) ?>" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                             <span class="absolute inset-0 flex items-center justify-center bg-brand-950/20" aria-hidden="true"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-800 transition group-hover:bg-teal-300"><?= $play ?></span></span>
                         </span>
                         <span>
@@ -699,7 +699,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 ] as [$id, $t]): ?>
                 <li class="reveal">
                     <button type="button" data-yt-open="<?= e($id) ?>" data-vertical data-title="<?= e($t) ?>" class="group relative block aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] bg-brand-950 text-left shadow-soft" aria-label="Play video: <?= e($t) ?>">
-                        <img src="/assets/img/autism/short-<?= e($id) ?>.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                        <img src="/assets/img/autism/short-<?= e($id) ?>.jpg" alt="Video: <?= e($t) ?>" width="540" height="960" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
                         <span class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-transparent" aria-hidden="true"></span>
                         <span class="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition group-hover:scale-110 group-hover:bg-teal-300 sm:h-14 sm:w-14" aria-hidden="true"><?= $play ?></span>
                         <span class="absolute inset-x-3 bottom-3 font-display text-sm leading-snug text-white sm:inset-x-4 sm:bottom-4 sm:text-lg" aria-hidden="true"><?= e($t) ?></span>

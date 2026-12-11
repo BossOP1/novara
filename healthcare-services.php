@@ -479,7 +479,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-950 pt-28 text-white sm:pt-32 lg:min-h-[800px]" aria-labelledby="hs-title">
-    <img src="/assets/img/apollo/apollo-psychotherapy.jpg" srcset="/assets/img/apollo/apollo-psychotherapy-800.jpg 800w, /assets/img/apollo/apollo-psychotherapy.jpg 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"
+    <img src="/assets/img/apollo/apollo-psychotherapy.jpg" srcset="/assets/img/apollo/apollo-psychotherapy-800.jpg 800w, /assets/img/apollo/apollo-psychotherapy.jpg 1600w" sizes="100vw" alt="Clinician talking with a patient seated in the Apollo TMS treatment chair" width="1600" height="1067" fetchpriority="high" decoding="async"
          class="absolute inset-0 -z-20 h-full w-full object-cover object-[30%_center]">
     <div class="absolute inset-0 -z-10 bg-brand-950/60" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden="true"></div>

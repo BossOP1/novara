@@ -109,7 +109,7 @@ $loc = [
     'ctaLead' => 'Speak with our caring team to learn how MeRT and TMS therapy may help you or your loved one. Schedule a free discovery call today — no obligation, just answers.',
     'other' => ['Washington DC Metro · Gambrills, MD', '/locations/washington-dc-metro/'],
     'insurance' => ['Aetna', 'Blue Cross Blue Shield of Texas', 'Cigna', 'Medicare', 'TRICARE / TriWest / VACCN'],
-    'book' => [['TMS consultation', 'https://calendly.com/novarahealthcaretx/15-minute-tms-consultation-tx'], ['MeRT consultation', 'https://calendly.com/novarahealthcaretx/30min']],
+    'book' => [['TMS consultation', 'https://api.leadconnectorhq.com/widget/booking/qgqi9tLPoYGndeEXFRoN?utm_source=website&utm_medium=booking&utm_content=tms'], ['MeRT consultation', 'https://api.leadconnectorhq.com/widget/booking/qgqi9tLPoYGndeEXFRoN?utm_source=website&utm_medium=booking&utm_content=mert']],
     'carecredit' => 'https://www.carecredit.com/go/527JCK/',
 ];
 require __DIR__ . '/partials/location.php';

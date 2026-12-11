@@ -364,6 +364,7 @@ include __DIR__ . '/aeo-summary.php';
             <p class="mt-4 leading-relaxed text-slate-600"><?= e($c['summary']) ?></p>
             <div class="mt-6 rounded-[1.5rem] bg-sand-50 p-5 text-sm leading-relaxed text-slate-600 ring-1 ring-brand-900/10">
                 <strong class="text-brand-950">Clinical Transparency:</strong> <?= e($c['fda']) ?> Results vary individually; treatment candidacy is determined following an in-person clinical evaluation supervised by Gabriel N. Agbanyim, MD.
+                <span class="mt-2 block text-xs font-semibold text-slate-500">Updated <time datetime="<?= NOVARA_UPDATED ?>"><?= date('M j, Y', strtotime(NOVARA_UPDATED)) ?></time></span>
             </div>
             <div class="mt-7 flex flex-wrap gap-3">
                 <a href="<?= e($c['core_url']) ?>" class="inline-flex rounded-full bg-brand-700 px-6 py-3 text-sm font-extrabold text-white hover:bg-brand-800">Full <?= e($c['short']) ?> Clinical Guide &rarr;</a>

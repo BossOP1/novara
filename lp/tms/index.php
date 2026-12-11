@@ -336,24 +336,24 @@ lp_head($lp, $title, $desc,
     </div>
 </section>
 
-<!-- ===================== Video stories (neurocare, Apollo TMS) ===================== -->
+<!-- ===================== Video stories (Novara Healthcare YouTube) ===================== -->
 <section class="bg-brand-950 py-16 text-white lg:py-20" aria-labelledby="videos-title">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="max-w-2xl">
             <p class="reveal text-sm font-bold uppercase tracking-[0.16em] text-teal-300">Video stories</p>
-            <h2 id="videos-title" class="reveal mt-2 text-balance text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">Real people, real TMS journeys</h2>
-            <p class="reveal mt-3 text-lg text-white/70">Hear from people who were treated for depression with the Apollo TMS system, the same system we use.</p>
+            <h2 id="videos-title" class="reveal mt-2 text-balance text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">Real people, real care at Novara</h2>
+            <p class="reveal mt-3 text-lg text-white/70">A Novara patient shares their MeRT/TMS experience for depression, and our team shows what care at Novara looks like.</p>
         </div>
         <ul class="mt-10 grid gap-5 md:grid-cols-3" data-stagger>
             <?php foreach ([
-                ['64Awo-535d4', 'video-anne',     'Anne’s story',     'TMS helped me feel like myself again'],
-                ['Yb_YOP9KBgc', 'video-schatzie', 'Schatzie’s story', 'TMS helped me reclaim my life after 50 years of depression'],
-                ['ZWTN7Z8sTno', 'video-kelly',    'Kelly’s story',    'Back on stage and loving life again'],
+                ['98N1WyKce70', 'mert/yt-98N1WyKce70',       'Novara patient',    'MeRT/TMS for depression (MDD): a patient’s story'],
+                ['tCWGUvkVQ_c', 'videos/short-tCWGUvkVQ_c', 'Novara Healthcare', 'We understand how overwhelming mental health challenges can feel'],
+                ['1HB5ZgR3T-k', 'videos/short-1HB5ZgR3T-k', 'Inside Novara',     'What do we do at Novara Healthcare?'],
             ] as [$yt, $thumb, $who, $quote]): ?>
             <li class="reveal">
                 <div class="relative aspect-video overflow-hidden rounded-2xl bg-black ring-1 ring-white/10">
                     <button type="button" data-yt="<?= e($yt) ?>" data-title="<?= e($who) ?>" class="group absolute inset-0 h-full w-full" aria-label="Play video: <?= e($who) ?>">
-                        <img src="<?= $img . $thumb ?>.jpg" alt="" width="800" height="450" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                        <img src="<?= $img . $thumb ?>.jpg" alt="Video: <?= e($quote) ?>" width="800" height="450" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                         <span class="absolute inset-0 bg-brand-950/10 transition group-hover:bg-transparent" aria-hidden="true"></span>
                         <span class="absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand-900 shadow-xl ring-4 ring-white/30 transition group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true">
                             <svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
@@ -361,11 +361,11 @@ lp_head($lp, $title, $desc,
                     </button>
                 </div>
                 <p class="mt-4 text-sm font-bold uppercase tracking-[0.12em] text-teal-300"><?= e($who) ?></p>
-                <p class="mt-1 text-lg font-bold leading-snug">“<?= e($quote) ?>”</p>
+                <p class="mt-1 text-lg font-bold leading-snug"><?= e($quote) ?></p>
             </li>
             <?php endforeach; ?>
         </ul>
-        <p class="reveal mt-8 text-xs leading-relaxed text-white/50">Patient stories shared by neurocare, maker of the Apollo TMS system. These are not Novara patients. Individual experiences; results vary and TMS doesn’t work for everyone. Videos play from YouTube.</p>
+        <p class="reveal mt-8 text-xs leading-relaxed text-white/50">Videos from Novara Healthcare’s YouTube channel. Individual experiences; results vary and TMS doesn’t work for everyone. Videos play from YouTube.</p>
     </div>
 </section>
 

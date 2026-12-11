@@ -123,7 +123,10 @@
     '.nv-cc-btn:focus-visible,.nv-cc-pc:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}' +
     '.nv-cc-gpc{font-size:12.5px;color:#6b7280;margin:-6px 0 12px}' +
     '.nv-cc-pc{position:fixed;left:12px;bottom:12px;z-index:2147482999;background:rgba(255,255,255,.92);color:#0f4c9a;' +
-    'border:1px solid #e5e7eb;border-radius:999px;padding:5px 12px;font:12px/1.4 Manrope,system-ui,sans-serif;cursor:pointer}';
+    'border:1px solid #e5e7eb;border-radius:999px;padding:5px 12px;font:12px/1.4 Manrope,system-ui,sans-serif;cursor:pointer}' +
+    '@media (max-width:640px){.nv-cc{left:0;right:0;bottom:0;max-width:none;border-radius:14px 14px 0 0;padding:8px 12px;font-size:12px;line-height:1.35}' +
+    '.nv-cc h2{font-size:13.5px;margin:0 0 2px}.nv-cc p{margin:0 0 6px}.nv-cc-gpc{font-size:12px;margin:-4px 0 8px}' +
+    '.nv-cc-btns{flex-wrap:nowrap;gap:8px}.nv-cc-btn{flex:1 1 0;padding:7px 12px}}';
 
   function addStyles() {
     if (document.getElementById('nv-cc-style')) return;

@@ -488,7 +488,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-950 pt-28 text-white sm:pt-32 lg:min-h-[800px]" aria-labelledby="mert-title">
-    <img src="/assets/img/mert/mert-brain.jpg" alt="" width="960" height="640" fetchpriority="high" decoding="async"
+    <img src="/assets/img/mert/mert-brain.jpg" alt="Illustration of a glowing human brain" width="960" height="640" fetchpriority="high" decoding="async"
          class="absolute inset-0 -z-20 h-full w-full object-cover object-center">
     <div class="absolute inset-0 -z-10 bg-brand-950/45" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden="true"></div>
@@ -679,7 +679,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="reveal lg:col-span-8" data-anim="zoom">
                 <div class="relative aspect-video overflow-hidden rounded-[2rem] bg-brand-950 shadow-soft">
                     <button type="button" data-vimeo="1051293606" data-title="MeRT video" class="group absolute inset-0 h-full w-full" aria-label="Play video: What is MeRT?">
-                        <img src="/assets/img/mert/mert-brain.jpg" alt="" width="960" height="640" loading="lazy" decoding="async" class="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-[1.03] group-hover:opacity-100">
+                        <img src="/assets/img/mert/mert-brain.jpg" alt="Video: MeRT video" width="960" height="640" loading="lazy" decoding="async" class="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-[1.03] group-hover:opacity-100">
                         <span class="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-transparent to-transparent" aria-hidden="true"></span>
                         <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl backdrop-blur transition duration-300 group-hover:scale-110 group-hover:bg-teal-300 sm:h-24 sm:w-24" aria-hidden="true">
                             <span class="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2.4s]"></span>
@@ -804,7 +804,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <figure class="reveal lg:col-span-7" data-anim="zoom">
                 <div class="relative aspect-video overflow-hidden rounded-[2rem] bg-black shadow-2xl shadow-black/30">
                     <button type="button" data-yt="<?= e($id) ?>" data-title="<?= e($tag . ': ' . $title) ?>" class="group absolute inset-0 h-full w-full" aria-label="Play video: <?= e($title) ?>">
-                        <img src="/assets/img/mert/yt-<?= e($id) ?>.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+                        <img src="/assets/img/mert/yt-<?= e($id) ?>.jpg" alt="Video: <?= e($tag . ': ' . $title) ?>" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
                         <span class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-transparent" aria-hidden="true"></span>
                         <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true">
                             <span class="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2.4s]"></span>
@@ -824,7 +824,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <li class="reveal">
                     <button type="button" data-yt-open="<?= e($id) ?>" data-title="<?= e($tag . ': ' . $title) ?>" class="group flex w-full items-center gap-4 rounded-[1.5rem] bg-white/[.05] p-3 text-left ring-1 ring-white/10 transition hover:bg-white/[.1]" aria-label="Play video: <?= e($title) ?>">
                         <span class="relative aspect-video w-40 shrink-0 overflow-hidden rounded-xl sm:w-48">
-                            <img src="/assets/img/mert/yt-<?= e($id) ?>.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            <img src="/assets/img/mert/yt-<?= e($id) ?>.jpg" alt="Video: <?= e($tag . ': ' . $title) ?>" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                             <span class="absolute inset-0 flex items-center justify-center bg-brand-950/20" aria-hidden="true"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-800 transition group-hover:bg-teal-300"><?= $play ?></span></span>
                         </span>
                         <span>
@@ -866,13 +866,13 @@ include __DIR__ . '/partials/aeo-summary.php';
             </div>
 
             <a href="/video-resources/" class="reveal group relative isolate flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[2rem] bg-brand-950 p-8 text-white lg:col-span-5" data-anim="right">
-                <img src="/assets/img/mert/mert-father-son.jpg" alt="" width="960" height="640" loading="lazy" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105">
+                <img src="/assets/img/mert/mert-father-son.jpg" alt="Smiling father giving his young son a piggyback hug in a park" width="960" height="640" loading="lazy" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105">
                 <div class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-950 via-brand-950/50 to-transparent" aria-hidden="true"></div>
-                <span class="inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25 backdrop-blur"><span class="h-1.5 w-1.5 rounded-full bg-teal-300"></span>As seen on TV</span>
+                <span class="inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25 backdrop-blur"><span class="h-1.5 w-1.5 rounded-full bg-teal-300"></span>Novara explains</span>
                 <div>
-                    <p class="font-display text-3xl leading-tight">MeRT for autism, featured on <em class="text-teal-200">“The Doctors”</em></p>
-                    <p class="mt-3 text-white/70">Neurologist Dr. Spencer O. Miller and a mother share a child’s experience with MeRT.</p>
-                    <p class="mt-5 inline-flex items-center gap-2 font-bold text-teal-200">Watch the episode <span class="transition group-hover:translate-x-1"><?= $arrow ?></span></p>
+                    <p class="font-display text-3xl leading-tight">Can MeRT help <em class="text-teal-200">autism?</em></p>
+                    <p class="mt-3 text-white/70">Our team explains MeRT for autism, and Novara families share their experience.</p>
+                    <p class="mt-5 inline-flex items-center gap-2 font-bold text-teal-200">Watch the videos <span class="transition group-hover:translate-x-1"><?= $arrow ?></span></p>
                 </div>
             </a>
         </div>

@@ -476,7 +476,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-950 pt-28 text-white sm:pt-32 lg:min-h-[800px]" aria-labelledby="aba-title">
-    <img src="/assets/img/aba/aba-blocks.jpg" alt="" width="960" height="640" fetchpriority="high" decoding="async"
+    <img src="/assets/img/aba/aba-blocks.jpg" alt="Close-up of colorful wooden toy blocks" width="960" height="640" fetchpriority="high" decoding="async"
          class="absolute inset-0 -z-20 h-full w-full object-cover object-center">
     <div class="absolute inset-0 -z-10 bg-brand-950/60" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden="true"></div>
@@ -705,7 +705,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <figure class="reveal lg:col-span-8" data-anim="zoom">
             <div class="relative aspect-video overflow-hidden rounded-[2rem] bg-black shadow-soft">
                 <button type="button" data-yt="gD366Dvx3Pw" data-title="MeRT for autism: a Novara family’s story" class="group absolute inset-0 h-full w-full" aria-label="Play video: a family shares their son’s MeRT journey">
-                    <img src="/assets/img/mert/yt-gD366Dvx3Pw.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+                    <img src="/assets/img/mert/yt-gD366Dvx3Pw.jpg" alt="Video: MeRT for autism: a Novara family’s story" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
                     <span class="absolute inset-0 bg-brand-950/20" aria-hidden="true"></span>
                     <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true">
                         <span class="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2.4s]"></span>

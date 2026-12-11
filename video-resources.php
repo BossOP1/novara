@@ -103,14 +103,14 @@ $videos = [
     ['C3M6DxKeY08', 'youtube', 'MeRT for autism: a father on his experience with our team', 'Novara Healthcare', ['autism', 'novara'], '/assets/img/mert/yt-C3M6DxKeY08.jpg', 'Novara patient'],
     ['98N1WyKce70', 'youtube', 'MeRT/TMS for depression (MDD): a patient’s story', 'Novara Healthcare', ['depression', 'novara'], '/assets/img/mert/yt-98N1WyKce70.jpg', 'Novara patient'],
     ['1051293606', 'vimeo', 'What is MeRT?', 'MeRT overview video', ['learn'], '/assets/img/mert/mert-brain.jpg', 'How it works'],
-    ['64Awo-535d4', 'youtube', 'TMS helped me feel like myself again: Anne’s story', 'neurocare group, maker of the Apollo TMS system', ['depression'], '/assets/img/videos/64Awo-535d4.jpg', 'TMS story'],
-    ['Yb_YOP9KBgc', 'youtube', 'TMS helped me reclaim my life after 50 years of depression: Schatzie’s story', 'neurocare group, maker of the Apollo TMS system', ['depression'], '/assets/img/videos/Yb_YOP9KBgc.jpg', 'TMS story'],
-    ['ZWTN7Z8sTno', 'youtube', 'Back on stage and loving life again: Kelly’s TMS journey', 'neurocare group, maker of the Apollo TMS system', ['depression'], '/assets/img/videos/ZWTN7Z8sTno.jpg', 'TMS story'],
-    ['6O77ldZJAck', 'youtube', 'Autism treatment at the Brain Treatment Center in Newport Beach getting incredible results', 'The Original Brain Treatment Center', ['autism'], '/assets/img/videos/6O77ldZJAck.jpg', 'MeRT network'],
-    ['8m-2yLP2WmA', 'youtube', 'The Doctors: novel MeRT autism therapy with Dr. Spencer Miller and Miriam Gimal', 'Brain Treatment Center Miami', ['autism'], '/assets/img/videos/8m-2yLP2WmA.jpg', 'In the media'],
-    ['Dp0SfCOTKZo', 'youtube', 'The Doctors: amazing MeRT results for a woman’s daughter with autism', 'The Doctors', ['autism'], '/assets/img/videos/Dp0SfCOTKZo.jpg', 'In the media'],
-    ['DYTPmIbN840', 'youtube', 'Autism MeRT brain treatment testimonial', 'Neuro Health Centers-USA', ['autism'], '/assets/img/videos/DYTPmIbN840.jpg', 'MeRT network'],
-    ['WVw8_MSbM_g', 'youtube', 'A new way of living: a mini-documentary about PTSD', 'Gina Violante, Brain Treatment Center', ['ptsd'], '/assets/img/videos/WVw8_MSbM_g.jpg', 'Documentary'],
+    ['tCWGUvkVQ_c', 'youtube', 'We understand how overwhelming mental health challenges can feel', 'Novara Healthcare', ['depression'], '/assets/img/videos/short-tCWGUvkVQ_c.jpg', 'Novara short'],
+    ['a8qil2YyERE', 'youtube', 'Wellness that starts with your brain', 'Novara Healthcare', ['depression', 'learn'], '/assets/img/videos/short-a8qil2YyERE.jpg', 'Novara short'],
+    ['1HB5ZgR3T-k', 'youtube', 'What do we do at Novara Healthcare?', 'Novara Healthcare', ['learn'], '/assets/img/videos/short-1HB5ZgR3T-k.jpg', 'Novara short'],
+    ['QPL1yE9THvo', 'youtube', 'How MeRT therapy helps children with autism', 'Novara Healthcare', ['autism', 'learn'], '/assets/img/videos/short-QPL1yE9THvo.jpg', 'Novara explains'],
+    ['QQEOqbUjXuU', 'youtube', 'What is a qEEG brain map? The first step in personalized brain treatment', 'Novara Healthcare', ['autism', 'learn'], '/assets/img/videos/short-QQEOqbUjXuU.jpg', 'Novara explains'],
+    ['kZ_wdTKKxGU', 'youtube', 'Every word spoken, every new food tried: the small wins in autism', 'Novara Healthcare', ['autism'], '/assets/img/videos/short-kZ_wdTKKxGU.jpg', 'Novara short'],
+    ['Gvkvd8YzlZw', 'youtube', 'For autism parents: those rare, precious moments of calm', 'Novara Healthcare', ['autism'], '/assets/img/videos/short-Gvkvd8YzlZw.jpg', 'Novara short'],
+    ['fvDVdwkLwmE', 'youtube', 'Fort Bend County’s first VetConnect Day', 'Novara Healthcare', ['ptsd'], '/assets/img/videos/short-fvDVdwkLwmE.jpg', 'Novara event'],
 ];
 $filters = ['all' => 'All', 'novara' => 'Novara patients', 'autism' => 'Autism', 'depression' => 'Depression', 'ptsd' => 'PTSD', 'learn' => 'How it works'];
 
@@ -483,7 +483,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
         <!-- Featured video -->
         <figure class="hero-in relative mt-14 [animation-delay:.3s] lg:mt-16">
             <button type="button" data-yt-open="<?= e($featured[0]) ?>" data-title="<?= e($featured[1]) ?>" class="group relative block aspect-video w-full overflow-hidden rounded-[2rem] bg-brand-950 text-left shadow-soft sm:aspect-[21/9]" aria-label="Play video: <?= e($featured[1]) ?>">
-                <img src="<?= e($featured[2]) ?>" alt="" width="960" height="540" fetchpriority="high" decoding="async" class="h-full w-full object-cover object-bottom opacity-90 transition duration-700 group-hover:scale-[1.03]">
+                <img src="<?= e($featured[2]) ?>" alt="Video: <?= e($featured[1]) ?>" width="960" height="540" fetchpriority="high" decoding="async" class="h-full w-full object-cover object-bottom opacity-90 transition duration-700 group-hover:scale-[1.03]">
                 <span class="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-brand-950/20 to-transparent" aria-hidden="true"></span>
                 <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true"><?= $play ?></span>
                 <span class="absolute inset-x-6 bottom-6 sm:inset-x-10 sm:bottom-9" aria-hidden="true">
@@ -531,7 +531,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <li class="vid-item" data-topics="<?= e(implode(' ', $tps)) ?>">
                 <button type="button" <?= $platform === 'vimeo' ? 'data-vimeo-open' : 'data-yt-open' ?>="<?= e($id) ?>" data-title="<?= e($title) ?>" class="group block w-full text-left" aria-label="Play video: <?= e($title) ?>">
                     <span class="relative block aspect-video overflow-hidden rounded-[1.5rem] bg-brand-950">
-                        <img src="<?= e($thumb) ?>" alt="" width="640" height="360" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                        <img src="<?= e($thumb) ?>" alt="Video: <?= e($title) ?>" width="640" height="360" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
                         <span class="absolute inset-0 bg-brand-950/10 transition group-hover:bg-brand-950/30" aria-hidden="true"></span>
                         <span class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true"><?= $play ?></span>
                         <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-brand-900 backdrop-blur"><?= e($kind) ?></span>
@@ -542,7 +542,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             </li>
             <?php endforeach; ?>
         </ul>
-        <p class="mt-12 text-xs leading-relaxed text-slate-500">The featured video and those marked “Novara patient” feature our own patients and families. Others come from the wider MeRT network, the media and the maker of our Apollo TMS system. Individual experiences vary, and MeRT and TMS don’t work for everyone.</p>
+        <p class="mt-12 text-xs leading-relaxed text-slate-500">The featured video and those marked “Novara patient” feature our own patients and families. The other clips come from Novara Healthcare’s YouTube channel, apart from the “What is MeRT?” overview. Individual experiences vary, and MeRT and TMS don’t work for everyone.</p>
     </div>
 </section>
 
@@ -560,7 +560,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <?php foreach ($shorts as [$id, $t, $img]): ?>
                 <li class="reveal">
                     <button type="button" data-yt-open="<?= e($id) ?>" data-vertical data-title="<?= e($t) ?>" class="group relative block aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] bg-brand-950 text-left shadow-soft" aria-label="Play video: <?= e($t) ?>">
-                        <img src="<?= e($img) ?>" alt="" width="540" height="960" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                        <img src="<?= e($img) ?>" alt="Video: <?= e($t) ?>" width="540" height="960" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
                         <span class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-transparent" aria-hidden="true"></span>
                         <span class="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true"><?= $play ?></span>
                         <span class="absolute inset-x-3 bottom-3 font-display text-sm leading-snug text-white sm:text-base" aria-hidden="true"><?= e($t) ?></span>

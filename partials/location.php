@@ -444,7 +444,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="bg-sand-50 px-3 pb-3 pt-24 sm:px-5 sm:pt-28" aria-labelledby="loc-title">
     <div class="relative isolate mx-auto flex min-h-[640px] max-w-[96rem] flex-col overflow-hidden rounded-[2.5rem] bg-brand-950 text-white lg:min-h-[720px]">
-        <img src="<?= e($loc['hero']) ?>" alt="" width="1360" height="1020" fetchpriority="high" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover <?= e($loc['heroPos']) ?>">
+        <img src="<?= e($loc['hero']) ?>" alt="Novara Healthcare clinic, <?= e($loc['city']) ?>" width="1360" height="1020" fetchpriority="high" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover <?= e($loc['heroPos']) ?>">
         <div class="absolute inset-0 -z-10 bg-brand-950/50" aria-hidden="true"></div>
         <div class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-brand-950/80 to-transparent" aria-hidden="true"></div>
 
@@ -697,6 +697,7 @@ if (!empty($loc['aeo'])) {
             <div class="lg:col-span-5">
                 <h2 id="dir-title" class="reveal font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl">Gabriel N. Agbanyim, <em class="text-teal-600">MD</em></h2>
                 <p class="reveal mt-3 font-semibold text-teal-700">Board-Certified Physician · Medical Director</p>
+                <p class="reveal mt-2 text-sm font-semibold text-slate-500">Page medically reviewed by Gabriel N. Agbanyim, MD · Updated <time datetime="<?= NOVARA_UPDATED ?>"><?= date('M j, Y', strtotime(NOVARA_UPDATED)) ?></time></p>
                 <blockquote class="reveal mt-8 rounded-[1.75rem] bg-brand-950 p-7 text-white">
                     <p class="font-display text-xl leading-relaxed">“Watching a nonverbal child speak their parent’s name for the first time — those are the moments that remind me why I do this work. It’s about more than improvement. It’s about hope.”</p>
                 </blockquote>

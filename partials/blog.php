@@ -502,6 +502,7 @@ $schema = novara_enrich_schema(['@context' => 'https://schema.org', '@graph' => 
                 <p class="mt-4 text-sm font-semibold text-slate-500">
                     <time datetime="<?= e($post['date']) ?>"><?= date('F j, Y', strtotime($post['date'])) ?></time>
                     &middot; Medically reviewed by <span class="text-brand-900">Gabriel N. Agbanyim, MD</span>
+                    &middot; Updated <time datetime="<?= e($post['updated'] ?? $post['date']) ?>"><?= date('M j, Y', strtotime($post['updated'] ?? $post['date'])) ?></time>
                 </p>
 
                 <!-- Bold Hero CTAs -->

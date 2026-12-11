@@ -499,7 +499,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-950 pt-28 text-white sm:pt-32 lg:min-h-[800px]" aria-labelledby="mp-title">
-    <img src="/assets/img/mert-plus/mp-swings.jpg" alt="" width="960" height="640" fetchpriority="high" decoding="async"
+    <img src="/assets/img/mert-plus/mp-swings.jpg" alt="Two children on playground swings with their parents behind them" width="960" height="640" fetchpriority="high" decoding="async"
          class="absolute inset-0 -z-20 h-full w-full object-cover object-center">
     <div class="absolute inset-0 -z-10 bg-brand-950/55" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden="true"></div>

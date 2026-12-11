@@ -2,17 +2,17 @@
 /**
  * Booking chooser (included before </body> on every page).
  * Any "Book…" / "…consultation" link that points at the on-page form (#consult, /#contact, /contact/#consult)
- * opens this dialog instead, so patients pick their clinic and service and go straight to the right Calendly page.
+ * opens this dialog instead, so patients pick their clinic and service and go straight to the right booking calendar.
  * Without JavaScript, those links still go to the consultation form.
  */
 $bookingLinks = [
     'tx' => ['Texas', 'Sugar Land, TX', [
-        'tms'  => ['TMS consultation', 'https://calendly.com/novarahealthcaretx/15-minute-tms-consultation-tx'],
-        'mert' => ['MeRT consultation', 'https://calendly.com/novarahealthcaretx/30min'],
+        'tms'  => ['TMS consultation', 'https://api.leadconnectorhq.com/widget/booking/qgqi9tLPoYGndeEXFRoN?utm_source=website&utm_medium=booking&utm_content=tms'],
+        'mert' => ['MeRT consultation', 'https://api.leadconnectorhq.com/widget/booking/qgqi9tLPoYGndeEXFRoN?utm_source=website&utm_medium=booking&utm_content=mert'],
     ]],
     'md' => ['Maryland', 'Gambrills, MD', [
-        'tms'  => ['TMS consultation', 'https://calendly.com/novarahealthcaretx/15-minutes-tms-consultation-md'],
-        'mert' => ['MeRT consultation', 'https://calendly.com/novarahealthcaretx/15-minute-mert-consultation-md'],
+        'tms'  => ['TMS consultation', 'https://api.leadconnectorhq.com/widget/booking/A0eQzWdFpKn7EFnBzXkp?utm_source=website&utm_medium=booking&utm_content=tms'],
+        'mert' => ['MeRT consultation', 'https://api.leadconnectorhq.com/widget/booking/A0eQzWdFpKn7EFnBzXkp?utm_source=website&utm_medium=booking&utm_content=mert'],
     ]],
 ];
 ?>

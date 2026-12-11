@@ -546,7 +546,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
             <li class="reveal">
                 <button type="button" data-yt-open="<?= e($id) ?>" data-title="<?= e($t) ?>" class="group block w-full text-left" aria-label="Play video: <?= e($t) ?>">
                     <span class="relative block aspect-video overflow-hidden rounded-[1.5rem] bg-brand-900">
-                        <img src="<?= e($thumb) ?>" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                        <img src="<?= e($thumb) ?>" alt="Video: <?= e($t) ?>" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
                         <span class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true"><?= $play ?></span>
                         <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-brand-900"><?= e($tag) ?></span>
                     </span>

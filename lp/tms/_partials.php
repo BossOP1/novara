@@ -146,6 +146,7 @@ function lp_head(array $lp, string $title, string $desc, string $extraHead = '',
         }
     </style>
     <?= $extraHead ?>
+    <style>@media (max-width:767px){.text-\[10px\],.text-\[11px\]{font-size:12px!important}}</style>
 </head>
 <?php }
 
@@ -185,7 +186,7 @@ function lp_footer(array $lp): void { ?>
 <footer class="border-t border-slate-200 bg-slate-50 pb-28 pt-10 text-sm text-slate-500 md:pb-10">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="grid gap-6 sm:grid-cols-2 sm:items-center">
-            <img src="<?= e($lp['logo']) ?>" alt="Novara Healthcare" width="180" height="48" class="h-9 w-auto">
+            <img src="<?= e($lp['logo']) ?>" alt="Novara Healthcare" width="180" height="48" loading="lazy" class="h-9 w-auto">
             <address class="not-italic leading-relaxed sm:text-right">
                 <?= e($lp['street']) ?>, <?= e($lp['city']) ?><br><?= e($lp['hours']) ?>
             </address>

@@ -449,7 +449,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-950 pt-28 text-white sm:pt-32 lg:min-h-[800px]" aria-labelledby="cond-title">
-    <img src="<?= e($c['hero'][0]) ?>" alt="" width="960" height="<?= (int) $c['hero'][1] ?>" fetchpriority="high" decoding="async"
+    <img src="<?= e($c['hero'][0]) ?>" alt="<?= e($c['condition']) ?> care at Novara Healthcare" width="960" height="<?= (int) $c['hero'][1] ?>" fetchpriority="high" decoding="async"
          class="absolute inset-0 -z-20 h-full w-full object-cover <?= e($c['hero'][2]) ?>">
     <div class="absolute inset-0 -z-10 bg-brand-950/<?= (int) ($c['hero'][3] ?? 45) ?>" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden="true"></div>

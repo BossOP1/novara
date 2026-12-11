@@ -481,7 +481,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-950 pt-28 text-white sm:pt-32 lg:min-h-[800px]" aria-labelledby="dep-title">
-    <img src="/assets/img/depression/dep-hope-sunlight.jpg" alt="" width="960" height="640" fetchpriority="high" decoding="async"
+    <img src="/assets/img/depression/dep-hope-sunlight.jpg" alt="Woman raising her arms in the sunlight in a green field" width="960" height="640" fetchpriority="high" decoding="async"
          class="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_30%]">
     <div class="absolute inset-0 -z-10 bg-brand-950/50" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden="true"></div>
@@ -683,7 +683,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">“My spirit was <em class="text-brand-600">revived.”</em></h2>
                 <div class="relative mt-10 aspect-video overflow-hidden rounded-[2rem] bg-black shadow-soft">
                     <button type="button" data-yt="98N1WyKce70" data-title="MeRT/TMS for Depression: testimonial at Novara Healthcare" class="group absolute inset-0 h-full w-full" aria-label="Play video: a patient’s story of treatment for depression">
-                        <img src="/assets/img/mert/yt-98N1WyKce70.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+                        <img src="/assets/img/mert/yt-98N1WyKce70.jpg" alt="Video: MeRT/TMS for Depression: testimonial at Novara Healthcare" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
                         <span class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-transparent" aria-hidden="true"></span>
                         <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true">
                             <span class="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2.4s]"></span>
@@ -695,14 +695,14 @@ include __DIR__ . '/partials/aeo-summary.php';
                         </span>
                     </button>
                 </div>
-                <button type="button" data-yt-open="MKsG9pzj2ww" data-title="Sean Bartlett: Brain Treatment Center San Diego (full interview)" class="reveal group mt-4 flex w-full items-center gap-4 rounded-[1.5rem] bg-sand-50 p-3 text-left ring-1 ring-brand-900/5 transition hover:bg-brand-50" aria-label="Play video: Sean Bartlett interview">
+                <button type="button" data-yt-open="tCWGUvkVQ_c" data-title="We understand how overwhelming mental health challenges can feel" class="reveal group mt-4 flex w-full items-center gap-4 rounded-[1.5rem] bg-sand-50 p-3 text-left ring-1 ring-brand-900/5 transition hover:bg-brand-50" aria-label="Play video: We understand how overwhelming mental health challenges can feel">
                     <span class="relative aspect-video w-36 shrink-0 overflow-hidden rounded-xl sm:w-44">
-                        <img src="/assets/img/depression/yt-MKsG9pzj2ww.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                        <img src="/assets/img/videos/short-tCWGUvkVQ_c.jpg" alt="Video: We understand how overwhelming mental health challenges can feel" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover">
                         <span class="absolute inset-0 flex items-center justify-center bg-brand-950/20" aria-hidden="true"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-800 transition group-hover:bg-teal-300"><?= $play ?></span></span>
                     </span>
                     <span>
-                        <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600">Watch the interview</span>
-                        <span class="mt-1 block font-display text-lg leading-snug text-brand-950 sm:text-xl">Sean Bartlett, Brain Treatment Center San Diego</span>
+                        <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600">Novara Healthcare</span>
+                        <span class="mt-1 block font-display text-lg leading-snug text-brand-950 sm:text-xl">We understand how overwhelming mental health challenges can feel</span>
                     </span>
                 </button>
             </div>

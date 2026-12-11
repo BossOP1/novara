@@ -466,7 +466,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-950 pt-28 text-white sm:pt-32 lg:min-h-[800px]" aria-labelledby="tms-title">
     <img src="/assets/img/apollo/apollo-patient-coil.jpg" srcset="/assets/img/apollo/apollo-patient-coil-800.jpg 800w, /assets/img/apollo/apollo-patient-coil.jpg 1600w" sizes="100vw"
-         alt="" width="1600" height="1067" fetchpriority="high" decoding="async"
+         alt="Patient relaxing in the Apollo TMS chair with the treatment coil positioned on his head" width="1600" height="1067" fetchpriority="high" decoding="async"
          class="absolute inset-0 -z-20 h-full w-full object-cover object-[30%_30%]">
     <div class="absolute inset-0 -z-10 bg-brand-950/45" aria-hidden="true"></div>
     <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(6,26,53,.35)_0%,transparent_65%)]" aria-hidden="true"></div>
@@ -740,31 +740,31 @@ include __DIR__ . '/partials/aeo-summary.php';
         <?php section_label('Real TMS Journeys', 'Patient stories & reviews'); ?>
 
         <div class="mt-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <h2 id="stories-title" class="reveal max-w-2xl text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">Real people, real <em class="text-brand-600">TMS journeys.</em></h2>
-            <p class="reveal max-w-md text-slate-600">Hear from people treated for depression with the Apollo TMS system, the same system we use.</p>
+            <h2 id="stories-title" class="reveal max-w-2xl text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">Real people, real <em class="text-brand-600">care at Novara.</em></h2>
+            <p class="reveal max-w-md text-slate-600">A Novara patient shares their MeRT/TMS experience for depression, and our team shows what care at Novara looks like.</p>
         </div>
 
         <ul class="mt-12 grid gap-6 md:grid-cols-3" data-stagger>
             <?php foreach ([
-                ['64Awo-535d4', 'video-anne',     'Anne’s story',     'TMS helped me feel like myself again'],
-                ['Yb_YOP9KBgc', 'video-schatzie', 'Schatzie’s story', 'TMS helped me reclaim my life after 50 years of depression'],
-                ['ZWTN7Z8sTno', 'video-kelly',    'Kelly’s story',    'Back on stage and loving life again'],
+                ['98N1WyKce70', 'mert/yt-98N1WyKce70',       'Novara patient',    'MeRT/TMS for depression (MDD): a patient’s story'],
+                ['tCWGUvkVQ_c', 'videos/short-tCWGUvkVQ_c', 'Novara Healthcare', 'We understand how overwhelming mental health challenges can feel'],
+                ['1HB5ZgR3T-k', 'videos/short-1HB5ZgR3T-k', 'Inside Novara',     'What do we do at Novara Healthcare?'],
             ] as [$yt, $thumb, $who, $quote]): ?>
             <li class="reveal">
                 <div class="relative aspect-video overflow-hidden rounded-[1.5rem] bg-brand-950 shadow-soft">
                     <button type="button" data-yt="<?= e($yt) ?>" data-title="<?= e($who) ?>" class="group absolute inset-0 h-full w-full" aria-label="Play video: <?= e($who) ?>">
-                        <img src="/assets/img/<?= $thumb ?>.jpg" alt="" width="800" height="450" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+                        <img src="/assets/img/<?= $thumb ?>.jpg" alt="Video: <?= e($quote) ?>" width="800" height="450" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
                         <span class="absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand-800 shadow-xl ring-4 ring-white/30 transition duration-300 group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true">
                             <svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
                         </span>
                     </button>
                 </div>
                 <p class="mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($who) ?></p>
-                <p class="mt-2 font-display text-xl leading-snug text-brand-950">“<?= e($quote) ?>”</p>
+                <p class="mt-2 font-display text-xl leading-snug text-brand-950"><?= e($quote) ?></p>
             </li>
             <?php endforeach; ?>
         </ul>
-        <p class="reveal mt-6 text-xs leading-relaxed text-slate-500">Patient stories shared by neurocare, maker of the Apollo TMS system. These are not Novara patients. Individual experiences; results vary and TMS doesn’t work for everyone.</p>
+        <p class="reveal mt-6 text-xs leading-relaxed text-slate-500">Videos from Novara Healthcare’s YouTube channel. Individual experiences; results vary and TMS doesn’t work for everyone.</p>
 
         <div class="mt-16 grid gap-6 border-t border-brand-900/10 pt-12 md:grid-cols-2">
             <?php foreach ($reviews as [$q, $who, $role]): ?>

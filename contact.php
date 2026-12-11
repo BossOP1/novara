@@ -131,11 +131,11 @@ $locations = [
 
 $byLocation = [
     ['Texas', 'Sugar Land, TX', '/locations/houston-sugar-land-tx/',
-        [['TMS consultation', 'https://calendly.com/novarahealthcaretx/15-minute-tms-consultation-tx'], ['MeRT consultation', 'https://calendly.com/novarahealthcaretx/30min']],
+        [['TMS consultation', 'https://api.leadconnectorhq.com/widget/booking/qgqi9tLPoYGndeEXFRoN?utm_source=website&utm_medium=booking&utm_content=tms'], ['MeRT consultation', 'https://api.leadconnectorhq.com/widget/booking/qgqi9tLPoYGndeEXFRoN?utm_source=website&utm_medium=booking&utm_content=mert']],
         ['Aetna', 'Blue Cross Blue Shield of Texas', 'Cigna', 'Medicare', 'TRICARE / TriWest / VACCN'],
         'https://www.carecredit.com/go/527JCK/'],
     ['Maryland', 'Gambrills, MD', '/locations/washington-dc-metro/',
-        [['TMS consultation', 'https://calendly.com/novarahealthcaretx/15-minutes-tms-consultation-md'], ['MeRT consultation', 'https://calendly.com/novarahealthcaretx/15-minute-mert-consultation-md']],
+        [['TMS consultation', 'https://api.leadconnectorhq.com/widget/booking/A0eQzWdFpKn7EFnBzXkp?utm_source=website&utm_medium=booking&utm_content=tms'], ['MeRT consultation', 'https://api.leadconnectorhq.com/widget/booking/A0eQzWdFpKn7EFnBzXkp?utm_source=website&utm_medium=booking&utm_content=mert']],
         ['Humana', 'Aetna', 'Medicare', 'TRICARE / TriEast / VACCN', 'Humana Military'],
         'https://www.carecredit.com/go/586HNV/'],
 ];

@@ -23,6 +23,8 @@ if (!function_exists('novara_seo_meta')) {
         echo '    <meta name="geo.position" content="' . $esc($geoPos) . '">' . "\n";
         echo '    <meta name="ICBM" content="' . $esc($icbm) . '">' . "\n";
         echo '    <link rel="alternate" type="text/plain" title="LLMs.txt — AI & Generative Search Summary" href="https://novarahc.com/llms.txt">' . "\n";
+        // Readability: no text under 12px on phones (eyebrow labels and captions use text-[11px]/text-[10px])
+        echo '    <style>@media (max-width:767px){.text-\[10px\],.text-\[11px\]{font-size:12px!important}}</style>' . "\n";
     }
 }
 
@@ -35,7 +37,8 @@ if (!function_exists('novara_enrich_schema')) {
      * - speakable (SpeakableSpecification on WebPage/MedicalWebPage/AboutPage/CollectionPage/ContactPage/FAQPage)
      * - reviewedBy (Medical Director Gabriel N. Agbanyim, MD on MedicalWebPage)
      */
-    function novara_enrich_schema(array $schema, string $keywords, string $dateModified = '2026-12-05'): array {
+    if (!defined('NOVARA_UPDATED')) define('NOVARA_UPDATED', '2026-12-05'); // site-wide content review date: schema dateModified + visible "Updated" lines
+    function novara_enrich_schema(array $schema, string $keywords, string $dateModified = NOVARA_UPDATED): array {
         $speakable = [
             '@type'       => 'SpeakableSpecification',
             'cssSelector' => ['h1', '.aeo-answer', '.aeo-summary h2', '.aeo-summary p'],

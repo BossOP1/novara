@@ -471,7 +471,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="bg-sand-50 px-3 pb-3 pt-24 sm:px-5 sm:pt-28" aria-labelledby="lod-title">
     <div class="relative isolate mx-auto flex min-h-[600px] max-w-[96rem] flex-col overflow-hidden rounded-[2.5rem] bg-brand-950 text-white lg:min-h-[680px]">
-        <img src="/assets/img/lodging/sugar-land-memorial-park.jpg" alt="" width="1024" height="539" fetchpriority="high" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover object-center">
+        <img src="/assets/img/lodging/sugar-land-memorial-park.jpg" alt="Lake at Sugar Land Memorial Park, Sugar Land, Texas" width="1024" height="539" fetchpriority="high" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover object-center">
         <div class="absolute inset-0 -z-10 bg-brand-950/45" aria-hidden="true"></div>
         <div class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-brand-950/75 to-transparent" aria-hidden="true"></div>
 

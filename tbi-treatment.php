@@ -475,7 +475,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 
 <!-- ===================== Hero (text on image) ===================== -->
 <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-brand-950 pt-28 text-white sm:pt-32 lg:min-h-[800px]" aria-labelledby="tbi-title">
-    <img src="/assets/img/tbi/tbi-mountains.jpg" alt="" width="960" height="640" fetchpriority="high" decoding="async"
+    <img src="/assets/img/tbi/tbi-mountains.jpg" alt="Man looking out over misty mountains" width="960" height="640" fetchpriority="high" decoding="async"
          class="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]">
     <div class="absolute inset-0 -z-10 bg-brand-950/50" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden="true"></div>
@@ -654,14 +654,14 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="lg:sticky lg:top-32">
                     <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">“I have my sense of <em class="text-brand-600">well-being back.</em>”</h2>
                     <img src="/assets/img/tbi/tbi-summit.jpg" alt="A man standing on a rocky summit with his arms raised at sunset" width="960" height="640" loading="lazy" decoding="async" class="reveal mt-10 aspect-[4/3] w-full rounded-[2rem] object-cover">
-                    <button type="button" data-yt-open="z3Ao8J7GrA8" data-title="Rewiring the brain: how MeRT is helping TBI, PTSD and brain fog" class="reveal group mt-4 flex w-full items-center gap-4 rounded-[1.5rem] bg-sand-50 p-3 text-left ring-1 ring-brand-900/5 transition hover:bg-brand-50" aria-label="Play video: how MeRT is helping TBI and more">
+                    <button type="button" data-yt-open="QQEOqbUjXuU" data-title="What is a qEEG brain map? The first step in personalized brain treatment" class="reveal group mt-4 flex w-full items-center gap-4 rounded-[1.5rem] bg-sand-50 p-3 text-left ring-1 ring-brand-900/5 transition hover:bg-brand-50" aria-label="Play video: What is a qEEG brain map? The first step in personalized brain treatment">
                         <span class="relative aspect-video w-36 shrink-0 overflow-hidden rounded-xl sm:w-44">
-                            <img src="/assets/img/ptsd/yt-z3Ao8J7GrA8.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                            <img src="/assets/img/videos/short-QQEOqbUjXuU.jpg" alt="Video: What is a qEEG brain map? The first step in personalized brain treatment" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover">
                             <span class="absolute inset-0 flex items-center justify-center bg-brand-950/20" aria-hidden="true"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-800 transition group-hover:bg-teal-300"><?= $play ?></span></span>
                         </span>
                         <span>
-                            <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600">Watch</span>
-                            <span class="mt-1 block font-display text-lg leading-snug text-brand-950">Rewiring the brain: how MeRT is helping TBI, PTSD &amp; brain fog</span>
+                            <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600">Novara explains</span>
+                            <span class="mt-1 block font-display text-lg leading-snug text-brand-950">What is a qEEG brain map? The first step in personalized brain treatment</span>
                         </span>
                     </button>
                 </div>

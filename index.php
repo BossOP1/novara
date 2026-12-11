@@ -638,7 +638,7 @@ $schema = novara_enrich_schema($schema, $site['keywords']);
 
                 <p class="hero-in mt-12 flex items-center gap-3 text-sm text-white/75 [animation-delay:.4s]">
                     <svg class="h-5 w-5 shrink-0 text-teal-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="12" rx="2"/><path stroke-linecap="round" d="M8 21h8M12 17v4"/></svg>
-                    <span>MeRT for autism featured on <a href="/video-resources/" class="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-teal-300">“The Doctors”</a></span>
+                    <span>Watch <a href="/video-resources/" class="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-teal-300">MeRT videos from Novara families</a></span>
                 </p>
             </div>
         </div>
@@ -1022,23 +1022,23 @@ include __DIR__ . '/partials/aeo-summary.php';
 <section class="bg-sand-50 py-16 lg:py-24" aria-labelledby="tv-title">
     <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
         <div class="reveal lg:col-span-5" data-anim="left">
-            <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">As seen on TV</p>
+            <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">Novara explains</p>
             <h2 id="tv-title" class="mt-5 text-balance font-display text-4xl font-normal leading-[1.08] tracking-[-0.01em] text-brand-950 sm:text-5xl">
                 Exploring MeRT and Its Potential Role in <em class="text-brand-600">Autism Care</em>
             </h2>
-            <p class="mt-6 text-lg leading-relaxed text-slate-600">Neurologist Dr. Spencer O. Miller, who has worked with MeRT for autism for several years, was interviewed alongside a mother who shares her child’s experience with MeRT treatment.</p>
+            <p class="mt-6 text-lg leading-relaxed text-slate-600">Can MeRT help autism? Our team at Novara Healthcare explains the treatment and what it involves.</p>
             <a href="/video-resources/" class="mt-8 inline-flex items-center gap-2 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">More Video Resources</a>
         </div>
         <div class="reveal lg:col-span-7" data-anim="zoom">
             <div class="relative aspect-video overflow-hidden rounded-[2rem] bg-brand-950 shadow-soft">
-                <button type="button" data-yt="rj8oVwvnZ6E" data-title="The Doctors: MeRT as a brain treatment for autism" class="group absolute inset-0 h-full w-full" aria-label="Play video: The Doctors feature on MeRT for autism">
-                    <img src="https://novarahc.com/wp-content/uploads/2026/03/video_00.png" alt="" width="1162" height="576" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+                <button type="button" data-yt="p8VofvI4Huw" data-title="Can MeRT help autism? Novara Healthcare explains" class="group absolute inset-0 h-full w-full" aria-label="Play video: Can MeRT help autism? Novara Healthcare explains">
+                    <img src="/assets/img/mert/yt-p8VofvI4Huw.jpg" alt="Video: Can MeRT help autism? Novara Healthcare explains" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
                     <span class="absolute inset-0 bg-brand-950/25 transition group-hover:bg-brand-950/10" aria-hidden="true"></span>
                     <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl backdrop-blur transition duration-300 group-hover:scale-110 group-hover:bg-teal-300 sm:h-24 sm:w-24" aria-hidden="true">
                         <span class="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2.4s]"></span>
                         <svg class="relative ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
                     </span>
-                    <span class="absolute bottom-5 left-5 rounded-full bg-brand-950/70 px-4 py-2 text-sm font-semibold text-white backdrop-blur" aria-hidden="true">Watch the Episode</span>
+                    <span class="absolute bottom-5 left-5 rounded-full bg-brand-950/70 px-4 py-2 text-sm font-semibold text-white backdrop-blur" aria-hidden="true">Watch the video</span>
                 </button>
             </div>
         </div>
@@ -1125,35 +1125,35 @@ include __DIR__ . '/partials/aeo-summary.php';
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="mt-10 h-px bg-brand-900/10" aria-hidden="true"><div id="rv-bar" class="h-px bg-brand-700 transition-[width] duration-300" style="width: <?= round(100 / count($reviews)) ?>%"></div></div>
 
-        <!-- Video stories: Apollo TMS patients (neurocare videos; not Novara patients) -->
+        <!-- Video stories: Novara Healthcare YouTube channel -->
         <div class="mt-20 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">Video stories</p>
-                <h3 class="reveal mt-4 max-w-2xl text-balance font-display text-3xl font-normal leading-[1.1] tracking-[-0.01em] text-brand-950 sm:text-[2.6rem]">Real people, real <em class="text-brand-600">TMS journeys.</em></h3>
+                <h3 class="reveal mt-4 max-w-2xl text-balance font-display text-3xl font-normal leading-[1.1] tracking-[-0.01em] text-brand-950 sm:text-[2.6rem]">Real people, real <em class="text-brand-600">care at Novara.</em></h3>
             </div>
-            <p class="reveal max-w-md text-slate-600">Hear from people treated for depression with the Apollo TMS system, the same system we use.</p>
+            <p class="reveal max-w-md text-slate-600">A Novara patient shares their MeRT/TMS experience for depression, and our team shows what care at Novara looks like.</p>
         </div>
         <ul class="mt-10 grid gap-6 md:grid-cols-3" data-stagger>
             <?php foreach ([
-                ['64Awo-535d4', 'video-anne',     'Anne’s story',     'TMS helped me feel like myself again'],
-                ['Yb_YOP9KBgc', 'video-schatzie', 'Schatzie’s story', 'TMS helped me reclaim my life after 50 years of depression'],
-                ['ZWTN7Z8sTno', 'video-kelly',    'Kelly’s story',    'Back on stage and loving life again'],
+                ['98N1WyKce70', 'mert/yt-98N1WyKce70',       'Novara patient',    'MeRT/TMS for depression (MDD): a patient’s story'],
+                ['tCWGUvkVQ_c', 'videos/short-tCWGUvkVQ_c', 'Novara Healthcare', 'We understand how overwhelming mental health challenges can feel'],
+                ['1HB5ZgR3T-k', 'videos/short-1HB5ZgR3T-k', 'Inside Novara',     'What do we do at Novara Healthcare?'],
             ] as [$yt, $thumb, $who, $quote]): ?>
             <li class="reveal">
                 <div class="relative aspect-video overflow-hidden rounded-[1.5rem] bg-brand-950 shadow-soft">
                     <button type="button" data-yt="<?= e($yt) ?>" data-title="<?= e($who) ?>" class="group absolute inset-0 h-full w-full" aria-label="Play video: <?= e($who) ?>">
-                        <img src="/assets/img/<?= $thumb ?>.jpg" alt="" width="800" height="450" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+                        <img src="/assets/img/<?= $thumb ?>.jpg" alt="Video: <?= e($quote) ?>" width="800" height="450" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
                         <span class="absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand-800 shadow-xl ring-4 ring-white/30 transition duration-300 group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true">
                             <svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
                         </span>
                     </button>
                 </div>
                 <p class="mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($who) ?></p>
-                <p class="mt-2 font-display text-xl leading-snug text-brand-950">“<?= e($quote) ?>”</p>
+                <p class="mt-2 font-display text-xl leading-snug text-brand-950"><?= e($quote) ?></p>
             </li>
             <?php endforeach; ?>
         </ul>
-        <p class="reveal mt-8 text-xs leading-relaxed text-slate-500">Patient stories shared by neurocare, maker of the Apollo TMS system. These are not Novara patients. Individual experiences; results vary and TMS doesn’t work for everyone.</p>
+        <p class="reveal mt-8 text-xs leading-relaxed text-slate-500">Videos from Novara Healthcare’s YouTube channel. Individual experiences; results vary and TMS doesn’t work for everyone.</p>
         <a href="/reviews/" class="reveal mt-8 inline-flex items-center gap-2 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">Read all reviews &amp; patient stories</a>
     </div>
 </section>
