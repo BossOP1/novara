@@ -28,6 +28,59 @@ if (!function_exists('novara_seo_meta')) {
     }
 }
 
+if (!function_exists('novara_video_catalog')) {
+    /**
+     * Canonical metadata (ISO 8601 uploadDate & duration) for embedded YouTube/Vimeo videos.
+     */
+    function novara_video_catalog(): array {
+        return [
+            'gD366Dvx3Pw' => ['uploadDate' => '2026-04-06T13:45:05-07:00', 'duration' => 'PT9M35S'],
+            'C3M6DxKeY08' => ['uploadDate' => '2026-04-06T13:48:00-07:00', 'duration' => 'PT5M0S'],
+            '98N1WyKce70' => ['uploadDate' => '2026-04-06T13:52:00-07:00', 'duration' => 'PT0M51S'],
+            '64Awo-535d4' => ['uploadDate' => '2025-04-16T09:22:21-07:00', 'duration' => 'PT1M43S'],
+            'Yb_YOP9KBgc' => ['uploadDate' => '2025-04-16T09:22:14-07:00', 'duration' => 'PT1M53S'],
+            'ZWTN7Z8sTno' => ['uploadDate' => '2025-04-15T10:11:45-07:00', 'duration' => 'PT2M36S'],
+            '6O77ldZJAck' => ['uploadDate' => '2020-12-14T15:22:23-08:00', 'duration' => 'PT97M46S'],
+            '8m-2yLP2WmA' => ['uploadDate' => '2019-11-15T08:24:32-08:00', 'duration' => 'PT17M2S'],
+            'Dp0SfCOTKZo' => ['uploadDate' => '2019-11-04T03:13:28-08:00', 'duration' => 'PT4M10S'],
+            'DYTPmIbN840' => ['uploadDate' => '2020-03-05T06:46:47-08:00', 'duration' => 'PT5M51S'],
+            'WVw8_MSbM_g' => ['uploadDate' => '2015-07-03T11:55:18-07:00', 'duration' => 'PT5M1S'],
+            'rj8oVwvnZ6E' => ['uploadDate' => '2019-11-08T13:53:09-08:00', 'duration' => 'PT32M15S'],
+            'p8VofvI4Huw' => ['uploadDate' => '2026-04-16T13:45:02-07:00', 'duration' => 'PT2M46S'],
+            '1051293606'  => ['uploadDate' => '2025-01-28T15:20:22-05:00', 'duration' => 'PT1M35S', 'contentUrl' => 'https://vimeo.com/1051293606'],
+        ];
+    }
+}
+
+if (!function_exists('novara_enrich_video_objects')) {
+    /**
+     * Recursively ensures every VideoObject node includes a valid ISO 8601 uploadDate (and duration).
+     */
+    function novara_enrich_video_objects(array &$node): void {
+        if (($node['@type'] ?? null) === 'VideoObject') {
+            $catalog = novara_video_catalog();
+            $url = (string) ($node['embedUrl'] ?? $node['contentUrl'] ?? '');
+            $meta = [];
+            if (preg_match('~(?:youtube\.com/(?:embed/|watch\?v=)|player\.vimeo\.com/video/|vimeo\.com/)([A-Za-z0-9_-]+)~', $url, $m)) {
+                $meta = $catalog[$m[1]] ?? [];
+            }
+            $node['uploadDate'] = $node['uploadDate'] ?? ($meta['uploadDate'] ?? '2025-01-28T15:20:22-05:00');
+            if (empty($node['duration']) && !empty($meta['duration'])) {
+                $node['duration'] = $meta['duration'];
+            }
+            if (empty($node['contentUrl']) && !empty($meta['contentUrl'])) {
+                $node['contentUrl'] = $meta['contentUrl'];
+            }
+        }
+        foreach ($node as &$child) {
+            if (is_array($child)) {
+                novara_enrich_video_objects($child);
+            }
+        }
+        unset($child);
+    }
+}
+
 if (!function_exists('novara_enrich_schema')) {
     /**
      * Enriches any page's JSON-LD schema with consistent AEO/GEO signals:
@@ -52,6 +105,8 @@ if (!function_exists('novara_enrich_schema')) {
         ];
 
         $pageTypes = ['WebPage', 'MedicalWebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'FAQPage'];
+
+        novara_enrich_video_objects($schema);
 
         if (isset($schema['@graph']) && is_array($schema['@graph'])) {
             foreach ($schema['@graph'] as &$node) {
