@@ -1120,6 +1120,6 @@ include __DIR__ . '/partials/aeo-summary.php';
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 <?php include __DIR__ . '/partials/booking.php'; ?>
-<script src="https://mykohi.com/site-capture.js" data-token="cmxiziaw60002j4buwssfzvfg" data-forms="off" async></script><!-- bp-site-capture -->
+<script src="https://mykohi.com/site-capture.js" data-token="cmxiziaw60002j4buwssfzvfg" data-forms="direct" data-cc="1" async></script><!-- bp-site-capture -->
 </body>
 </html>

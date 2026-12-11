@@ -105,6 +105,6 @@ lp_head($lp, 'Thank you | Novara Healthcare Maryland', 'Thanks for contacting No
 (window.dataLayer = window.dataLayer || []).push({ event: 'lp_lead', lead_source: 'tms-lp-sugar-land' });
 <?php endif; ?>
 </script>
-<script src="https://mykohi.com/site-capture.js" data-token="cmxiziaw60002j4buwssfzvfg" data-forms="off" async></script><!-- bp-site-capture -->
+<script src="https://mykohi.com/site-capture.js" data-token="cmxiziaw60002j4buwssfzvfg" data-forms="direct" data-cc="1" async></script><!-- bp-site-capture -->
 </body>
 </html>
