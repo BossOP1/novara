@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare — Video resources (built to /video-resources/ by build.php)
+ * Novara Healthcare â€” Video resources (built to /video-resources/ by build.php)
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
  * Videos from novarahc.com/video-resources/ and Novara's YouTube channel; players load only on click.
  */
@@ -35,7 +35,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -80,8 +80,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -99,9 +99,9 @@ $play = '<svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><pa
    [id, platform, title, source, topics, thumbnail, label] */
 $featured = ['p8VofvI4Huw', 'Can MeRT help autism? Novara Healthcare explains', '/assets/img/mert/yt-p8VofvI4Huw.jpg'];
 $videos = [
-    ['gD366Dvx3Pw', 'youtube', 'MeRT for autism: a family shares their son’s journey', 'Novara Healthcare', ['autism', 'novara'], '/assets/img/mert/yt-gD366Dvx3Pw.jpg', 'Novara patient'],
+    ['gD366Dvx3Pw', 'youtube', 'MeRT for autism: a family shares their sonâ€™s journey', 'Novara Healthcare', ['autism', 'novara'], '/assets/img/mert/yt-gD366Dvx3Pw.jpg', 'Novara patient'],
     ['C3M6DxKeY08', 'youtube', 'MeRT for autism: a father on his experience with our team', 'Novara Healthcare', ['autism', 'novara'], '/assets/img/mert/yt-C3M6DxKeY08.jpg', 'Novara patient'],
-    ['98N1WyKce70', 'youtube', 'MeRT/TMS for depression (MDD): a patient’s story', 'Novara Healthcare', ['depression', 'novara'], '/assets/img/mert/yt-98N1WyKce70.jpg', 'Novara patient'],
+    ['98N1WyKce70', 'youtube', 'MeRT/TMS for depression (MDD): a patientâ€™s story', 'Novara Healthcare', ['depression', 'novara'], '/assets/img/mert/yt-98N1WyKce70.jpg', 'Novara patient'],
     ['1051293606', 'vimeo', 'What is MeRT?', 'MeRT overview video', ['learn'], '/assets/img/mert/mert-brain.jpg', 'How it works'],
     ['tCWGUvkVQ_c', 'youtube', 'We understand how overwhelming mental health challenges can feel', 'Novara Healthcare', ['depression'], '/assets/img/videos/short-tCWGUvkVQ_c.jpg', 'Novara short'],
     ['a8qil2YyERE', 'youtube', 'Wellness that starts with your brain', 'Novara Healthcare', ['depression', 'learn'], '/assets/img/videos/short-a8qil2YyERE.jpg', 'Novara short'],
@@ -110,15 +110,15 @@ $videos = [
     ['QQEOqbUjXuU', 'youtube', 'What is a qEEG brain map? The first step in personalized brain treatment', 'Novara Healthcare', ['autism', 'learn'], '/assets/img/videos/short-QQEOqbUjXuU.jpg', 'Novara explains'],
     ['kZ_wdTKKxGU', 'youtube', 'Every word spoken, every new food tried: the small wins in autism', 'Novara Healthcare', ['autism'], '/assets/img/videos/short-kZ_wdTKKxGU.jpg', 'Novara short'],
     ['Gvkvd8YzlZw', 'youtube', 'For autism parents: those rare, precious moments of calm', 'Novara Healthcare', ['autism'], '/assets/img/videos/short-Gvkvd8YzlZw.jpg', 'Novara short'],
-    ['fvDVdwkLwmE', 'youtube', 'Fort Bend County’s first VetConnect Day', 'Novara Healthcare', ['ptsd'], '/assets/img/videos/short-fvDVdwkLwmE.jpg', 'Novara event'],
+    ['fvDVdwkLwmE', 'youtube', 'Fort Bend Countyâ€™s first VetConnect Day', 'Novara Healthcare', ['ptsd'], '/assets/img/videos/short-fvDVdwkLwmE.jpg', 'Novara event'],
 ];
 $filters = ['all' => 'All', 'novara' => 'Novara patients', 'autism' => 'Autism', 'depression' => 'Depression', 'ptsd' => 'PTSD', 'learn' => 'How it works'];
 
 $shorts = [
     ['o9JEzfXaiOg', 'PTSD recovery is possible', '/assets/img/ptsd/short-o9JEzfXaiOg.jpg'],
-    ['uqH8LThA1wk', 'Fort Bend County’s first VetConnect Day', '/assets/img/ptsd/short-uqH8LThA1wk.jpg'],
-    ['RQQS7_j9nzI', 'When the blue cup isn’t blue enough', '/assets/img/autism/short-RQQS7_j9nzI.jpg'],
-    ['7fvjOsADFRg', 'When they swear they’re not tired', '/assets/img/autism/short-7fvjOsADFRg.jpg'],
+    ['uqH8LThA1wk', 'Fort Bend Countyâ€™s first VetConnect Day', '/assets/img/ptsd/short-uqH8LThA1wk.jpg'],
+    ['RQQS7_j9nzI', 'When the blue cup isnâ€™t blue enough', '/assets/img/autism/short-RQQS7_j9nzI.jpg'],
+    ['7fvjOsADFRg', 'When they swear theyâ€™re not tired', '/assets/img/autism/short-7fvjOsADFRg.jpg'],
 ];
 
 /* ---------- Structured data ---------- */
@@ -172,6 +172,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -326,7 +327,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -374,7 +375,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -487,7 +488,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                 <span class="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-brand-950/20 to-transparent" aria-hidden="true"></span>
                 <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true"><?= $play ?></span>
                 <span class="absolute inset-x-6 bottom-6 sm:inset-x-10 sm:bottom-9" aria-hidden="true">
-                    <span class="inline-flex rounded-full bg-teal-300 px-3 py-1 text-xs font-bold text-brand-950">Featured · Novara explains</span>
+                    <span class="inline-flex rounded-full bg-teal-300 px-3 py-1 text-xs font-bold text-brand-950">Featured Â· Novara explains</span>
                     <span class="mt-3 block font-display text-2xl text-white sm:text-4xl"><?= e($featured[1]) ?></span>
                 </span>
             </button>
@@ -542,7 +543,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             </li>
             <?php endforeach; ?>
         </ul>
-        <p class="mt-12 text-xs leading-relaxed text-slate-500">The featured video and those marked “Novara patient” feature our own patients and families. The other clips come from Novara Healthcare’s YouTube channel, apart from the “What is MeRT?” overview. Individual experiences vary, and MeRT and TMS don’t work for everyone.</p>
+        <p class="mt-12 text-xs leading-relaxed text-slate-500">The featured video and those marked â€œNovara patientâ€ feature our own patients and families. The other clips come from Novara Healthcareâ€™s YouTube channel, apart from the â€œWhat is MeRT?â€ overview. Individual experiences vary, and MeRT and TMS donâ€™t work for everyone.</p>
     </div>
 </section>
 
@@ -554,7 +555,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-4">
                 <h2 id="shorts-title" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl">Little moments, <em class="text-teal-600">big hearts.</em></h2>
                 <p class="reveal mt-5 leading-relaxed text-slate-600">Quick, honest clips from the Novara community: autism parenting, PTSD recovery and connecting with veterans.</p>
-                <a href="https://www.youtube.com/@NovaraHealthcare/shorts" target="_blank" rel="noopener" class="reveal mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:ring-brand-700">More on our YouTube ↗</a>
+                <a href="https://www.youtube.com/@NovaraHealthcare/shorts" target="_blank" rel="noopener" class="reveal mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:ring-brand-700">More on our YouTube â†—</a>
             </div>
             <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:col-span-8" data-stagger>
                 <?php foreach ($shorts as [$id, $t, $img]): ?>
@@ -575,7 +576,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- Video lightbox -->
 <dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Video">
     <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
-    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">âœ•</button>
 </dialog>
 
 <?php

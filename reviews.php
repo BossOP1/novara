@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare — Reviews & patient stories (built to /reviews/ by build.php)
+ * Novara Healthcare â€” Reviews & patient stories (built to /reviews/ by build.php)
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
  * Every review, story and video already appears on novarahc.com pages; nothing is invented.
  */
@@ -35,7 +35,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -80,8 +80,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -102,30 +102,30 @@ $clinicReviews = [
 ];
 
 $videos = [
-    ['gD366Dvx3Pw', '/assets/img/mert/yt-gD366Dvx3Pw.jpg', 'Autism', 'A family shares their son’s MeRT journey'],
+    ['gD366Dvx3Pw', '/assets/img/mert/yt-gD366Dvx3Pw.jpg', 'Autism', 'A family shares their sonâ€™s MeRT journey'],
     ['C3M6DxKeY08', '/assets/img/mert/yt-C3M6DxKeY08.jpg', 'Autism', 'A father on his experience with our team'],
-    ['98N1WyKce70', '/assets/img/mert/yt-98N1WyKce70.jpg', 'Depression', 'A patient’s story of treatment for depression'],
+    ['98N1WyKce70', '/assets/img/mert/yt-98N1WyKce70.jpg', 'Depression', 'A patientâ€™s story of treatment for depression'],
 ];
 
 /* [quote, who, topics] */
 $stories = [
-    ['I felt like I was alone even though I was surrounded by love and care… Novara Healthcare helped me understand what was going on in my head and after a month of treatment, I was grateful to be depression free and medication free for the first time in my life.', 'Novara patient', ['depression']],
-    ['My daughter looks me in the eye and pats my shoulders… and she hugs me. I’ll never forget that sensation, the first connection with my daughter after four and a half years… She started sleeping through the night. She started following instructions… We could finally, finally be a family.', 'Mother of a daughter treated with MeRT', ['autism']],
-    ['I was able to reset my circadian rhythm & sleep through the night without medication. My nightmares became few and far between. My anxiety lessened almost immediately… My fiancé & family immediately noticed the change in me & said that it was like they had gotten their ‘old’ Sarah back.', 'Army Veteran', ['ptsd', 'anxiety', 'sleep']],
+    ['I felt like I was alone even though I was surrounded by love and careâ€¦ Novara Healthcare helped me understand what was going on in my head and after a month of treatment, I was grateful to be depression free and medication free for the first time in my life.', 'Novara patient', ['depression']],
+    ['My daughter looks me in the eye and pats my shouldersâ€¦ and she hugs me. Iâ€™ll never forget that sensation, the first connection with my daughter after four and a half yearsâ€¦ She started sleeping through the night. She started following instructionsâ€¦ We could finally, finally be a family.', 'Mother of a daughter treated with MeRT', ['autism']],
+    ['I was able to reset my circadian rhythm & sleep through the night without medication. My nightmares became few and far between. My anxiety lessened almost immediatelyâ€¦ My fiancÃ© & family immediately noticed the change in me & said that it was like they had gotten their â€˜oldâ€™ Sarah back.', 'Army Veteran', ['ptsd', 'anxiety', 'sleep']],
     ['After six weeks of MeRT treatment, our son said his name for the first time! He has been more flexible in his daily schedule, OCD tendencies have lessened tremendously, and he does not become as anxious as he had previously experienced in new places and surroundings.', 'Parents of a child with autism', ['autism']],
-    ['For me, depression was the constant feeling of, ‘I want to quit’ and retreat to my home, except I already would be home. MeRT helped me shed this feeling in less than 2 weeks. I couldn’t believe I had spent so many years feeling this way!', 'MeRT patient', ['depression']],
-    ['I have not been able to go up behind him & put my arms around him for 7 years. I was finally able to for the first time yesterday, after only 2 days of treatment… He instead, turned around & hugged me tight, kissed me & said, ‘I love you, love.’', 'Wife of Marine Veteran who suffered TBI', ['tbi', 'ptsd']],
-    ['I remember he said a seven-word sentence basically to the effect of ‘I want you two to stop fighting.’ … And he looks out the window and says, ‘Goodbye California, see you soon.’ This was a nonverbal kid, 30 days later.', 'Frank, father of Frankie, now 11, verbal and attending public school', ['autism']],
+    ['For me, depression was the constant feeling of, â€˜I want to quitâ€™ and retreat to my home, except I already would be home. MeRT helped me shed this feeling in less than 2 weeks. I couldnâ€™t believe I had spent so many years feeling this way!', 'MeRT patient', ['depression']],
+    ['I have not been able to go up behind him & put my arms around him for 7 years. I was finally able to for the first time yesterday, after only 2 days of treatmentâ€¦ He instead, turned around & hugged me tight, kissed me & said, â€˜I love you, love.â€™', 'Wife of Marine Veteran who suffered TBI', ['tbi', 'ptsd']],
+    ['I remember he said a seven-word sentence basically to the effect of â€˜I want you two to stop fighting.â€™ â€¦ And he looks out the window and says, â€˜Goodbye California, see you soon.â€™ This was a nonverbal kid, 30 days later.', 'Frank, father of Frankie, now 11, verbal and attending public school', ['autism']],
     ['Within 4 days of being treated, I was sleeping the night. My anger had subsided significantly, & I was smiling & enjoying things again. I was able to focus & concentrate on information much more efficiently & easily, & did not get lost in conversation as I had prior to coming to Novara Healthcare.', 'Marine EOD Tech', ['ptsd', 'sleep']],
     ['My experience was life changing. I struggled through years of sleeplessness, constant worry, and struggle with everyday life. Halfway through my first treatment plan, my spirit was revived.', 'MeRT patient', ['anxiety', 'sleep']],
-    ['We have seen dramatic change in Alex. He is so calm, happy & positive… The VA has treated him for the past 6 years and he’s undergone so much individual and group therapy, but it has NEVER had this positive effect on him. I will forever be grateful.', 'Wife of Army Veteran', ['ptsd']],
-    ['My TBI turned me into someone I barely recognized. I was depressed, mean, and short-tempered. This treatment changed everything, and I am forever thankful. I’m back!', '41-year-old male with TBI', ['tbi']],
-    ['The first change we saw with our daughter was that she started to make eye contact… she stopped stimming… she started to socialize and play with other children!', 'Parent of a child treated with MeRT', ['autism']],
-    ['My adult son, who has suffered from both problems his entire life, and has been on medication, realized a positive change after the first visit. We saw dramatic improvement after each visit… The staff is professional and friendly.', 'Parent of a Novara patient', ['depression']],
-    ['I had degraded to the point of not being able to leave my home because of panic attacks and severe anxiety… I underwent neural restorative therapy for two months with total symptom resolution.', 'Army Veteran', ['anxiety']],
-    ['I’m a veteran with a history of PTSD, anxiety, depression and poor sleep. I was spiraling into a dark place. In just a couple of weeks, my sleep improved. Today I’m more alert, interacting positively with those around me and I feel confident I’m on the right course for a healthier life.', 'Veteran with PTSD', ['ptsd', 'sleep']],
-    ['Of all my injuries, by far the worst were the ones you could not see… Now, I can function again at work, and can spend much needed time with my family.', 'Army Veteran', ['tbi']],
-    ['We are marveling at how well Immanuel now socializes with other children. He is at a private school, and he is able to succeed without extra support. His occupational therapist has been amazed — he scored significantly above expectations.', 'Parents of a child with autism', ['autism']],
+    ['We have seen dramatic change in Alex. He is so calm, happy & positiveâ€¦ The VA has treated him for the past 6 years and heâ€™s undergone so much individual and group therapy, but it has NEVER had this positive effect on him. I will forever be grateful.', 'Wife of Army Veteran', ['ptsd']],
+    ['My TBI turned me into someone I barely recognized. I was depressed, mean, and short-tempered. This treatment changed everything, and I am forever thankful. Iâ€™m back!', '41-year-old male with TBI', ['tbi']],
+    ['The first change we saw with our daughter was that she started to make eye contactâ€¦ she stopped stimmingâ€¦ she started to socialize and play with other children!', 'Parent of a child treated with MeRT', ['autism']],
+    ['My adult son, who has suffered from both problems his entire life, and has been on medication, realized a positive change after the first visit. We saw dramatic improvement after each visitâ€¦ The staff is professional and friendly.', 'Parent of a Novara patient', ['depression']],
+    ['I had degraded to the point of not being able to leave my home because of panic attacks and severe anxietyâ€¦ I underwent neural restorative therapy for two months with total symptom resolution.', 'Army Veteran', ['anxiety']],
+    ['Iâ€™m a veteran with a history of PTSD, anxiety, depression and poor sleep. I was spiraling into a dark place. In just a couple of weeks, my sleep improved. Today Iâ€™m more alert, interacting positively with those around me and I feel confident Iâ€™m on the right course for a healthier life.', 'Veteran with PTSD', ['ptsd', 'sleep']],
+    ['Of all my injuries, by far the worst were the ones you could not seeâ€¦ Now, I can function again at work, and can spend much needed time with my family.', 'Army Veteran', ['tbi']],
+    ['We are marveling at how well Immanuel now socializes with other children. He is at a private school, and he is able to succeed without extra support. His occupational therapist has been amazed â€” he scored significantly above expectations.', 'Parents of a child with autism', ['autism']],
     ['Within the first week of treatment, something incredible happened: he slept through the night. For the first time in what felt like forever, he was calm.', 'Novara co-founder, about her son', ['autism', 'sleep']],
 ];
 $topics = [
@@ -180,6 +180,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -333,7 +334,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -381,7 +382,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -476,7 +477,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                 </span>
             </h1>
             <div class="hero-in [animation-delay:.2s] lg:col-span-5 lg:pb-3">
-                <p class="text-lg leading-relaxed text-slate-600">What patients, families and fellow providers say about Novara Healthcare, and the moments that made it worth it: a first full night’s sleep, a first conversation, a hug after seven years.</p>
+                <p class="text-lg leading-relaxed text-slate-600">What patients, families and fellow providers say about Novara Healthcare, and the moments that made it worth it: a first full nightâ€™s sleep, a first conversation, a hug after seven years.</p>
                 <div class="mt-7 flex flex-wrap gap-2.5">
                     <a href="#consult" class="inline-flex rounded-full bg-brand-700 px-6 py-3 text-sm font-extrabold text-white shadow-soft transition hover:bg-brand-800">Book a Free Consultation</a>
                     <a href="#stories" class="inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:ring-brand-700">Read the stories</a>
@@ -492,8 +493,8 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
             <div class="relative grid gap-10 lg:grid-cols-12 lg:items-end">
                 <div class="lg:col-span-9">
                     <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Patient story</p>
-                    <blockquote class="mt-6 text-balance font-display text-2xl leading-[1.35] sm:text-4xl">“Novara Healthcare helped me understand what was going on in my head and after a month of treatment, I was grateful to be depression free and medication free for the first time in my life.”</blockquote>
-                    <figcaption class="mt-6 text-sm font-semibold text-white/60">Novara patient · Depression</figcaption>
+                    <blockquote class="mt-6 text-balance font-display text-2xl leading-[1.35] sm:text-4xl">â€œNovara Healthcare helped me understand what was going on in my head and after a month of treatment, I was grateful to be depression free and medication free for the first time in my life.â€</blockquote>
+                    <figcaption class="mt-6 text-sm font-semibold text-white/60">Novara patient Â· Depression</figcaption>
                 </div>
                 <dl class="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 lg:col-span-3 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
                     <div><dt class="text-xs text-white/50">Stories</dt><dd class="font-display text-3xl"><?= count($stories) ?></dd></div>
@@ -511,7 +512,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
         <?php section_label('Reviews', 'From clients, providers & visitors'); ?>
         <div class="mt-10 grid items-end gap-6 lg:grid-cols-12">
             <h2 id="clinic-title" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl lg:col-span-7">Kind words about <em class="text-teal-600">our team.</em></h2>
-            <p class="reveal text-lg leading-relaxed text-slate-600 lg:col-span-5">From the people who’ve walked through our doors, as clients, as referring providers, and as guests at our grand opening.</p>
+            <p class="reveal text-lg leading-relaxed text-slate-600 lg:col-span-5">From the people whoâ€™ve walked through our doors, as clients, as referring providers, and as guests at our grand opening.</p>
         </div>
         <ul class="mt-12 grid gap-5 md:grid-cols-2" data-stagger>
             <?php foreach ($clinicReviews as $i => [$q, $who, $role]): $dark = $i === 0; ?>
@@ -519,7 +520,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                 <figure class="flex h-full flex-col justify-between rounded-[2rem] p-8 sm:p-10 <?= $dark ? 'bg-brand-900 text-white' : 'bg-sand-50 text-brand-950 ring-1 ring-brand-900/5' ?>">
                     <div>
                         <?= $starsRow($dark ? 'text-teal-300' : 'text-amber-400') ?>
-                        <blockquote class="mt-6 font-display text-xl leading-[1.45] sm:text-2xl">“<?= e($q) ?>”</blockquote>
+                        <blockquote class="mt-6 font-display text-xl leading-[1.45] sm:text-2xl">â€œ<?= e($q) ?>â€</blockquote>
                     </div>
                     <figcaption class="mt-8 flex items-center gap-4 border-t pt-6 <?= $dark ? 'border-white/10' : 'border-brand-900/10' ?>">
                         <span class="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold <?= $dark ? 'bg-teal-300 text-brand-950' : 'bg-white text-brand-800 ring-1 ring-brand-900/10' ?>"><?= e(str_replace('.', '', $who)) ?></span>
@@ -562,7 +563,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
 <!-- Video lightbox -->
 <dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Video">
     <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
-    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">âœ•</button>
 </dialog>
 
 <!-- ===================== Stories by condition ===================== -->
@@ -588,13 +589,13 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         <svg class="h-7 w-7 text-teal-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.3 4.5 10 4.5 13.4c0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.4-3.3-3.2-3.3-.3 0-.7 0-.9.1.4-1.7 1.9-3.5 3.6-4.4L9.6 6zm8.5 0c-3.1 1.3-5.1 4-5.1 7.4 0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.4-3.3-3.2-3.3-.3 0-.7 0-.9.1.4-1.7 1.9-3.5 3.6-4.4L18.1 6z"/></svg>
                         <span class="flex flex-wrap gap-1"><?php foreach ($tps as $t): ?><a href="<?= e($topics[$t][1]) ?>" class="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-bold text-teal-700 hover:bg-teal-100"><?= e($topics[$t][0]) ?></a><?php endforeach; ?></span>
                     </div>
-                    <blockquote class="mt-5 font-display text-lg leading-[1.5] text-brand-950">“<?= e($q) ?>”</blockquote>
+                    <blockquote class="mt-5 font-display text-lg leading-[1.5] text-brand-950">â€œ<?= e($q) ?>â€</blockquote>
                     <figcaption class="mt-5 text-sm font-semibold text-slate-500"><?= e($who) ?></figcaption>
                 </figure>
             </li>
             <?php endforeach; ?>
         </ul>
-        <p class="mt-6 text-xs leading-relaxed text-slate-500">Individual experiences. Some stories come from patients treated within the wider MeRT clinic network rather than at Novara. Results vary, and MeRT and TMS don’t work for everyone.</p>
+        <p class="mt-6 text-xs leading-relaxed text-slate-500">Individual experiences. Some stories come from patients treated within the wider MeRT clinic network rather than at Novara. Results vary, and MeRT and TMS donâ€™t work for everyone.</p>
     </div>
 </section>
 
@@ -604,7 +605,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
         <div class="reveal grid gap-8 rounded-[2rem] bg-sand-50 p-8 ring-1 ring-brand-900/5 sm:p-12 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-8">
                 <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">Share your experience</p>
-                <h2 id="share-title" class="mt-4 font-display text-3xl text-brand-950 sm:text-4xl">Been treated at Novara? <em class="text-teal-600">We’d love to hear from you.</em></h2>
+                <h2 id="share-title" class="mt-4 font-display text-3xl text-brand-950 sm:text-4xl">Been treated at Novara? <em class="text-teal-600">Weâ€™d love to hear from you.</em></h2>
                 <p class="mt-4 max-w-2xl leading-relaxed text-slate-600">Your story can give another family the courage to take the first step. Send us a note and our team will be in touch about sharing it.</p>
             </div>
             <div class="flex flex-col gap-3 lg:col-span-4">

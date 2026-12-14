@@ -28,6 +28,23 @@ if (!function_exists('novara_seo_meta')) {
     }
 }
 
+if (!function_exists('novara_google_tag')) {
+    /**
+     * Outputs the Google tag (GTM-WVCFP6GM) right after consent.js at the top of <head>.
+     */
+    function novara_google_tag(): void {
+        echo <<<'HTML'
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WVCFP6GM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
+HTML;
+    }
+}
+
 if (!function_exists('novara_video_catalog')) {
     /**
      * Canonical metadata (ISO 8601 uploadDate & duration) for embedded YouTube/Vimeo videos.
@@ -136,19 +153,26 @@ if (!function_exists('novara_enrich_schema')) {
 }
 
 if (!function_exists('novara_fit_title')) {
+    /** Multibyte-safe string length & substring (falls back to iconv when mbstring is disabled). */
+    function novara_strlen(string $s): int {
+        return function_exists('mb_strlen') ? mb_strlen($s, 'UTF-8') : (int) iconv_strlen($s, 'UTF-8');
+    }
+    function novara_substr(string $s, int $start, int $len): string {
+        return function_exists('mb_substr') ? mb_substr($s, $start, $len, 'UTF-8') : (string) iconv_substr($s, $start, $len, 'UTF-8');
+    }
     /** Keep a <title> within $max characters: drop trailing " | " segments first, then cut at a word. */
     function novara_fit_title(string $t, int $max = 60): string {
         $segs = explode(' | ', $t);
-        while (count($segs) > 1 && mb_strlen(implode(' | ', $segs)) > $max) array_pop($segs);
+        while (count($segs) > 1 && novara_strlen(implode(' | ', $segs)) > $max) array_pop($segs);
         $t = implode(' | ', $segs);
-        if (mb_strlen($t) > $max) $t = rtrim(preg_replace('/\s+\S*$/u', '', mb_substr($t, 0, $max + 1)), " ,&|-:");
+        if (novara_strlen($t) > $max) $t = rtrim(preg_replace('/\s+\S*$/u', '', novara_substr($t, 0, $max + 1)), " ,&|-:");
         return $t;
     }
     /** Keep a meta description within $max characters, ending on a sentence or word boundary. */
     function novara_fit_desc(string $d, int $max = 155): string {
-        if (mb_strlen($d) <= $max) return $d;
-        $cut = mb_substr($d, 0, $max + 1);
-        if (preg_match('/^(.{60,}[.!?])\s/us', $cut, $m) && mb_strlen($m[1]) <= $max) return $m[1];
-        return rtrim(preg_replace('/\s+\S*$/u', '', mb_substr($d, 0, $max - 1)), " ,;:&-") . '…';
+        if (novara_strlen($d) <= $max) return $d;
+        $cut = novara_substr($d, 0, $max + 1);
+        if (preg_match('/^(.{60,}[.!?])\s/us', $cut, $m) && novara_strlen($m[1]) <= $max) return $m[1];
+        return rtrim(preg_replace('/\s+\S*$/u', '', novara_substr($d, 0, $max - 1)), " ,;:&-") . '…';
     }
 }

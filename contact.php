@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare — Contact page (built to /contact/ by build.php)
+ * Novara Healthcare â€” Contact page (built to /contact/ by build.php)
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
  * Content follows novarahc.com/https-novarahc-com-contact/ (phone, email, addresses, hours, socials).
  */
@@ -35,7 +35,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -80,15 +80,15 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
 $page = [
     'url'   => $site['url'] . 'contact/',
     'title' => 'Contact Novara Healthcare | MeRT & TMS in Sugar Land & Gambrills',
-    'desc'  => 'Contact Novara Healthcare for a free MeRT or TMS consultation. Call (713) 818-4809 or visit our clinics in Sugar Land, TX and Gambrills, MD. Mon–Fri, 9–5.',
+    'desc'  => 'Contact Novara Healthcare for a free MeRT or TMS consultation. Call (713) 818-4809 or visit our clinics in Sugar Land, TX and Gambrills, MD. Monâ€“Fri, 9â€“5.',
     'image' => $site['url'] . 'assets/img/about/sugarland-lounge.jpg',
 ];
 
@@ -98,8 +98,8 @@ $phoneIcon = '<svg class="h-4 w-4 text-teal-600" fill="none" stroke="currentColo
 $quick = [
     ['Call', $site['phone'], 'tel:' . $site['phone_raw'], 'New Patient Coordinator', '<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>'],
     ['Email', $site['email'], 'mailto:' . $site['email'], 'We reply within clinic hours', '<path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>'],
-    ['Hours', 'Mon–Fri, 9–5', null, 'Closed weekends', '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>'],
-    ['Clinics', 'Texas & Maryland', '#locations', 'Sugar Land · Gambrills', '<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>'],
+    ['Hours', 'Monâ€“Fri, 9â€“5', null, 'Closed weekends', '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>'],
+    ['Clinics', 'Texas & Maryland', '#locations', 'Sugar Land Â· Gambrills', '<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>'],
 ];
 
 $next = [
@@ -110,7 +110,7 @@ $next = [
 
 $locations = [
     [
-        'id' => 'tx', 'region' => 'Houston area · Texas', 'city' => 'Sugar Land, TX',
+        'id' => 'tx', 'region' => 'Houston area Â· Texas', 'city' => 'Sugar Land, TX',
         'addr' => '5501 Cabrera Dr Suite 503<br>Sugar Land, TX 77479',
         'img' => '/assets/img/about/sugarland-consult-800.jpg', 'w' => 675, 'h' => 900,
         'alt' => 'Consultation room at Novara Healthcare in Sugar Land, TX',
@@ -119,7 +119,7 @@ $locations = [
         'page' => '/locations/houston-sugar-land-tx/',
     ],
     [
-        'id' => 'md', 'region' => 'Washington DC Metro · Maryland', 'city' => 'Gambrills, MD',
+        'id' => 'md', 'region' => 'Washington DC Metro Â· Maryland', 'city' => 'Gambrills, MD',
         'addr' => '2401 Brandermill Suite 330<br>Gambrills, MD 21054',
         'img' => '/assets/img/about/maryland-reception.jpg', 'w' => 765, 'h' => 1020,
         'alt' => 'Reception desk at Novara Healthcare in Gambrills, MD',
@@ -155,11 +155,11 @@ $social = [
 ];
 
 $faqs = [
-    ['Is the consultation really free?', 'Yes. Your first consultation is free and there’s no obligation. It’s a chance to ask questions and find out whether MeRT or TMS may be a fit.'],
-    ['What are your office hours?', 'Both clinics are open Monday to Friday, 9:00am–5:00pm, and closed on Saturday and Sunday. Outside those hours, send the form and we’ll follow up as soon as possible.'],
+    ['Is the consultation really free?', 'Yes. Your first consultation is free and thereâ€™s no obligation. Itâ€™s a chance to ask questions and find out whether MeRT or TMS may be a fit.'],
+    ['What are your office hours?', 'Both clinics are open Monday to Friday, 9:00amâ€“5:00pm, and closed on Saturday and Sunday. Outside those hours, send the form and weâ€™ll follow up as soon as possible.'],
     ['Can my doctor refer me?', 'Yes. Physicians, therapists and other providers can use our online referral form and attach supporting documents.'],
     ['Do you take insurance?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
-    ['I’m traveling from out of town. Can you help?', 'Many families travel for treatment. See our guide to lodging and attractions in Sugar Land, or ask your coordinator for help planning your stay.'],
+    ['Iâ€™m traveling from out of town. Can you help?', 'Many families travel for treatment. See our guide to lodging and attractions in Sugar Land, or ask your coordinator for help planning your stay.'],
 ];
 
 /* ---------- Structured data ---------- */
@@ -191,7 +191,7 @@ $schema = [
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare — Washington DC Metro',
+                'name'  => 'Novara Healthcare â€” Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
                 'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
@@ -219,6 +219,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -370,7 +371,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -418,7 +419,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -509,11 +510,11 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                     Contact Novara Healthcare
                 </span>
                 <span class="hero-in mt-7 block text-balance font-display text-[3rem] font-normal leading-[1] tracking-[-0.03em] text-brand-950 [animation-delay:.1s] sm:text-7xl lg:text-[5.5rem]">
-                    Let’s talk about <em class="text-teal-600">what’s next.</em>
+                    Letâ€™s talk about <em class="text-teal-600">whatâ€™s next.</em>
                 </span>
             </h1>
             <div class="hero-in [animation-delay:.2s] lg:col-span-5 lg:pb-3">
-                <p class="text-lg leading-relaxed text-slate-600">Our New Patient Coordinator can answer your questions about MeRT and TMS and help you schedule a free consultation. Reaching out after hours? Send the form and we’ll follow up as soon as possible.</p>
+                <p class="text-lg leading-relaxed text-slate-600">Our New Patient Coordinator can answer your questions about MeRT and TMS and help you schedule a free consultation. Reaching out after hours? Send the form and weâ€™ll follow up as soon as possible.</p>
                 <div class="mt-7 flex flex-col gap-3 sm:flex-row">
                     <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-brand-700 py-2.5 pl-6 pr-2.5 font-extrabold text-white shadow-soft transition hover:bg-brand-800">
                         Request Free Consultation
@@ -548,9 +549,9 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
 $aeoSummary = [
     'eyebrow' => 'How to reach us',
     'title' => 'Scheduling a Free MeRT or TMS Consultation',
-    'summary' => 'Call (713) 818-4809 or submit the consultation form below to speak directly with Novara Healthcare’s New Patient Coordinator. No referral is required, and consultations are available for both Sugar Land, TX and Gambrills, MD Monday–Friday, 9 AM to 5 PM.',
+    'summary' => 'Call (713) 818-4809 or submit the consultation form below to speak directly with Novara Healthcareâ€™s New Patient Coordinator. No referral is required, and consultations are available for both Sugar Land, TX and Gambrills, MD Mondayâ€“Friday, 9 AM to 5 PM.',
     'facts' => [
-        ['Direct Phone', '(713) 818-4809 (Mon–Fri, 9:00 AM – 5:00 PM)'],
+        ['Direct Phone', '(713) 818-4809 (Monâ€“Fri, 9:00 AM â€“ 5:00 PM)'],
         ['Sugar Land Clinic', '5501 Cabrera Dr Suite 503, Sugar Land, TX 77479'],
         ['Gambrills Clinic', '2401 Brandermill Suite 330, Gambrills, MD 21054'],
         ['Response Time', 'Same or next business day; no commitment required'],
@@ -572,8 +573,8 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-300 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-teal-300"></span></span>
                     Free consultation
                 </p>
-                <h2 id="form-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-5xl">Send us a message, <em class="text-teal-300">we’ll call you back.</em></h2>
-                <p class="reveal mt-5 max-w-lg text-lg leading-relaxed text-brand-100/75">Tell us a little about what you or your loved one is going through. There’s no pressure and no commitment.</p>
+                <h2 id="form-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-5xl">Send us a message, <em class="text-teal-300">weâ€™ll call you back.</em></h2>
+                <p class="reveal mt-5 max-w-lg text-lg leading-relaxed text-brand-100/75">Tell us a little about what you or your loved one is going through. Thereâ€™s no pressure and no commitment.</p>
 
                 <h3 class="reveal mt-10 text-[11px] font-bold uppercase tracking-[0.24em] text-white/45">What happens next</h3>
                 <ol class="mt-5 space-y-5" data-stagger>
@@ -595,11 +596,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="overflow-hidden rounded-[2rem] bg-white text-slate-700 shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">Request your free consultation</p>
-                        <p class="mt-1 text-sm text-white/70">MeRT &amp; TMS · Sugar Land, TX · Gambrills, MD</p>
+                        <p class="mt-1 text-sm text-white/70">MeRT &amp; TMS Â· Sugar Land, TX Â· Gambrills, MD</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -638,7 +639,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- ===================== Locations ===================== -->
 <section id="locations" class="scroll-mt-24 bg-white py-20 lg:py-28" aria-labelledby="loc-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('Our clinics', 'Texas · Maryland'); ?>
+        <?php section_label('Our clinics', 'Texas Â· Maryland'); ?>
         <div class="mt-10 grid items-end gap-6 lg:grid-cols-12">
             <h2 id="loc-title" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl lg:col-span-7">Two locations, <em class="text-teal-600">one team.</em></h2>
             <p class="reveal text-lg leading-relaxed text-slate-600 lg:col-span-5">Visit us in Sugar Land, serving Houston and Fort Bend County, or in Gambrills, serving the Washington DC Metro and Annapolis area.</p>
@@ -656,10 +657,10 @@ include __DIR__ . '/partials/aeo-summary.php';
                         <address class="mt-4 not-italic leading-relaxed text-slate-600"><?= $loc['addr'] ?></address>
                         <dl class="mt-5 space-y-2 text-sm">
                             <div class="flex gap-3"><dt class="w-14 shrink-0 text-slate-400">Phone</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-semibold text-brand-800 hover:text-teal-600"><?= e($site['phone']) ?></a></dd></div>
-                            <div class="flex gap-3"><dt class="w-14 shrink-0 text-slate-400">Hours</dt><dd class="font-semibold text-brand-950">Mon–Fri, 9:00am–5:00pm</dd></div>
+                            <div class="flex gap-3"><dt class="w-14 shrink-0 text-slate-400">Hours</dt><dd class="font-semibold text-brand-950">Monâ€“Fri, 9:00amâ€“5:00pm</dd></div>
                         </dl>
                         <div class="mt-6 flex flex-wrap gap-2">
-                            <a href="<?= e($loc['dir']) ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-800">Get directions ↗</a>
+                            <a href="<?= e($loc['dir']) ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-800">Get directions â†—</a>
                             <a href="<?= e($loc['page']) ?>" class="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:ring-brand-700">Location details</a>
                         </div>
                     </div>
@@ -684,7 +685,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <?php section_label('Book online', 'Insurance & financing by clinic'); ?>
         <div class="mt-10 grid items-end gap-6 lg:grid-cols-12">
             <h2 id="book-title-sec" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl lg:col-span-7">Book a time that <em class="text-teal-600">works for you.</em></h2>
-            <p class="reveal text-lg leading-relaxed text-slate-600 lg:col-span-5">Choose your clinic and the treatment you’re interested in, and pick a time on our secure scheduling page. Here’s what each clinic accepts.</p>
+            <p class="reveal text-lg leading-relaxed text-slate-600 lg:col-span-5">Choose your clinic and the treatment youâ€™re interested in, and pick a time on our secure scheduling page. Hereâ€™s what each clinic accepts.</p>
         </div>
         <div class="mt-12 grid gap-6 lg:grid-cols-2" data-stagger>
             <?php foreach ($byLocation as [$state, $city, $page_, $book, $plans, $cc]): ?>
@@ -694,7 +695,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                         <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600"><?= e($state) ?></p>
                         <h3 class="mt-2 font-display text-3xl text-brand-950"><?= e($city) ?></h3>
                     </div>
-                    <a href="<?= e($page_) ?>" class="shrink-0 text-sm font-bold text-brand-700 hover:text-brand-900">Clinic details →</a>
+                    <a href="<?= e($page_) ?>" class="shrink-0 text-sm font-bold text-brand-700 hover:text-brand-900">Clinic details â†’</a>
                 </div>
                 <div class="mt-7 grid gap-3 sm:grid-cols-2">
                     <?php foreach ($book as $i => [$label, $url]): ?>
@@ -708,7 +709,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <ul class="mt-3 flex flex-wrap gap-2">
                     <?php foreach ($plans as $plan): ?><li class="rounded-full bg-teal-50 px-3.5 py-1.5 text-sm font-semibold text-teal-800"><?= e($plan) ?></li><?php endforeach; ?>
                 </ul>
-                <a href="<?= e($cc) ?>" target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-brand-700 hover:text-brand-900">Apply for CareCredit (<?= e($state) ?>) ↗</a>
+                <a href="<?= e($cc) ?>" target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-brand-700 hover:text-brand-900">Apply for CareCredit (<?= e($state) ?>) â†—</a>
             </article>
             <?php endforeach; ?>
         </div>
@@ -719,7 +720,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- ===================== Other ways ===================== -->
 <section class="bg-white py-20 lg:py-28" aria-labelledby="more-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('More ways to reach us', 'Providers · Patients'); ?>
+        <?php section_label('More ways to reach us', 'Providers Â· Patients'); ?>
         <h2 id="more-title" class="reveal mt-10 max-w-2xl text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl">Looking for <em class="text-teal-600">something else?</em></h2>
 
         <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-stagger>
@@ -758,7 +759,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="lg:col-span-4">
             <?php section_label('Before you call'); ?>
             <h2 id="faq-title" class="reveal mt-8 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950">Common <em class="text-teal-600">questions.</em></h2>
-            <p class="reveal mt-5 leading-relaxed text-slate-600">Can’t find your answer? Call <a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold text-brand-700 underline underline-offset-4"><?= e($site['phone']) ?></a> or email <a href="mailto:<?= e($site['email']) ?>" class="font-bold text-brand-700 underline underline-offset-4"><?= e($site['email']) ?></a>.</p>
+            <p class="reveal mt-5 leading-relaxed text-slate-600">Canâ€™t find your answer? Call <a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold text-brand-700 underline underline-offset-4"><?= e($site['phone']) ?></a> or email <a href="mailto:<?= e($site['email']) ?>" class="font-bold text-brand-700 underline underline-offset-4"><?= e($site['email']) ?></a>.</p>
         </div>
         <div class="divide-y divide-brand-900/10 border-y border-brand-900/10 lg:col-span-8">
             <?php foreach ($faqs as [$q, $a]): ?>

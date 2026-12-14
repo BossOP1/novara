@@ -88,8 +88,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -111,7 +111,7 @@ $localFaqs = [
     ],
     [
         'How far is Novara Healthcare from ' . $area['city'] . ' (' . $area['zip'] . ')?',
-        'Our ' . $hub['city'] . ' facility is approximately ' . $area['distance'] . ' from ' . $cityZip . ' — typically a ' . $area['drive_time'] . ' drive via ' . $area['corridors'] . '.',
+        'Our ' . $hub['city'] . ' facility is approximately ' . $area['distance'] . ' from ' . $cityZip . ' â€” typically a ' . $area['drive_time'] . ' drive via ' . $area['corridors'] . '.',
     ],
     [
         'What treatments can ' . $area['city'] . ' patients receive at the ' . $hub['city'] . ' clinic?',
@@ -206,6 +206,7 @@ $siblingAreas = array_slice(
 <head>
     <meta charset="UTF-8">
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -370,7 +371,7 @@ $siblingAreas = array_slice(
                     <a href="#directions" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-extrabold text-brand-950 ring-1 ring-brand-900/15 transition hover:bg-teal-50 hover:ring-teal-500">Driving Directions &rarr;</a>
                     <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center rounded-full bg-white px-5 py-3.5 text-sm font-bold text-brand-800 ring-1 ring-brand-900/10 transition hover:bg-brand-50">Call <?= e($site['phone']) ?></a>
                 </div>
-                <p class="mt-3 text-xs font-semibold text-slate-500">Note: Novara Healthcare is located in <?= e($hub['short']) ?>, not inside <?= e($area['zip']) ?> · Free parking on-site</p>
+                <p class="mt-3 text-xs font-semibold text-slate-500">Note: Novara Healthcare is located in <?= e($hub['short']) ?>, not inside <?= e($area['zip']) ?> Â· Free parking on-site</p>
             </div>
 
             <div class="lg:col-span-5">
@@ -386,15 +387,15 @@ $siblingAreas = array_slice(
 <?php
 $aeo = [
     'bg'       => 'bg-white',
-    'label'    => 'Quick Answer · Nearby Care',
+    'label'    => 'Quick Answer Â· Nearby Care',
     'right'    => 'Serves ' . $cityZip . ' from ' . $hub['zip'],
     'question' => 'Where can patients in ' . $cityZip . ' receive TMS or MeRT therapy?',
-    'answer'   => 'Patients living in ' . $area['city'] . ' (' . $area['zip'] . ') receive FDA-cleared rTMS and individualized qEEG-guided MeRT therapy at Novara Healthcare’s nearby ' . $hub['short'] . ' clinic at ' . $hub['full_addr'] . '—located ' . $area['distance'] . ' (' . $area['drive_time'] . ') away ' . strtolower($area['direction']) . '.',
+    'answer'   => 'Patients living in ' . $area['city'] . ' (' . $area['zip'] . ') receive FDA-cleared rTMS and individualized qEEG-guided MeRT therapy at Novara Healthcareâ€™s nearby ' . $hub['short'] . ' clinic at ' . $hub['full_addr'] . 'â€”located ' . $area['distance'] . ' (' . $area['drive_time'] . ') away ' . strtolower($area['direction']) . '.',
     'facts'    => [
         ['Nearest Clinic', $hub['full_addr']],
-        ['Distance & Drive', $area['distance'] . ' · ' . $area['drive_time']],
+        ['Distance & Drive', $area['distance'] . ' Â· ' . $area['drive_time']],
         ['Neighborhoods Served', $area['neighborhoods']],
-        ['Hours & Phone', $hub['hours'] . ' · ' . $hub['phone']],
+        ['Hours & Phone', $hub['hours'] . ' Â· ' . $hub['phone']],
     ],
     'cta'      => ['Request Free Consultation', '#consult'],
     'cta2'     => ['Get Google Maps Directions', $mapsDirectionsUrl],
@@ -520,7 +521,7 @@ include __DIR__ . '/aeo-summary.php';
 <?php
 $consultCfg = [
     'bg'      => 'bg-white',
-    'eyebrow' => 'Free consultation · ' . $hub['city'] . ' clinic',
+    'eyebrow' => 'Free consultation Â· ' . $hub['city'] . ' clinic',
     'title'   => 'Coming from <em class="text-teal-300">' . e($area['city']) . ' (' . e($area['zip']) . ')?</em>',
     'text'    => 'Schedule your free 15-minute phone or in-person consultation at our nearby ' . $hub['short'] . ' clinic (' . $area['distance'] . ' away). We verify insurance benefits upfront.',
 ];

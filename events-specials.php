@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare — Events & Specials (built to /events-specials/ by build.php)
+ * Novara Healthcare â€” Events & Specials (built to /events-specials/ by build.php)
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
  * Events from novarahc.com/events-specials/ and Novara's flyers. Events sort into upcoming/past by date at build time.
  */
@@ -35,7 +35,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -80,8 +80,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -94,23 +94,23 @@ $page = [
 $seoKeywords = 'Novara Healthcare events, MeRT autism webinar, Sugar Land TMS open house, Gambrills MD brain clinic specials, CareCredit TMS financing, free MeRT consultation';
 
 /* ---------- Events (from novarahc.com/events-specials/ and the event flyers) ----------
-   Add new events here; anything dated today or later shows under “Upcoming” with its registration link. */
+   Add new events here; anything dated today or later shows under â€œUpcomingâ€ with its registration link. */
 $events = [
     [
         'title' => 'Grand Open House: MeRT for Autism',
-        'start' => '2025-05-16T17:00', 'end' => '2025-05-16T19:00', 'time' => '5:00 – 7:00 PM',
+        'start' => '2025-05-16T17:00', 'end' => '2025-05-16T19:00', 'time' => '5:00 â€“ 7:00 PM',
         'where' => 'Novara Healthcare, 5501 Cabrera Dr #503, Sugar Land, TX 77479', 'place' => ['Novara Healthcare', '5501 Cabrera Dr Suite 503', 'Sugar Land', 'TX', '77479'],
         'type'  => 'Open house',
         'desc'  => 'Learn how MeRT (Magnetic e-Resonance Therapy) works for children on the autism spectrum.',
         'bullets' => ['Demonstration of MeRT therapy and EEG testing', 'Tour our clinic', 'Meet our team of experts', 'Refreshments provided', 'Autism-friendly sensory room for kids'],
-        'img'   => '/assets/img/events/open-houseA.jpg', 'alt' => 'Flyer for Novara Healthcare’s Grand Open House on MeRT for autism, May 16, 2025',
+        'img'   => '/assets/img/events/open-houseA.jpg', 'alt' => 'Flyer for Novara Healthcareâ€™s Grand Open House on MeRT for autism, May 16, 2025',
         'rsvp'  => 'https://docs.google.com/forms/d/e/1FAIpQLSfO1srblol4kR7r44pz5ykHvatHhGttcn2mHtq90AcgHtZLwg/viewform',
     ],
     [
         'title' => 'How do MeRT and ABA therapy work together?',
         'start' => '2025-05-19T12:00', 'end' => '2025-05-19T18:00', 'time' => '12:00 PM CT (midday) & 6:00 PM CT (evening)',
         'where' => 'Online webinar', 'place' => null,
-        'type'  => 'Webinar · with Pathways to Progress',
+        'type'  => 'Webinar Â· with Pathways to Progress',
         'desc'  => 'Two sessions in which Novara Healthcare and the Pathways to Progress team explore how MeRT and ABA therapy can work hand-in-hand to support neurodiverse individuals.',
         'bullets' => ['Stephanie Tu, Board Certified Behavior Analyst', 'Spree, Executive Director and PharmD', 'Misha, Chief Neuro Technician'],
         'img'   => '/assets/img/events/pathways.jpg', 'alt' => 'Flyer for the MeRT and ABA therapy webinar with Pathways to Progress, May 19, 2025',
@@ -118,12 +118,12 @@ $events = [
     ],
     [
         'title' => 'Free Movie & Open Play Day',
-        'start' => '2025-05-24T12:00', 'end' => '2025-05-24T15:00', 'time' => '12:00 – 3:00 PM',
-        'where' => 'We Rock The Spectrum Kid’s Gym, 4899 Highway 6, Suite 205B, Missouri City, TX 77459', 'place' => ['We Rock The Spectrum Kid’s Gym – Sugar Land', '4899 Highway 6, Suite 205B', 'Missouri City', 'TX', '77459'],
-        'type'  => 'Family event · with We Rock The Spectrum',
+        'start' => '2025-05-24T12:00', 'end' => '2025-05-24T15:00', 'time' => '12:00 â€“ 3:00 PM',
+        'where' => 'We Rock The Spectrum Kidâ€™s Gym, 4899 Highway 6, Suite 205B, Missouri City, TX 77459', 'place' => ['We Rock The Spectrum Kidâ€™s Gym â€“ Sugar Land', '4899 Highway 6, Suite 205B', 'Missouri City', 'TX', '77459'],
+        'type'  => 'Family event Â· with We Rock The Spectrum',
         'desc'  => 'A free movie and open play day for all kids, and a chance to learn how MeRT can help kids with autism.',
         'bullets' => [],
-        'img'   => '/assets/img/events/play-day.jpg', 'alt' => 'Flyer for the free movie and open play day at We Rock The Spectrum Kid’s Gym, May 24, 2025',
+        'img'   => '/assets/img/events/play-day.jpg', 'alt' => 'Flyer for the free movie and open play day at We Rock The Spectrum Kidâ€™s Gym, May 24, 2025',
         'rsvp'  => 'https://docs.google.com/forms/d/e/1FAIpQLSf5Fg9N9tVzMFuyyMSW1hI6jmVbcUi41uAEdiGFw5pThOqGkQ/viewform',
     ],
 ];
@@ -194,6 +194,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -345,7 +346,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -393,7 +394,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -518,7 +519,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <section id="upcoming" class="bg-white py-20 lg:py-24" aria-labelledby="up-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <?php section_label('Upcoming events', count($upcoming) ? count($upcoming) . ' scheduled' : 'Check back soon'); ?>
-        <h2 id="up-title" class="reveal mt-10 font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl">What’s <em class="text-teal-600">coming up.</em></h2>
+        <h2 id="up-title" class="reveal mt-10 font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl">Whatâ€™s <em class="text-teal-600">coming up.</em></h2>
 
         <?php if ($upcoming): ?>
         <div class="mt-12 space-y-8">
@@ -555,7 +556,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-7">
                 <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-teal-300 ring-1 ring-white/15"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg></span>
                 <p class="mt-6 font-display text-3xl sm:text-4xl">New events are on the way.</p>
-                <p class="mt-4 max-w-xl text-lg leading-relaxed text-brand-100/75">There are no events scheduled right now. We announce open houses, webinars and family days here and on our social channels, so follow along or ask our team what’s next.</p>
+                <p class="mt-4 max-w-xl text-lg leading-relaxed text-brand-100/75">There are no events scheduled right now. We announce open houses, webinars and family days here and on our social channels, so follow along or ask our team whatâ€™s next.</p>
             </div>
             <div class="flex flex-col gap-3 lg:col-span-5">
                 <a href="/contact/#consult" class="group inline-flex items-center justify-between gap-3 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">
@@ -564,7 +565,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 </a>
                 <div class="flex flex-wrap gap-2">
                     <?php foreach ([['Facebook', 'https://www.facebook.com/people/Novara-Health-Care-Brain-Treatment-Center/61570570193895/'], ['Instagram', 'https://www.instagram.com/novarahealthcare/'], ['YouTube', 'https://www.youtube.com/channel/UCRsvjw4q4qIRSTEjH_bNqHg']] as [$n, $h]): ?>
-                    <a href="<?= e($h) ?>" target="_blank" rel="noopener" class="inline-flex rounded-full px-4 py-2 text-sm font-bold ring-1 ring-white/25 transition hover:bg-white/10">Follow on <?= e($n) ?> ↗</a>
+                    <a href="<?= e($h) ?>" target="_blank" rel="noopener" class="inline-flex rounded-full px-4 py-2 text-sm font-bold ring-1 ring-white/25 transition hover:bg-white/10">Follow on <?= e($n) ?> â†—</a>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -602,7 +603,7 @@ include __DIR__ . '/partials/aeo-summary.php';
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <?php section_label('Past events', count($past) . ' events'); ?>
         <div class="mt-10 grid items-end gap-6 lg:grid-cols-12">
-            <h2 id="past-title" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl lg:col-span-7">Where we’ve <em class="text-teal-600">been.</em></h2>
+            <h2 id="past-title" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl lg:col-span-7">Where weâ€™ve <em class="text-teal-600">been.</em></h2>
             <p class="reveal text-lg leading-relaxed text-slate-600 lg:col-span-5">A look back at recent events with families and community partners in the Houston area.</p>
         </div>
         <ul class="mt-12 grid gap-6 md:grid-cols-3" data-stagger>
@@ -639,7 +640,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- Flyer lightbox -->
 <dialog id="flyer-dialog" class="m-auto max-h-[92vh] w-auto max-w-[92vw] bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Event flyer">
     <img id="flyer-img" src="" alt="" class="max-h-[88vh] w-auto rounded-2xl">
-    <button type="button" id="flyer-close" class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand-950/70 text-white ring-1 ring-white/25 hover:bg-brand-950" aria-label="Close flyer">✕</button>
+    <button type="button" id="flyer-close" class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand-950/70 text-white ring-1 ring-white/25 hover:bg-brand-950" aria-label="Close flyer">âœ•</button>
 </dialog>
 <?php endif; ?>
 

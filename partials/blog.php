@@ -31,7 +31,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -76,8 +76,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -192,6 +192,7 @@ $schema = novara_enrich_schema(['@context' => 'https://schema.org', '@graph' => 
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -350,7 +351,7 @@ $schema = novara_enrich_schema(['@context' => 'https://schema.org', '@graph' => 
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -398,7 +399,7 @@ $schema = novara_enrich_schema(['@context' => 'https://schema.org', '@graph' => 
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -581,7 +582,7 @@ if (!empty($post['aeo'])) {
                     Free Consultation
                 </p>
                 <h2 class="mt-4 font-display text-2xl font-normal leading-snug">Explore whether <em class="text-teal-300">TMS or MeRT</em> fits your care plan.</h2>
-                <p class="mt-3 text-sm leading-relaxed text-brand-100/80">Speak with Novara Healthcare’s New Patient Coordinator about FDA-cleared rTMS, individualized qEEG-guided MeRT, and insurance or CareCredit options.</p>
+                <p class="mt-3 text-sm leading-relaxed text-brand-100/80">Speak with Novara Healthcareâ€™s New Patient Coordinator about FDA-cleared rTMS, individualized qEEG-guided MeRT, and insurance or CareCredit options.</p>
                 <ul class="mt-5 space-y-2.5 text-xs font-semibold text-white/90">
                     <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-teal-300" aria-hidden="true"></span>Free 15-min phone or clinic consult</li>
                     <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-teal-300" aria-hidden="true"></span>Insurance benefits checked before starting</li>

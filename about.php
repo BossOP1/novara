@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare — About page (built to /about/ by build.php)
+ * Novara Healthcare â€” About page (built to /about/ by build.php)
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
  * Content follows novarahc.com/novarahc-com-about/; clinic photos are Novara's own, device photos are official neurocare images.
  */
@@ -18,7 +18,7 @@ $site = [
 $page = [
     'url'   => $site['url'] . 'about/',
     'title' => 'About Novara Healthcare | TMS & MeRT in Texas & Maryland',
-    'desc'  => 'Novara Healthcare was founded by the parents of a son with autism. Meet Medical Director Gabriel N. Agbanyim, MD, and read our founders’ story.',
+    'desc'  => 'Novara Healthcare was founded by the parents of a son with autism. Meet Medical Director Gabriel N. Agbanyim, MD, and read our foundersâ€™ story.',
     'image' => $site['url'] . 'assets/img/about/team-community.jpg',
 ];
 $seoKeywords = 'about Novara Healthcare, Sugar Land TX TMS clinic, Gambrills MD MeRT clinic, Dr Gabriel N Agbanyim MD, EEG guided TMS team, autism brain therapy founders, neurocare TMS provider';
@@ -43,7 +43,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -88,8 +88,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -120,7 +120,7 @@ $schema = [
             'address'   => ['@type' => 'PostalAddress', 'streetAddress' => '5501 Cabrera Dr Suite 503', 'addressLocality' => 'Sugar Land', 'addressRegion' => 'TX', 'postalCode' => '77479', 'addressCountry' => 'US'],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare — Washington DC Metro',
+                'name'  => 'Novara Healthcare â€” Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
@@ -142,6 +142,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -294,7 +295,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -342,7 +343,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -442,7 +443,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
             </h1>
             <div class="hero-in [animation-delay:.2s] lg:col-span-4 lg:pb-3">
                 <p class="text-lg leading-relaxed text-slate-600">
-                    Novara Healthcare was founded out of a pair of parents’ unwavering determination to help their son unlock his potential after being diagnosed with Autism spectrum disorder (ASD). Inspired by the life-changing progress their son experienced with MeRT therapy, the founders were driven to bring this innovative solution to other families facing similar challenges.
+                    Novara Healthcare was founded out of a pair of parentsâ€™ unwavering determination to help their son unlock his potential after being diagnosed with Autism spectrum disorder (ASD). Inspired by the life-changing progress their son experienced with MeRT therapy, the founders were driven to bring this innovative solution to other families facing similar challenges.
                 </p>
                 <div class="mt-6 flex flex-wrap gap-2.5">
                     <a href="#consult" class="inline-flex items-center justify-center rounded-full bg-brand-700 px-6 py-3 text-sm font-extrabold text-white shadow-soft transition hover:bg-brand-800">Book a Free Consultation</a>
@@ -482,7 +483,7 @@ $aeoSummary = [
         ['Medical Director', 'Gabriel N. Agbanyim, MD (Board-certified psychiatrist)'],
         ['Core Treatments', 'FDA-cleared rTMS & qEEG-guided MeRT'],
         ['Technology', 'neurocare Apollo TMS & quantitative EEG brain mapping'],
-        ['Care Locations', 'Sugar Land, TX & Gambrills, MD (Mon–Fri, 9–5)'],
+        ['Care Locations', 'Sugar Land, TX & Gambrills, MD (Monâ€“Fri, 9â€“5)'],
     ],
     'primaryCta' => ['#consult', 'Request Free Consultation'],
     'secondaryCta' => ['/tms-quiz/', 'Take the 2-Min Candidacy Quiz'],
@@ -521,7 +522,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-7 lg:col-start-6">
                 <div class="reveal space-y-6 text-lg leading-relaxed text-slate-600">
                     <p class="text-xl leading-snug text-brand-950 sm:text-2xl">As a board-certified physician who graduated from Wayne State University School of Medicine and completed his residency at Louisiana State University, Dr. Gabriel Agbanyim brings both professional excellence and deeply personal experience to his work at Novara Healthcare.</p>
-                    <p>After years of practicing medicine, it was Dr. Agbanyim’s own son who ultimately led him to MeRT (Magnetic e-Resonance Therapy). Diagnosed with autism at the age of two, his son made slow gains with conventional therapies. But when MeRT was introduced, everything changed: eye contact, speech, and emotional engagement began to emerge in ways Dr. Agbanyim had only hoped for. Inspired by the transformation he witnessed firsthand, he dove into the science and made it his mission to bring this innovative therapy to families who, like his, are searching for answers.</p>
+                    <p>After years of practicing medicine, it was Dr. Agbanyimâ€™s own son who ultimately led him to MeRT (Magnetic e-Resonance Therapy). Diagnosed with autism at the age of two, his son made slow gains with conventional therapies. But when MeRT was introduced, everything changed: eye contact, speech, and emotional engagement began to emerge in ways Dr. Agbanyim had only hoped for. Inspired by the transformation he witnessed firsthand, he dove into the science and made it his mission to bring this innovative therapy to families who, like his, are searching for answers.</p>
                     <p>At Novara Healthcare, Dr. Agbanyim and his team offer MeRT therapy for children and adults navigating a wide range of neurological and developmental conditions, including autism, ADHD, anxiety, depression, PTSD, OCD, traumatic brain injury, and more. The clinic also supports patients seeking brain optimization for improved focus, mood, and performance.</p>
                     <p>What sets Dr. Agbanyim apart is not only his clinical knowledge, but his compassionate, holistic approach. He believes every child is unique, and that therapy should never erase their individuality, but rather empower their independence. As a parent and a physician, he serves as a co-pilot for families: adjusting care plans based on results, listening closely to caregivers, and celebrating each subtle but meaningful milestone along the way.</p>
                 </div>
@@ -529,7 +530,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <!-- Pull quote -->
                 <figure class="reveal relative mt-14 pl-2 sm:pl-0">
                     <svg class="absolute -left-2 -top-8 h-20 w-20 text-teal-200 sm:-left-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.3 4.5 10 4.5 13.4c0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.3-3.3-3.1-3.3-.3 0-.7 0-.9.1.5-1.7 2-3.3 3.8-4.2L9.6 6zm9 0c-3.1 1.3-5.1 4-5.1 7.4 0 2.6 1.6 4.6 3.9 4.6 2 0 3.5-1.5 3.5-3.4 0-1.9-1.3-3.3-3.1-3.3-.3 0-.7 0-.9.1.5-1.7 2-3.3 3.8-4.2L18.6 6z"/></svg>
-                    <blockquote class="relative font-display text-2xl leading-[1.35] text-brand-950 sm:text-[2rem]">Watching a nonverbal child speak their parent’s name for the first time — those are the moments that remind me why I do this work. It’s about more than improvement. <em class="text-teal-600">It’s about hope.</em></blockquote>
+                    <blockquote class="relative font-display text-2xl leading-[1.35] text-brand-950 sm:text-[2rem]">Watching a nonverbal child speak their parentâ€™s name for the first time â€” those are the moments that remind me why I do this work. Itâ€™s about more than improvement. <em class="text-teal-600">Itâ€™s about hope.</em></blockquote>
                     <figcaption class="relative mt-5 flex items-center gap-3 text-sm text-slate-500"><span class="h-px w-8 bg-teal-400" aria-hidden="true"></span>Dr. Gabriel N. Agbanyim, MD</figcaption>
                 </figure>
             </div>
@@ -542,7 +543,7 @@ include __DIR__ . '/partials/aeo-summary.php';
     <div class="pointer-events-none absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-teal-500/10 blur-3xl" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -right-40 bottom-0 h-[420px] w-[420px] rounded-full bg-brand-600/20 blur-3xl" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('Our Story', 'In the founder’s words', true); ?>
+        <?php section_label('Our Story', 'In the founderâ€™s words', true); ?>
 
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-4">
@@ -550,9 +551,9 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <h2 id="story-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] sm:text-6xl">
                         Guiding those in <em class="text-teal-300">the dark.</em>
                     </h2>
-                    <p class="reveal mt-6 text-lg leading-relaxed text-brand-100/75">Novara Healthcare is committed to delivering personalized care to individuals with autism and depression, offering hope and healing through compassionate services and groundbreaking therapies designed to unlock each patient’s full potential.</p>
-                    <p class="reveal mt-10 font-display text-5xl leading-tight text-teal-200 sm:text-6xl">“Mommy, are you ok?”</p>
-                    <p class="reveal mt-3 text-sm text-white/50">Her son’s first full-sentence question, during his second round of MeRT.</p>
+                    <p class="reveal mt-6 text-lg leading-relaxed text-brand-100/75">Novara Healthcare is committed to delivering personalized care to individuals with autism and depression, offering hope and healing through compassionate services and groundbreaking therapies designed to unlock each patientâ€™s full potential.</p>
+                    <p class="reveal mt-10 font-display text-5xl leading-tight text-teal-200 sm:text-6xl">â€œMommy, are you ok?â€</p>
+                    <p class="reveal mt-3 text-sm text-white/50">Her sonâ€™s first full-sentence question, during his second round of MeRT.</p>
                 </div>
             </div>
 
@@ -564,7 +565,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 
                 <details class="group mt-8">
                     <summary class="inline-flex cursor-pointer list-none items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-brand-950 transition hover:bg-teal-100 group-open:hidden">
-                        Read the founder’s full story
+                        Read the founderâ€™s full story
                         <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700 text-white"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
                     </summary>
 
@@ -573,7 +574,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                         <p>It was terrifying. Watching your child lose skills they once had, struggle to eat, and fall behind is a kind of fear that only a parent can truly understand. The uncertainty, fearing for the future, the grief, the overwhelming need to find answers: it overwhelmed me.</p>
                         <p>At age two, he was diagnosed with autism. He had difficulty following directions, would become frustrated easily, and his main form of communication was crying and tantrums. He was hyperactive, unable to focus on tasks or engage in educational activities. Every day felt like we were grasping at solutions, hoping something would help.</p>
                         <p>I threw myself into research, determined to find ways to support him. I enrolled him in ABA therapy and feeding therapy, adjusted his diet as best I could, and tried supplements. I was willing to do anything that could help him gain back what he had lost and gain independence.</p>
-                        <p>That’s when my mother introduced me to Magnetic e-Resonance Therapy (MeRT).</p>
+                        <p>Thatâ€™s when my mother introduced me to Magnetic e-Resonance Therapy (MeRT).</p>
                         <p>At first, I was skeptical. I read everything I could about it: its safety, its risks, and the science behind it. I knew there were no guarantees, but I also knew that if there was even a chance it could help my son, I had to try it.</p>
 
                         <h3 class="!mt-14 font-display text-3xl font-normal text-white">A Glimmer of Hope</h3>
@@ -581,23 +582,23 @@ include __DIR__ . '/partials/aeo-summary.php';
                         <p>By the end of six weeks, his improvements became undeniable. He was more aware of his surroundings, understood where we lived in relation to places we frequented, and instead of immediately melting down in frustration, he started using more words.</p>
                         <p>Then, in the midst of a second round of MeRT a year later, something even bigger happened.</p>
                         <p>He asked me a full-sentence question.</p>
-                        <p class="!my-10 border-l-2 border-teal-300 pl-6 font-display text-4xl leading-tight text-white sm:text-5xl">“Mommy, are you ok?”</p>
-                        <p>I was initially skeptical; I wasn’t sure if he knew what he was saying. So, I responded, “yes, I’m ok are you ok?” And he responded “yes”. I was flooded with emotions and started to cry, it was my first conversation with my son! I was elated to hear him talk and actually know and understand what he was saying.</p>
+                        <p class="!my-10 border-l-2 border-teal-300 pl-6 font-display text-4xl leading-tight text-white sm:text-5xl">â€œMommy, are you ok?â€</p>
+                        <p>I was initially skeptical; I wasnâ€™t sure if he knew what he was saying. So, I responded, â€œyes, Iâ€™m ok are you ok?â€ And he responded â€œyesâ€. I was flooded with emotions and started to cry, it was my first conversation with my son! I was elated to hear him talk and actually know and understand what he was saying.</p>
                         <p>I had spent so long wishing I could have a conversation with my son. And now, here he was, talking to me. His speech therapist, ABA team, and our family members were shocked at his rapid progress. His therapy became more effective, amplifying the skills he was learning for months afterward.</p>
                         <p>By his third round of MeRT, he was verbal. Not just saying words, having full conversations. He asks questions, expresses emotions, and advocates for himself. He qualified for special support in a general education classroom and started making friends.</p>
                         <p>For the first time since his regression, I had hope again.</p>
 
                         <h3 class="!mt-14 font-display text-3xl font-normal text-white">The Birth of Novara Healthcare</h3>
-                        <p>MeRT has been instrumental in my son’s journey. His recovery isn’t over (autism is a lifelong experience), but this therapy has helped him build independence, confidence, and communication skills that once felt out of reach.</p>
-                        <p>As I learned more about MeRT, I discovered that it is an individualized, targeted form of Transcranial Magnetic Stimulation (TMS). While TMS has long been used to treat depression and neurological conditions, MeRT tailors treatment to each patient’s unique brainwave activity, making it a powerful tool for autism, PTSD, anxiety, cognitive impairment, and more.</p>
+                        <p>MeRT has been instrumental in my sonâ€™s journey. His recovery isnâ€™t over (autism is a lifelong experience), but this therapy has helped him build independence, confidence, and communication skills that once felt out of reach.</p>
+                        <p>As I learned more about MeRT, I discovered that it is an individualized, targeted form of Transcranial Magnetic Stimulation (TMS). While TMS has long been used to treat depression and neurological conditions, MeRT tailors treatment to each patientâ€™s unique brainwave activity, making it a powerful tool for autism, PTSD, anxiety, cognitive impairment, and more.</p>
                         <p>I realized this therapy could help not just children like my son, but also adults struggling with depression, PTSD, and neurological challenges.</p>
-                        <p>That’s why my husband, a physician, and I founded Novara Healthcare, to bring this life-changing therapy to other families. Our services include:</p>
+                        <p>Thatâ€™s why my husband, a physician, and I founded Novara Healthcare, to bring this life-changing therapy to other families. Our services include:</p>
                         <ul class="space-y-3 pl-5 marker:text-teal-300 [list-style:disc]">
                             <li><strong class="font-semibold text-white">MeRT &amp; TMS Therapy:</strong> non-invasive treatments for autism, depression, PTSD, anxiety, cognitive impairment, and more.</li>
                             <li><strong class="font-semibold text-white">Private-Pay Primary Care:</strong> a thorough, patient-focused approach to optimizing long-term health, offering comprehensive care without rushed appointments.</li>
                         </ul>
                         <p>At Novara Healthcare in Riverstone, Sugar Land, we offer more than just treatments: we offer hope. Hope for progress, hope for connection, and hope for a better future.</p>
-                        <p>If you are searching for answers, if you’re where I once was (afraid, overwhelmed, determined to help your child, loved one, or yourself), I invite you to book a free consultation to see if MeRT/TMS therapy could be part of your healing journey.</p>
+                        <p>If you are searching for answers, if youâ€™re where I once was (afraid, overwhelmed, determined to help your child, loved one, or yourself), I invite you to book a free consultation to see if MeRT/TMS therapy could be part of your healing journey.</p>
                         <p class="font-display text-2xl text-teal-200">Novara Healthcare believes in Empowering Minds, Reshaping Lives.</p>
                     </div>
                 </details>
@@ -614,14 +615,14 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- ===================== Our clinic ===================== -->
 <section id="clinic" class="bg-white py-20 lg:py-28" aria-labelledby="clinic-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('Our Clinic', 'Sugar Land, TX · Gambrills, MD'); ?>
+        <?php section_label('Our Clinic', 'Sugar Land, TX Â· Gambrills, MD'); ?>
 
         <div class="mt-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-5">
                 <h2 id="clinic-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">
                     Reaching as many minds as <em class="text-brand-600">possible.</em>
                 </h2>
-                <p class="reveal mt-6 max-w-md text-lg leading-relaxed text-slate-600">Our clinic is designed to be both convenient and welcoming, featuring ample parking and a sensory-friendly space tailored to the needs of our patients. Whether you’re local or traveling from neighboring communities, we’re here to support your journey to wellness.</p>
+                <p class="reveal mt-6 max-w-md text-lg leading-relaxed text-slate-600">Our clinic is designed to be both convenient and welcoming, featuring ample parking and a sensory-friendly space tailored to the needs of our patients. Whether youâ€™re local or traveling from neighboring communities, weâ€™re here to support your journey to wellness.</p>
                 <a href="/research/" class="reveal mt-8 inline-flex font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">View our Research studies</a>
             </div>
 
@@ -649,15 +650,15 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- ===================== Therapies + care ===================== -->
 <section id="care" class="bg-sand-50 py-20 lg:py-28" aria-label="Our therapies and our team">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('How We Care', 'Therapies · Team'); ?>
+        <?php section_label('How We Care', 'Therapies Â· Team'); ?>
 
         <div class="mt-14 space-y-20 lg:space-y-28">
         <?php foreach ([
             [
                 'label' => 'Our Therapies', 'title' => 'Exceptional therapies for <em class="text-brand-600">better futures.</em>',
-                'text'  => 'At Novara Healthcare, we specialize in advanced therapies such as Magnetic eResonance Therapy (MeRT) and Transcranial Magnetic Stimulation (TMS). These innovative treatments are designed to improve brain function and mental well-being by targeting specific neurological pathways. MeRT and TMS are personalized to each patient’s needs, helping to enhance communication, focus, and emotional resilience while promoting lasting progress in mental development.',
+                'text'  => 'At Novara Healthcare, we specialize in advanced therapies such as Magnetic eResonance Therapy (MeRT) and Transcranial Magnetic Stimulation (TMS). These innovative treatments are designed to improve brain function and mental well-being by targeting specific neurological pathways. MeRT and TMS are personalized to each patientâ€™s needs, helping to enhance communication, focus, and emotional resilience while promoting lasting progress in mental development.',
                 'cta'   => ['Call us now', 'tel:' . $site['phone_raw']],
-                'chip'  => 'MeRT · TMS',
+                'chip'  => 'MeRT Â· TMS',
                 'img'   => '/assets/img/apollo/apollo-clinician-session', 'w' => 1600, 'h' => 1067, 'pos' => '70% center',
                 'alt'   => 'Clinician adjusting the coil for a patient seated beside the Apollo TMS therapy system',
             ],
@@ -700,7 +701,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- ===================== Apollo technology ===================== -->
 <section id="technology" class="bg-white py-20 lg:py-28" aria-labelledby="tech-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('Our Technology', 'Apollo TMS · neurocare, Germany'); ?>
+        <?php section_label('Our Technology', 'Apollo TMS Â· neurocare, Germany'); ?>
 
         <div class="mt-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-5">
@@ -708,7 +709,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     Advanced TMS technology for <em class="text-brand-600">superior care.</em>
                 </h2>
                 <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">At Novara Healthcare, we use the latest Apollo TMS machines, engineered in Germany by neurocare, to provide state-of-the-art Transcranial Magnetic Stimulation (TMS) therapy. These cutting-edge devices deliver precise, personalized brain stimulation, enhancing treatment effectiveness for depression and other neurological conditions.</p>
-                <p class="reveal mt-5 leading-relaxed text-slate-600">We use Neurocare’s patented Apollo TMS therapy system to deliver precise, non-invasive brain stimulation: a non-pharmacological approach to treating Depression, Autism spectrum disorder, and other mental health conditions.</p>
+                <p class="reveal mt-5 leading-relaxed text-slate-600">We use Neurocareâ€™s patented Apollo TMS therapy system to deliver precise, non-invasive brain stimulation: a non-pharmacological approach to treating Depression, Autism spectrum disorder, and other mental health conditions.</p>
                 <a href="/#contact" class="reveal group mt-8 inline-flex items-center gap-3 rounded-full bg-brand-700 py-2 pl-6 pr-2 font-bold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-800">
                     Schedule a consultation now
                     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><?= $arrow ?></span>

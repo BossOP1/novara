@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare — Autism Therapy service page (built to /healthcare-services/autism-therapy/ by build.php)
+ * Novara Healthcare â€” Autism Therapy service page (built to /healthcare-services/autism-therapy/ by build.php)
  * SEO + conversion: text-on-image hero, reported outcomes, family videos, works-with-other-therapies, steps, research, FAQ, form.
  * CLINICAL REVIEW: MeRT is off-label for autism and not a cure; outcome and insurance wording comes from novarahc.com and must
  * be signed off by Novara's clinical team before publishing. Stock photos: see assets/img/autism/SOURCES.md.
@@ -44,7 +44,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -89,8 +89,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -105,23 +105,23 @@ $outcomes = [
 $faqs = [
     ['Is MeRT FDA-cleared for autism?', 'No. TMS devices are FDA-cleared for conditions like Major Depressive Disorder and OCD, and are used off-label for autism spectrum disorder. MeRT is not a cure, and results vary, though many families report meaningful improvements.'],
     ['Who can MeRT help?', 'MeRT may be considered for children, teens and adults on the spectrum, whether high- or low-functioning. Candidacy is determined with a painless qEEG brain map, an EKG and a consultation with our clinician. Certain implants or metal in the skull may affect eligibility.'],
-    ['How long does treatment take?', 'For autism, treatment typically spans six to eight weeks, with brief sessions of 30–45 minutes held Monday through Friday. Many families notice changes within the first few weeks, such as better communication, focus and social engagement.'],
+    ['How long does treatment take?', 'For autism, treatment typically spans six to eight weeks, with brief sessions of 30â€“45 minutes held Monday through Friday. Many families notice changes within the first few weeks, such as better communication, focus and social engagement.'],
     ['Will my child be comfortable?', 'Sessions are non-invasive and typically well-tolerated; most people describe a gentle tapping near the scalp. Our sensory-friendly clinic is designed for children and families, and no sedation or recovery time is needed.'],
-    ['Can MeRT be combined with ABA, speech or OT?', 'Yes. MeRT is designed to work in harmony with ABA therapy, speech and language support, and occupational and physical therapy, by strengthening the brain’s ability to respond and adapt. It doesn’t replace existing care.'],
+    ['Can MeRT be combined with ABA, speech or OT?', 'Yes. MeRT is designed to work in harmony with ABA therapy, speech and language support, and occupational and physical therapy, by strengthening the brainâ€™s ability to respond and adapt. It doesnâ€™t replace existing care.'],
     ['Is it covered by insurance?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
 ];
 
 $studies = [
     ['2024', 'Heliyon', 'A systematic review of TMS treatment for autism spectrum disorder', 'After TMS intervention, discernible enhancements across a spectrum of scales are evident in stereotyped behavior, repetitive behavior, and verbal social domains.', 'https://www.cell.com/heliyon/fulltext/S2405-8440(24)08282-3'],
     ['2023', 'PubMed', 'rTMS modulates long-range functional connectivity in autism spectrum disorder', 'High-frequency rTMS over the parietal lobe is potentially an effective strategy to improve core symptoms by enhancing long-range connectivity reorganization in ASD.', 'https://pubmed.ncbi.nlm.nih.gov/36841084/'],
-    ['2022', 'Ezedinma et al.', 'Individual alpha frequency guided rTMS in children with ASD: a retrospective chart review', 'Evidence on the efficacy and safety of α-rTMS in improving ASD symptoms, quality of life, and comorbid sleep troubles in children. However, these findings should be interpreted as preliminary.', 'https://pubmed.ncbi.nlm.nih.gov/36367616/'],
+    ['2022', 'Ezedinma et al.', 'Individual alpha frequency guided rTMS in children with ASD: a retrospective chart review', 'Evidence on the efficacy and safety of Î±-rTMS in improving ASD symptoms, quality of life, and comorbid sleep troubles in children. However, these findings should be interpreted as preliminary.', 'https://pubmed.ncbi.nlm.nih.gov/36367616/'],
     ['2022', 'Pilot study', 'Impact of rTMS on the directed connectivity of autism EEG signals', 'rTMS provides changes in connectivity and behavior, suggesting its potential use as a viable treatment option for ASD individuals.', 'https://pubmed.ncbi.nlm.nih.gov/36282407/'],
     ['2020', 'PMC', 'TMS in autism spectrum disorders: neuropathological underpinnings and clinical correlations', 'Recent reviews of the literature suggest that TMS is safe and effective when used in ASD.', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7477302/'],
     ['2015', 'PubMed', 'Autism spectrum disorders: linking neuropathological findings to treatment with TMS', 'Several rTMS trials in ASD have shown marked improvements in motor symptomatology, attention and perceptual binding.', 'https://pubmed.ncbi.nlm.nih.gov/25626149/'],
 ];
 
 $videos = [
-    ['gD366Dvx3Pw', '/assets/img/mert/yt-gD366Dvx3Pw.jpg', 'Novara family', 'A family shares their son’s MeRT journey'],
+    ['gD366Dvx3Pw', '/assets/img/mert/yt-gD366Dvx3Pw.jpg', 'Novara family', 'A family shares their sonâ€™s MeRT journey'],
     ['C3M6DxKeY08', '/assets/img/mert/yt-C3M6DxKeY08.jpg', 'Novara family', 'A father on his experience with our team'],
     ['QPL1yE9THvo', '/assets/img/videos/short-QPL1yE9THvo.jpg', 'Novara explains', 'How MeRT therapy helps children with autism'],
     ['p8VofvI4Huw', '/assets/img/mert/yt-p8VofvI4Huw.jpg', 'Novara explains', 'Can MeRT help autism?'],
@@ -162,7 +162,7 @@ $schema = [
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare — Washington DC Metro',
+                'name'  => 'Novara Healthcare â€” Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
@@ -197,6 +197,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -350,7 +351,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -398,7 +399,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -500,7 +501,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
         <div class="flex flex-1 flex-col items-center justify-center py-14">
             <p class="hero-in inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-teal-200 ring-1 ring-white/20 backdrop-blur [animation-delay:.05s]">
                 <span class="h-1.5 w-1.5 rounded-full bg-teal-300" aria-hidden="true"></span>
-                Non-invasive · Drug-free · Gentle
+                Non-invasive Â· Drug-free Â· Gentle
             </p>
             <h1 id="aut-title" class="hero-in mx-auto mt-7 max-w-5xl text-balance font-display text-[2.7rem] font-normal leading-[1.02] tracking-[-0.03em] [text-shadow:0_2px_30px_rgba(6,26,53,.5)] [animation-delay:.1s] sm:text-6xl lg:text-[5.2rem]">
                 Autism therapy with MeRT in Sugar Land, TX &amp; <em class="text-teal-200">Gambrills, MD</em>
@@ -519,11 +520,11 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                     Watch Family Stories
                 </a>
             </div>
-            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Ages 3+ &amp; Adults · Sensory-friendly clinics · Works alongside ABA &amp; Speech</p>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Ages 3+ &amp; Adults Â· Sensory-friendly clinics Â· Works alongside ABA &amp; Speech</p>
 
             <p class="hero-in mt-8 flex items-center gap-2 text-sm font-semibold text-white/85 [animation-delay:.4s]">
                 <svg class="h-5 w-5 text-teal-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="12" rx="2"/><path stroke-linecap="round" d="M8 21h8M12 17v4"/></svg>
-                MeRT for autism featured on “The Doctors”
+                MeRT for autism featured on â€œThe Doctorsâ€
             </p>
         </div>
 
@@ -531,8 +532,8 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
             <?php foreach ([
                 ['All ages', 'children, teens and adults'],
                 ['EEG-guided', 'tailored to each brain'],
-                ['30–45 min', 'sessions, Monday to Friday'],
-                ['6–8 weeks', 'typical course of treatment'],
+                ['30â€“45 min', 'sessions, Monday to Friday'],
+                ['6â€“8 weeks', 'typical course of treatment'],
             ] as $i => [$big, $small]): ?>
             <div class="px-5 py-5 sm:px-7 <?= $i % 2 ? 'border-l border-white/15' : '' ?> <?= $i >= 2 ? 'border-t border-white/15 lg:border-t-0' : '' ?> <?= $i === 2 ? 'lg:border-l' : '' ?>">
                 <dt class="font-display text-xl sm:text-2xl"><?= e($big) ?></dt>
@@ -546,13 +547,13 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <?php
 $aeo = [
     'bg'       => 'bg-sand-50',
-    'label'    => 'Quick Answer · Autism & MeRT',
-    'right'    => 'Ages 3+ · Sensory-Friendly Clinics',
+    'label'    => 'Quick Answer Â· Autism & MeRT',
+    'right'    => 'Ages 3+ Â· Sensory-Friendly Clinics',
     'question' => 'How does MeRT autism therapy work for children, teens, and adults?',
-    'answer'   => '<strong class="font-semibold text-brand-950">Magnetic eResonance Therapy (MeRT)</strong> uses a painless qEEG brain map and EKG to tailor gentle magnetic pulses to each person’s unique brainwave rhythm. Offered off-label for ages 3+ in our sensory-friendly Sugar Land, TX and Gambrills, MD clinics, it requires no sedation and complements ABA, speech, and OT.',
+    'answer'   => '<strong class="font-semibold text-brand-950">Magnetic eResonance Therapy (MeRT)</strong> uses a painless qEEG brain map and EKG to tailor gentle magnetic pulses to each personâ€™s unique brainwave rhythm. Offered off-label for ages 3+ in our sensory-friendly Sugar Land, TX and Gambrills, MD clinics, it requires no sedation and complements ABA, speech, and OT.',
     'facts'    => [
         ['Ages Served', 'Children 3+, teens & adults'],
-        ['Session Format', '30–45 min Mon–Fri, typically 6–8 weeks'],
+        ['Session Format', '30â€“45 min Monâ€“Fri, typically 6â€“8 weeks'],
         ['Complements Care', 'Pairs with ABA, speech, OT & PT'],
         ['FDA Clarity', 'Off-label for ASD; not a cure; results vary'],
     ],
@@ -587,9 +588,9 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <p>Each plan is built from detailed brain scans and advanced diagnostics, so whether a child is high- or low-functioning, stimulation is delivered to the right areas at the right frequency.</p>
                 </div>
                 <div class="reveal mt-8 rounded-[1.75rem] bg-teal-50 p-6 ring-1 ring-teal-200/60">
-                    <p class="font-display text-xl text-brand-950">Let’s talk about MeRT and autism.</p>
+                    <p class="font-display text-xl text-brand-950">Letâ€™s talk about MeRT and autism.</p>
                     <p class="mt-2 text-slate-600">No pressure, no obligation. Just an informal conversation about our process and what we can offer your family.</p>
-                    <a href="tel:<?= e($site['phone_raw']) ?>" class="mt-4 inline-flex items-center gap-2 font-bold text-brand-700 hover:text-brand-900">Call <?= e($site['phone']) ?> <span aria-hidden="true">→</span></a>
+                    <a href="tel:<?= e($site['phone_raw']) ?>" class="mt-4 inline-flex items-center gap-2 font-bold text-brand-700 hover:text-brand-900">Call <?= e($site['phone']) ?> <span aria-hidden="true">â†’</span></a>
                 </div>
             </div>
         </div>
@@ -606,7 +607,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-5">
                 <h2 id="outcomes-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] sm:text-6xl">Changes families <em class="text-teal-300">notice.</em></h2>
                 <figure class="reveal mt-10 border-l-2 border-teal-300 pl-6">
-                    <blockquote class="font-display text-2xl leading-[1.4]">“The first change we saw with our daughter was that she started to make eye contact… she stopped stimming… she started to socialize and play with other children!”</blockquote>
+                    <blockquote class="font-display text-2xl leading-[1.4]">â€œThe first change we saw with our daughter was that she started to make eye contactâ€¦ she stopped stimmingâ€¦ she started to socialize and play with other children!â€</blockquote>
                     <figcaption class="mt-4 text-sm text-white/55">Parent of a child treated with MeRT</figcaption>
                 </figure>
             </div>
@@ -675,12 +676,12 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-16 grid gap-10 border-t border-brand-900/10 pt-12 lg:grid-cols-2 lg:gap-16">
             <figure class="reveal">
                 <?= $stars ?>
-                <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">“My daughter looks me in the eye and pats my shoulders… and she hugs me. I’ll never forget that sensation, the first connection with my daughter after four and a half years… She started sleeping through the night. She started following instructions… We could finally, finally be a family.”</blockquote>
+                <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">â€œMy daughter looks me in the eye and pats my shouldersâ€¦ and she hugs me. Iâ€™ll never forget that sensation, the first connection with my daughter after four and a half yearsâ€¦ She started sleeping through the night. She started following instructionsâ€¦ We could finally, finally be a family.â€</blockquote>
                 <figcaption class="mt-4 text-sm text-slate-500">Mother of a daughter treated with MeRT</figcaption>
             </figure>
             <figure class="reveal">
                 <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600">As told to Autism Parenting Magazine</p>
-                <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">“I remember he said a seven-word sentence basically to the effect of ‘I want you two to stop fighting.’ … And he looks out the window and says, ‘Goodbye California, see you soon.’ This was a nonverbal kid, 30 days later.”</blockquote>
+                <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">â€œI remember he said a seven-word sentence basically to the effect of â€˜I want you two to stop fighting.â€™ â€¦ And he looks out the window and says, â€˜Goodbye California, see you soon.â€™ This was a nonverbal kid, 30 days later.â€</blockquote>
                 <figcaption class="mt-4 text-sm text-slate-500">Frank, father of Frankie, now 11, verbal and attending public school</figcaption>
             </figure>
         </div>
@@ -689,13 +690,13 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-4">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">For autism parents</p>
                 <h3 class="reveal mt-4 text-balance font-display text-3xl font-normal leading-[1.1] text-brand-950 sm:text-4xl">We see you. <em class="text-brand-600">We get it.</em></h3>
-                <p class="reveal mt-4 leading-relaxed text-slate-600">The meltdowns, the “not tired” nap fights, the everyday moments. A few honest, lighthearted moments from our community.</p>
-                <a href="https://www.youtube.com/@NovaraHealthcare/shorts" target="_blank" rel="noopener" class="reveal mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-700 hover:text-brand-900">More on our YouTube <span aria-hidden="true">↗</span></a>
+                <p class="reveal mt-4 leading-relaxed text-slate-600">The meltdowns, the â€œnot tiredâ€ nap fights, the everyday moments. A few honest, lighthearted moments from our community.</p>
+                <a href="https://www.youtube.com/@NovaraHealthcare/shorts" target="_blank" rel="noopener" class="reveal mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-700 hover:text-brand-900">More on our YouTube <span aria-hidden="true">â†—</span></a>
             </div>
             <ul class="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6 lg:col-start-7" data-stagger>
                 <?php foreach ([
-                    ['RQQS7_j9nzI', 'When the blue cup isn’t blue enough'],
-                    ['7fvjOsADFRg', 'When they swear they’re not tired'],
+                    ['RQQS7_j9nzI', 'When the blue cup isnâ€™t blue enough'],
+                    ['7fvjOsADFRg', 'When they swear theyâ€™re not tired'],
                 ] as [$id, $t]): ?>
                 <li class="reveal">
                     <button type="button" data-yt-open="<?= e($id) ?>" data-vertical data-title="<?= e($t) ?>" class="group relative block aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] bg-brand-950 text-left shadow-soft" aria-label="Play video: <?= e($t) ?>">
@@ -708,14 +709,14 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <?php endforeach; ?>
             </ul>
         </div>
-        <p class="reveal mt-8 text-xs leading-relaxed text-slate-500">Individual experiences, not all from Novara patients. Results vary, and MeRT doesn’t work for everyone.</p>
+        <p class="reveal mt-8 text-xs leading-relaxed text-slate-500">Individual experiences, not all from Novara patients. Results vary, and MeRT doesnâ€™t work for everyone.</p>
     </div>
 </section>
 
 <!-- Video lightbox -->
 <dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Video">
     <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
-    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">âœ•</button>
 </dialog>
 
 <!-- ===================== Works with other therapies ===================== -->
@@ -726,7 +727,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-6">
                 <h2 id="together-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">A foundation that helps <em class="text-brand-600">everything else work.</em></h2>
-                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">MeRT is designed to work in harmony with other therapies, strengthening the brain’s ability to respond and adapt. It doesn’t replace existing care; it helps it work more effectively.</p>
+                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">MeRT is designed to work in harmony with other therapies, strengthening the brainâ€™s ability to respond and adapt. It doesnâ€™t replace existing care; it helps it work more effectively.</p>
                 <ul class="reveal mt-8 grid gap-3 sm:grid-cols-2">
                     <?php foreach (['ABA therapy', 'Speech & language therapy', 'Occupational therapy', 'Physical therapy'] as $t): ?>
                     <li class="flex items-center gap-3 font-semibold text-brand-950"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700"><?= $check ?></span><?= e($t) ?></li>
@@ -768,10 +769,10 @@ include __DIR__ . '/partials/aeo-summary.php';
             <ol class="relative lg:col-span-7">
                 <span class="absolute bottom-10 left-[1.65rem] top-10 w-px bg-gradient-to-b from-teal-400 via-brand-200 to-transparent sm:left-[2.15rem]" aria-hidden="true"></span>
                 <?php foreach ([
-                    ['Free call', 'Talk with our New Patient Coordinator', 'They’ll explain how it all works and address any questions or concerns you may have.'],
+                    ['Free call', 'Talk with our New Patient Coordinator', 'Theyâ€™ll explain how it all works and address any questions or concerns you may have.'],
                     ['Painless & non-invasive', 'qEEG brain scan', 'A painless brain scan, with an EKG, maps brainwave activity to find where communication needs support.'],
                     ['Informed decision', 'Consultation with our clinician', 'We review the scan results together and discuss the potential benefits of MeRT, so you can decide whether to move forward.'],
-                    ['6–8 weeks', 'Personalized treatment', 'Brief sessions of 30–45 minutes, Monday through Friday, in our sensory-friendly clinic, with progress monitored along the way.'],
+                    ['6â€“8 weeks', 'Personalized treatment', 'Brief sessions of 30â€“45 minutes, Monday through Friday, in our sensory-friendly clinic, with progress monitored along the way.'],
                 ] as $i => [$meta, $t, $d]): ?>
                 <li class="reveal relative grid grid-cols-[3.5rem_1fr] gap-5 pb-10 last:pb-0 sm:grid-cols-[4.5rem_1fr] sm:gap-8" data-anim="right">
                     <span class="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-white font-display text-xl text-brand-800 ring-1 ring-brand-900/10 sm:h-[4.3rem] sm:w-[4.3rem] sm:text-2xl"><?= str_pad($i + 1, 2, '0', STR_PAD_LEFT) ?></span>
@@ -809,10 +810,10 @@ include __DIR__ . '/partials/aeo-summary.php';
             <ol class="border-b border-brand-900/10 lg:col-span-8" id="study-list">
                 <?php foreach ($studies as $i => [$year, $src, $title, $quote, $url]): ?>
                 <li class="reveal border-t border-brand-900/10 py-6 <?= $i >= 4 ? 'study-more hidden' : '' ?>">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> · <?= e($src) ?></p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> Â· <?= e($src) ?></p>
                     <h3 class="mt-2 font-display text-xl font-normal leading-snug text-brand-950 sm:text-2xl"><?= e($title) ?></h3>
-                    <p class="mt-2 leading-relaxed text-slate-600">“<?= e($quote) ?>”</p>
-                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read the study <span aria-hidden="true">↗</span></a>
+                    <p class="mt-2 leading-relaxed text-slate-600">â€œ<?= e($quote) ?>â€</p>
+                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read the study <span aria-hidden="true">â†—</span></a>
                 </li>
                 <?php endforeach; ?>
                 <li class="border-t border-brand-900/10 py-6">
@@ -826,7 +827,7 @@ include __DIR__ . '/partials/aeo-summary.php';
     </div>
 </section>
 
-<?php $quizCta = ['text' => 'Answer 8 quick questions about your child’s (or your own) symptoms and history to see whether MeRT may be worth exploring, then book a free consultation if you’d like to talk it through.']; include __DIR__ . '/partials/quiz-cta.php'; ?>
+<?php $quizCta = ['text' => 'Answer 8 quick questions about your childâ€™s (or your own) symptoms and history to see whether MeRT may be worth exploring, then book a free consultation if youâ€™d like to talk it through.']; include __DIR__ . '/partials/quiz-cta.php'; ?>
 
 <!-- ===================== FAQ ===================== -->
 <section id="faq" class="bg-white py-20 lg:py-28" aria-labelledby="faq-title">
@@ -866,11 +867,11 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-6">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="cta-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-6xl">Find out if MeRT is right for <em class="text-teal-300">your child.</em></h2>
-                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our New Patient Coordinator at our ASD clinic. We’ll explain how MeRT works, answer your questions and help check your coverage. No pressure, no commitment.</p>
+                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our New Patient Coordinator at our ASD clinic. Weâ€™ll explain how MeRT works, answer your questions and help check your coverage. No pressure, no commitment.</p>
                 <dl class="reveal mt-10 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Mon–Fri, 9:00am–5:00pm</dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX · Gambrills, MD</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Monâ€“Fri, 9:00amâ€“5:00pm</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX Â· Gambrills, MD</dd></div>
                 </dl>
                 <p class="reveal mt-6 text-xs text-white/45">If you or someone you know is in crisis, call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7). MeRT is not an emergency treatment.</p>
             </div>
@@ -880,11 +881,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">See if MeRT is right for your family</p>
-                        <p class="mt-1 text-sm text-white/70">Free consultation · No obligation · Takes 30 seconds</p>
+                        <p class="mt-1 text-sm text-white/70">Free consultation Â· No obligation Â· Takes 30 seconds</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -969,7 +970,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit â†—</a>
             </div>
         </div>
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare — Postpartum Depression (PPD) condition page (built to /healthcare-services/postpartum-depression-treatment/ by build.php)
+ * Novara Healthcare â€” Postpartum Depression (PPD) condition page (built to /healthcare-services/postpartum-depression-treatment/ by build.php)
  * Content from Novara's brochure (assets/client-data/TX  Post Partum Prescriber Information 8.5 x 11.pdf, not published).
  * The brochure's four studies are verified on PubMed and quoted from each abstract's conclusion.
  * CLINICAL REVIEW: have Novara's clinical team sign off before publishing. Stock photos: see assets/img/ppd/SOURCES.md.
@@ -44,7 +44,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -88,8 +88,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -131,19 +131,19 @@ $relative = [
 
 $faqs = [
     ['Is TMS safe while breastfeeding?', 'Pregnancy and breastfeeding require an individualized clinical assessment before treatment. Published studies of rTMS for postpartum depression reported no serious adverse events, and one study found no breastfeeding disruptions. Your provider will review your situation with you.'],
-    ['Is MeRT FDA-cleared for postpartum depression?', 'TMS is FDA-cleared for major depressive disorder, and our treatment is delivered with FDA-cleared equipment. MeRT’s personalized, EEG-guided protocols are not a separate FDA-cleared indication for postpartum depression, and further large-scale studies are needed. Individual outcomes vary.'],
+    ['Is MeRT FDA-cleared for postpartum depression?', 'TMS is FDA-cleared for major depressive disorder, and our treatment is delivered with FDA-cleared equipment. MeRTâ€™s personalized, EEG-guided protocols are not a separate FDA-cleared indication for postpartum depression, and further large-scale studies are needed. Individual outcomes vary.'],
     ['Do I have to stop therapy or medication?', 'No. MeRT and TMS are designed to complement, not replace, comprehensive maternal mental health care. Never stop or change medication without your prescribing provider. We encourage collaboration with your OB/GYN, psychiatrist, primary care provider and therapist.'],
     ['What are the side effects?', 'Common, temporary side effects include scalp discomfort or facial twitching during stimulation, headache, fatigue, sleepiness, dizziness, and occasional changes in sleep or irritability. Seizure is rare. Everyone receives a thorough safety screening first.'],
     ['How does treatment work?', 'Three steps: a qEEG brain map, a personalized treatment plan based on your EEG and clinical presentation, then daily rTMS sessions. Sessions are non-invasive and you stay awake and seated.'],
     ['Can my doctor refer me?', 'Yes. OB/GYNs, psychiatrists, primary care providers and therapists can send a referral through our online referral form, with any documentation uploaded or faxed/emailed.'],
-    ['What if I’m having thoughts of harming myself or my baby?', 'Please get help right away: call or text 988 (Suicide & Crisis Lifeline) or the National Maternal Mental Health Hotline at 1-833-TLC-MAMA (1-833-852-6262), or call 911. TMS is not an emergency treatment.'],
+    ['What if Iâ€™m having thoughts of harming myself or my baby?', 'Please get help right away: call or text 988 (Suicide & Crisis Lifeline) or the National Maternal Mental Health Hotline at 1-833-TLC-MAMA (1-833-852-6262), or call 911. TMS is not an emergency treatment.'],
 ];
 
 $studies = [
-    ['2021', 'BMC Pregnancy and Childbirth · Systematic review & meta-analysis', 'rTMS treatment for peripartum depression', 'Repetitive transcranial magnetic stimulation can be considered an alternative treatment to treat peripartum depression to avoid exposure of fetuses to drugs and the severe side effects of electroconvulsive therapy. Further research is required to increase confidence in the results.', 'https://pubmed.ncbi.nlm.nih.gov/33563220/'],
-    ['2020', 'Psychiatry Research · 14 RCTs, 884 participants', 'Effects of rTMS on depression symptoms and cognitive function in postpartum depression', 'Current evidence of RCT showed that rTMS could improve depression symptoms and cognitive function in patients with PPD.', 'https://pubmed.ncbi.nlm.nih.gov/32521378/'],
-    ['2019', 'Journal of Psychiatric Research · Systematic review', 'Safety and effectiveness of rTMS in the treatment of peripartum depression', 'rTMS in the peripartum period appears to be efficacious, acceptable and well tolerated. Additional research is required, however rTMS’s risk benefit profile may be attractive to women in the peripartum period.', 'https://pubmed.ncbi.nlm.nih.gov/31129438/'],
-    ['2020', 'Journal of Affective Disorders · Open-label study, 6 women', 'rTMS for the treatment of postpartum depression', 'rTMS was safe and well tolerated among participants with evidence of sustained improvements in depression and anxiety scores. (No evidence of cognitive changes or breastfeeding disruptions.)', 'https://pubmed.ncbi.nlm.nih.gov/32056750/'],
+    ['2021', 'BMC Pregnancy and Childbirth Â· Systematic review & meta-analysis', 'rTMS treatment for peripartum depression', 'Repetitive transcranial magnetic stimulation can be considered an alternative treatment to treat peripartum depression to avoid exposure of fetuses to drugs and the severe side effects of electroconvulsive therapy. Further research is required to increase confidence in the results.', 'https://pubmed.ncbi.nlm.nih.gov/33563220/'],
+    ['2020', 'Psychiatry Research Â· 14 RCTs, 884 participants', 'Effects of rTMS on depression symptoms and cognitive function in postpartum depression', 'Current evidence of RCT showed that rTMS could improve depression symptoms and cognitive function in patients with PPD.', 'https://pubmed.ncbi.nlm.nih.gov/32521378/'],
+    ['2019', 'Journal of Psychiatric Research Â· Systematic review', 'Safety and effectiveness of rTMS in the treatment of peripartum depression', 'rTMS in the peripartum period appears to be efficacious, acceptable and well tolerated. Additional research is required, however rTMSâ€™s risk benefit profile may be attractive to women in the peripartum period.', 'https://pubmed.ncbi.nlm.nih.gov/31129438/'],
+    ['2020', 'Journal of Affective Disorders Â· Open-label study, 6 women', 'rTMS for the treatment of postpartum depression', 'rTMS was safe and well tolerated among participants with evidence of sustained improvements in depression and anxiety scores. (No evidence of cognitive changes or breastfeeding disruptions.)', 'https://pubmed.ncbi.nlm.nih.gov/32056750/'],
 ];
 
 /* ---------- Structured data ---------- */
@@ -184,7 +184,7 @@ $schema = [
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare — Washington DC Metro',
+                'name'  => 'Novara Healthcare â€” Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
@@ -211,6 +211,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -364,7 +365,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -412,7 +413,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -528,8 +529,8 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                 </a>
                 <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">Call <?= e($site['phone']) ?></a>
             </div>
-            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Non-medication option · Coordinates with your OB/GYN &amp; therapist</p>
-            <a href="#providers" class="hero-in mt-8 text-sm font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline [animation-delay:.4s]">Are you a provider? Refer a patient →</a>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Non-medication option Â· Coordinates with your OB/GYN &amp; therapist</p>
+            <a href="#providers" class="hero-in mt-8 text-sm font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline [animation-delay:.4s]">Are you a provider? Refer a patient â†’</a>
         </div>
 
         <dl class="hero-in mb-8 grid grid-cols-2 overflow-hidden rounded-3xl bg-white/10 text-left ring-1 ring-white/15 backdrop-blur-md [animation-delay:.5s] lg:grid-cols-4">
@@ -551,8 +552,8 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <?php
 $aeo = [
     'bg'       => 'bg-sand-50',
-    'label'    => 'Quick Answer · Postpartum Depression',
-    'right'    => 'Maternal Mental Health · Drug-Free',
+    'label'    => 'Quick Answer Â· Postpartum Depression',
+    'right'    => 'Maternal Mental Health Â· Drug-Free',
     'question' => 'Is TMS or MeRT a non-medication option for postpartum depression?',
     'answer'   => 'Yes. <strong class="font-semibold text-brand-950">TMS and EEG-guided MeRT</strong> offer a non-invasive, non-pharmacological option for mothers experiencing postpartum depression (PPD), with no sedation or systemic medication exposure. Breastfeeding mothers receive an individualized clinical assessment, and our team collaborates directly with your OB/GYN, psychiatrist, and therapist.',
     'facts'    => [
@@ -578,7 +579,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- ===================== Understanding PPD ===================== -->
 <section id="understanding" class="bg-white py-20 lg:py-28" aria-labelledby="und-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('Understanding Postpartum Depression', 'More than the “baby blues”'); ?>
+        <?php section_label('Understanding Postpartum Depression', 'More than the â€œbaby bluesâ€'); ?>
 
         <div class="mt-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <figure class="reveal relative lg:col-span-6" data-anim="wipe">
@@ -587,8 +588,8 @@ include __DIR__ . '/partials/aeo-summary.php';
                 </div>
             </figure>
             <div class="lg:col-span-5 lg:col-start-8">
-                <h2 id="und-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">You are not alone, and it’s <em class="text-brand-600">not your fault.</em></h2>
-                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">Postpartum depression (PPD) is a significant maternal mental health condition that can develop after childbirth, affecting a mother’s emotional, psychological and daily functioning, including mood, sleep, energy, concentration and stress responses.</p>
+                <h2 id="und-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">You are not alone, and itâ€™s <em class="text-brand-600">not your fault.</em></h2>
+                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">Postpartum depression (PPD) is a significant maternal mental health condition that can develop after childbirth, affecting a motherâ€™s emotional, psychological and daily functioning, including mood, sleep, energy, concentration and stress responses.</p>
                 <p class="reveal mt-8 text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">Symptoms may include</p>
                 <ul class="reveal mt-4 grid grid-cols-2 gap-3">
                     <?php foreach ($symptoms as $item): ?>
@@ -602,7 +603,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-20 grid items-center gap-10 border-t border-brand-900/10 pt-14 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-7">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-600">Why this matters</p>
-                <h3 class="reveal mt-4 font-display text-3xl font-normal text-brand-950 sm:text-4xl">When medication isn’t enough, or isn’t the right fit.</h3>
+                <h3 class="reveal mt-4 font-display text-3xl font-normal text-brand-950 sm:text-4xl">When medication isnâ€™t enough, or isnâ€™t the right fit.</h3>
                 <p class="reveal mt-5 text-lg leading-relaxed text-slate-600">Psychotherapy and medication are effective for many women. Some mothers, though, experience inadequate symptom relief, medication intolerance, or concerns about medication exposure while breastfeeding.</p>
                 <p class="reveal mt-4 text-lg leading-relaxed text-slate-600">TMS offers a non-invasive, non-pharmacological approach that may be considered as part of a comprehensive treatment plan. MeRT builds on traditional TMS with EEG-guided brain mapping to personalize stimulation.</p>
             </div>
@@ -659,7 +660,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <li class="reveal flex gap-3" data-anim="right"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700"><?= $check ?></span><span class="text-brand-950"><?= e($b) ?></span></li>
                     <?php endforeach; ?>
                 </ul>
-                <p class="reveal mt-6 text-sm text-slate-500">These benefits may be especially relevant for mothers who haven’t improved enough with traditional treatment. Individual outcomes vary, and further large-scale clinical studies are needed to establish efficacy.</p>
+                <p class="reveal mt-6 text-sm text-slate-500">These benefits may be especially relevant for mothers who havenâ€™t improved enough with traditional treatment. Individual outcomes vary, and further large-scale clinical studies are needed to establish efficacy.</p>
             </div>
         </div>
     </div>
@@ -672,7 +673,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-6">
                 <h2 id="prov-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-5xl">Part of your care team, <em class="text-brand-600">not a replacement.</em></h2>
-                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">MeRT and TMS are designed to complement, not replace, comprehensive maternal mental health care. We encourage collaboration with OB/GYNs, psychiatrists, primary care providers, therapists and other maternal healthcare professionals to support each patient’s treatment goals.</p>
+                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">MeRT and TMS are designed to complement, not replace, comprehensive maternal mental health care. We encourage collaboration with OB/GYNs, psychiatrists, primary care providers, therapists and other maternal healthcare professionals to support each patientâ€™s treatment goals.</p>
                 <ul class="reveal mt-6 flex flex-wrap gap-2">
                     <?php foreach (['OB/GYNs', 'Psychiatrists', 'Primary care', 'Therapists', 'Maternal health providers'] as $p): ?>
                     <li class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-900 ring-1 ring-brand-900/10"><?= e($p) ?></li>
@@ -683,7 +684,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="rounded-[2rem] bg-brand-950 p-8 text-white sm:p-10">
                     <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">For providers</p>
                     <h3 class="mt-4 font-display text-3xl font-normal">Refer a patient</h3>
-                    <p class="mt-4 leading-relaxed text-white/70">Thank you for trusting Novara Healthcare with your patient’s care. Complete our online referral form and upload any additional documentation, or follow the fax/email instructions on the page.</p>
+                    <p class="mt-4 leading-relaxed text-white/70">Thank you for trusting Novara Healthcare with your patientâ€™s care. Complete our online referral form and upload any additional documentation, or follow the fax/email instructions on the page.</p>
                     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                         <a href="/referral/" class="group inline-flex items-center justify-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-brand-950 transition hover:bg-teal-100">Referral Form <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700 text-white transition group-hover:translate-x-0.5"><?= $arrow ?></span></a>
                         <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold ring-1 ring-white/25 transition hover:bg-white/10"><?= e($site['phone']) ?></a>
@@ -725,7 +726,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                             <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600">Relative contraindications / precautions</p>
                             <ul class="mt-3 space-y-2"><?php foreach ($relative as $x): ?><li class="flex gap-3 text-[15px] text-slate-700"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-700"></span><?= e($x) ?></li><?php endforeach; ?></ul>
                         </div>
-                        <p class="text-sm text-slate-500 md:col-span-2">Contraindications and precautions are reviewed by the treating provider and verified against the Apollo TMS device manufacturer’s instructions. Many factors require individualized assessment rather than automatic exclusion.</p>
+                        <p class="text-sm text-slate-500 md:col-span-2">Contraindications and precautions are reviewed by the treating provider and verified against the Apollo TMS device manufacturerâ€™s instructions. Many factors require individualized assessment rather than automatic exclusion.</p>
                     </div>
                 </details>
             </div>
@@ -752,10 +753,10 @@ include __DIR__ . '/partials/aeo-summary.php';
             <ol class="border-b border-brand-900/10 lg:col-span-8">
                 <?php foreach ($studies as [$year, $src, $title, $quote, $url]): ?>
                 <li class="reveal border-t border-brand-900/10 py-6">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> · <?= e($src) ?></p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> Â· <?= e($src) ?></p>
                     <h3 class="mt-2 font-display text-xl font-normal leading-snug text-brand-950 sm:text-2xl"><?= e($title) ?></h3>
-                    <p class="mt-2 leading-relaxed text-slate-600">“<?= e($quote) ?>”</p>
-                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read on PubMed <span aria-hidden="true">↗</span></a>
+                    <p class="mt-2 leading-relaxed text-slate-600">â€œ<?= e($quote) ?>â€</p>
+                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read on PubMed <span aria-hidden="true">â†—</span></a>
                 </li>
                 <?php endforeach; ?>
             </ol>
@@ -802,11 +803,11 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-6">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="cta-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-6xl">You deserve to feel <em class="text-teal-300">like yourself again.</em></h2>
-                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about MeRT/TMS for postpartum depression. We’ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
+                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about MeRT/TMS for postpartum depression. Weâ€™ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
                 <dl class="reveal mt-10 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Mon–Fri, 9:00am–5:00pm</dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX · Gambrills, MD</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Monâ€“Fri, 9:00amâ€“5:00pm</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX Â· Gambrills, MD</dd></div>
                 </dl>
                 <p class="reveal mt-6 text-xs text-white/45">If you or someone you know is in crisis, call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> or the National Maternal Mental Health Hotline <a href="tel:18338526262" class="font-bold text-white/80 underline underline-offset-2">1-833-TLC-MAMA</a>, 24/7. MeRT is not an emergency treatment.</p>
             </div>
@@ -816,11 +817,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">See if MeRT/TMS is right for you</p>
-                        <p class="mt-1 text-sm text-white/70">Free consultation · No obligation · Takes 30 seconds</p>
+                        <p class="mt-1 text-sm text-white/70">Free consultation Â· No obligation Â· Takes 30 seconds</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -905,7 +906,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit â†—</a>
             </div>
         </div>
 

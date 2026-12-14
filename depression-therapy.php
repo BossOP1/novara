@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare — Depression Therapy service page (built to /healthcare-services/depression-therapy/ by build.php)
+ * Novara Healthcare â€” Depression Therapy service page (built to /healthcare-services/depression-therapy/ by build.php)
  * SEO + conversion: text-on-image hero, crisis line, TMS/MeRT options, patient stories, research citations, insurance, FAQ, form.
  * CLINICAL REVIEW: FDA, results, insurance and medication wording comes from novarahc.com and must be signed off by
  * Novara's clinical team before publishing. Stock photos: see assets/img/depression/SOURCES.md.
@@ -19,7 +19,7 @@ $site = [
 $page = [
     'url'      => $site['url'] . 'healthcare-services/depression-therapy/',
     'title'    => 'Depression Treatment in Sugar Land, TX & Gambrills, MD | Novara',
-    'desc'     => 'Drug-free depression treatment with TMS and EEG-guided MeRT in Sugar Land (Houston), TX & Gambrills, MD. For depression medication hasn’t helped. Free consult.',
+    'desc'     => 'Drug-free depression treatment with TMS and EEG-guided MeRT in Sugar Land (Houston), TX & Gambrills, MD. For depression medication hasnâ€™t helped. Free consult.',
     'keywords' => 'depression treatment Sugar Land TX, TMS for depression Gambrills MD, treatment-resistant depression Houston, MeRT for major depressive disorder, drug-free depression therapy, Novara Healthcare',
     'image'    => $site['url'] . 'assets/img/depression/dep-hope-sunlight.jpg',
 ];
@@ -44,7 +44,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -89,38 +89,38 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
 /* ---------- Depression content (wording from novarahc.com: depression, TMS and MeRT pages, and the reviewed TMS landing page) ---------- */
 $faqs = [
-    ['Is TMS or MeRT FDA-cleared for depression?', 'rTMS, the foundation of MeRT, is FDA-cleared for treating Major Depressive Disorder and Obsessive-Compulsive Disorder (OCD) in adults who haven’t improved enough with antidepressant medication. MeRT’s personalized protocols are not themselves an FDA-cleared indication.'],
-    ['Who is a good candidate?', 'TMS and MeRT are often considered by adults whose depression hasn’t improved with medication or talk therapy, or whose antidepressant side effects have been hard to live with. Candidacy is confirmed with a qEEG brain map, an EKG and a clinical assessment. Certain implants or metal in or near the head may affect eligibility.'],
+    ['Is TMS or MeRT FDA-cleared for depression?', 'rTMS, the foundation of MeRT, is FDA-cleared for treating Major Depressive Disorder and Obsessive-Compulsive Disorder (OCD) in adults who havenâ€™t improved enough with antidepressant medication. MeRTâ€™s personalized protocols are not themselves an FDA-cleared indication.'],
+    ['Who is a good candidate?', 'TMS and MeRT are often considered by adults whose depression hasnâ€™t improved with medication or talk therapy, or whose antidepressant side effects have been hard to live with. Candidacy is confirmed with a qEEG brain map, an EKG and a clinical assessment. Certain implants or metal in or near the head may affect eligibility.'],
     ['How long does treatment take?', 'Sessions last about 30 minutes, five days a week, typically over 4 to 8 weeks. Many patients report early improvements within the first weeks, though results vary from person to person.'],
     ['Does it hurt? Are there side effects?', 'You stay awake and seated. Most people feel a gentle tapping on the scalp. The most commonly reported side effect is a mild headache at the treatment site that usually passes within a few hours. Serious side effects such as seizures are very rare.'],
     ['Do I have to stop my antidepressants?', 'Not necessarily. TMS can be used alongside medication and talk therapy. Never change or stop medication on your own; your prescribing clinician and our team will advise you.'],
     ['Is it covered by insurance?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
-    ['What if I’m in crisis?', 'TMS and MeRT are not emergency treatments. If you or someone you know is in crisis, call or text 988 to reach the Suicide & Crisis Lifeline, available 24/7, or call 911.'],
+    ['What if Iâ€™m in crisis?', 'TMS and MeRT are not emergency treatments. If you or someone you know is in crisis, call or text 988 to reach the Suicide & Crisis Lifeline, available 24/7, or call 911.'],
 ];
 
 $quotes = [
-    ['I felt like I was alone even though I was surrounded by love and care… Novara Healthcare helped me understand what was going on in my head and after a month of treatment, I was grateful to be depression free and medication free for the first time in my life.', 'Novara patient'],
-    ['For me, depression was the constant feeling of, ‘I want to quit’ and retreat to my home, except I already would be home. MeRT helped me shed this feeling in less than 2 weeks. I couldn’t believe I had spent so many years feeling this way!', 'MeRT patient'],
-    ['My adult son, who has suffered from both problems his entire life, and has been on medication, realized a positive change after the first visit. We saw dramatic improvement after each visit… The staff is professional and friendly.', 'Parent of a Novara patient'],
+    ['I felt like I was alone even though I was surrounded by love and careâ€¦ Novara Healthcare helped me understand what was going on in my head and after a month of treatment, I was grateful to be depression free and medication free for the first time in my life.', 'Novara patient'],
+    ['For me, depression was the constant feeling of, â€˜I want to quitâ€™ and retreat to my home, except I already would be home. MeRT helped me shed this feeling in less than 2 weeks. I couldnâ€™t believe I had spent so many years feeling this way!', 'MeRT patient'],
+    ['My adult son, who has suffered from both problems his entire life, and has been on medication, realized a positive change after the first visit. We saw dramatic improvement after each visitâ€¦ The staff is professional and friendly.', 'Parent of a Novara patient'],
 ];
 
 $studies = [
     ['2022', 'Psychiatric News', 'TMS should be considered as first-line treatment for moderate to severe major depressive disorder', 'I believe TMS should be considered, in addition to pharmacotherapy and psychotherapy, as a first-line treatment for patients with moderate to severe major depressive disorder.', 'https://psychnews.psychiatryonline.org/doi/10.1176/appi.pn.2022.10.8.27'],
-    ['2022', 'Neuroscience & Biobehavioral Reviews', 'Sample and treatment characteristics and the efficacy of rTMS in depression (meta-analysis)', 'Data from nearly 3000 patients from 65 randomized controlled trials… rTMS was confirmed as efficacious in treating depression.', 'https://www.sciencedirect.com/science/article/pii/S0149763422003372'],
+    ['2022', 'Neuroscience & Biobehavioral Reviews', 'Sample and treatment characteristics and the efficacy of rTMS in depression (meta-analysis)', 'Data from nearly 3000 patients from 65 randomized controlled trialsâ€¦ rTMS was confirmed as efficacious in treating depression.', 'https://www.sciencedirect.com/science/article/pii/S0149763422003372'],
     ['2022', 'Scoping review', 'rTMS for the treatment of resistant depression', '16 out of the 17 studies suggested that rTMS treatment was effective, safe and tolerated in treatment-resistant depression.', 'https://pubmed.ncbi.nlm.nih.gov/35735405/'],
     ['2023', 'BMC Psychiatry', 'rTMS adjunctive therapy for MDD after two antidepressant treatment failures', 'rTMS is associated with clinically relevant antidepressant effect in TRD as well, and may be a beneficial tool in the add-on treatment of patients with TRD.', 'https://bmcpsychiatry.biomedcentral.com/articles/10.1186/s12888-023-05033-y'],
     ['2024', 'Frontiers in Psychiatry', 'Alpha-guided TMS for PTSD and depression in active-duty special operations service members', 'A demonstration of significant reduction in PTSD and depression symptoms and safety with the application of a-rTMS.', 'https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2024.1354763/pdf?isPublishedV2=false'],
     ['2021', 'Stanford Medicine', 'Experimental depression treatment is nearly 80% effective in controlled study', 'High doses of magnetic brain stimulation, given on an accelerated timeline and individually targeted, caused remission in 79% of trial participants with severe depression.', 'https://med.stanford.edu/news/all-news/2021/10/depression-treatment.html'],
     ['2019', 'Review', 'Efficacy of rTMS in treatment-resistant depression: the evidence thus far', 'There is growing evidence to support its use in patients with depression as a monotherapy or as adjunct with pharmacotherapy.', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6738665/'],
     ['2019', 'Review', 'Use of transcranial magnetic stimulation for depression', 'The clinical efficacy of TMS as an antidepressant has been well established.', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6649915/'],
-    ['2013', 'Multisite observational study', 'TMS for major depression: quality of life outcomes in clinical practice', 'TMS is effective in the acute treatment of MDD in routine clinical practice settings… accompanied by meaningful improvements in quality of life.', 'https://pubmed.ncbi.nlm.nih.gov/23895940/'],
+    ['2013', 'Multisite observational study', 'TMS for major depression: quality of life outcomes in clinical practice', 'TMS is effective in the acute treatment of MDD in routine clinical practice settingsâ€¦ accompanied by meaningful improvements in quality of life.', 'https://pubmed.ncbi.nlm.nih.gov/23895940/'],
     ['2012', 'Carpenter et al.', 'TMS for major depression: acute treatment outcomes in clinical practice', 'TMS is an effective treatment for those unable to benefit from initial antidepressant medication.', 'https://www.ncbi.nlm.nih.gov/pubmed/22689344'],
 ];
 
@@ -162,7 +162,7 @@ $schema = [
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare — Washington DC Metro',
+                'name'  => 'Novara Healthcare â€” Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
@@ -197,6 +197,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -350,7 +351,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -398,7 +399,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -506,7 +507,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                 Depression treatment in Sugar Land, TX &amp; <em class="text-teal-200">Gambrills, MD</em>
             </h1>
             <p class="hero-in mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_16px_rgba(6,26,53,.6)] [animation-delay:.2s] sm:text-xl">
-                When medication alone hasn’t lifted the cloud, personalized TMS and EEG-guided MeRT offer a non-invasive, drug-free way forward.
+                When medication alone hasnâ€™t lifted the cloud, personalized TMS and EEG-guided MeRT offer a non-invasive, drug-free way forward.
             </p>
 
             <div class="hero-in mt-10 flex w-full flex-col justify-center gap-3 [animation-delay:.3s] sm:w-auto sm:flex-row">
@@ -519,11 +520,11 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                     Call <?= e($site['phone']) ?>
                 </a>
             </div>
-            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">FDA-cleared TMS · Insurance verified upfront · No sedation</p>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">FDA-cleared TMS Â· Insurance verified upfront Â· No sedation</p>
 
             <a href="#stories" class="hero-in mt-8 flex items-center gap-2 text-sm font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline [animation-delay:.4s]">
                 <?= str_replace('text-amber-400', 'text-amber-300', $stars) ?>
-                “Depression free and medication free for the first time in my life”
+                â€œDepression free and medication free for the first time in my lifeâ€
             </a>
         </div>
 
@@ -546,13 +547,13 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <?php
 $aeo = [
     'bg'       => 'bg-sand-50',
-    'label'    => 'Quick Answer · Depression Care',
+    'label'    => 'Quick Answer Â· Depression Care',
     'right'    => 'Sugar Land, TX & Gambrills, MD',
     'question' => 'How do TMS and MeRT treat depression without daily medication side effects?',
     'answer'   => '<strong class="font-semibold text-brand-950">TMS therapy</strong> (FDA-cleared for Major Depressive Disorder) and <strong class="font-semibold text-brand-950">EEG-guided MeRT</strong> deliver gentle magnetic pulses to underactive mood-regulation circuits in the prefrontal cortex. Seated, 30-minute outpatient sessions require no anesthesia and work alongside or beyond antidepressants.',
     'facts'    => [
         ['FDA Status', 'rTMS FDA-cleared for adult MDD; MeRT off-label'],
-        ['Session Length', '~30 min, 5 days/week for 4–8 weeks'],
+        ['Session Length', '~30 min, 5 days/week for 4â€“8 weeks'],
         ['Insurance', 'Aetna, BCBS TX, Cigna, Humana, Medicare, TRICARE'],
         ['Clinics', 'Sugar Land, TX & Gambrills, MD'],
     ],
@@ -581,7 +582,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <img src="/assets/img/depression/dep-alone-dusk.jpg" alt="A woman sitting alone on a wooden dock at dusk, head resting on her knees" width="960" height="641" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
                 </div>
                 <figcaption class="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/90 p-4 text-sm text-brand-950 shadow-soft backdrop-blur sm:right-auto sm:max-w-xs">
-                    <span class="font-display text-lg italic">“It was just a cloud that would linger over my life every now and again.”</span>
+                    <span class="font-display text-lg italic">â€œIt was just a cloud that would linger over my life every now and again.â€</span>
                 </figcaption>
             </figure>
 
@@ -589,7 +590,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <h2 id="impact-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">
                     Depression affects everyone <em class="text-brand-600">differently.</em>
                 </h2>
-                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">For some, it’s a constant weight. For others, it comes and goes unpredictably, hiding in the background for weeks or months before resurfacing. Even when it doesn’t feel overwhelming, it can still affect:</p>
+                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">For some, itâ€™s a constant weight. For others, it comes and goes unpredictably, hiding in the background for weeks or months before resurfacing. Even when it doesnâ€™t feel overwhelming, it can still affect:</p>
                 <ul class="reveal mt-6 grid grid-cols-2 gap-3">
                     <?php foreach (['Mood', 'Energy levels', 'Focus', 'Sleep', 'Daily functioning', 'Relationships'] as $item): ?>
                     <li class="flex items-center gap-3 text-brand-950">
@@ -597,7 +598,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     </li>
                     <?php endforeach; ?>
                 </ul>
-                <p class="reveal mt-8 text-lg leading-relaxed text-slate-600">We specialize in <strong class="font-semibold text-brand-950">Major Depressive Disorder (MDD)</strong>, including <strong class="font-semibold text-brand-950">treatment-resistant depression (TRD)</strong>, for people who haven’t found success with medication alone or have struggled with its side effects. New mothers can read about <a href="/healthcare-services/postpartum-depression-treatment/" class="font-semibold text-brand-700 underline underline-offset-2">postpartum depression treatment</a>.</p>
+                <p class="reveal mt-8 text-lg leading-relaxed text-slate-600">We specialize in <strong class="font-semibold text-brand-950">Major Depressive Disorder (MDD)</strong>, including <strong class="font-semibold text-brand-950">treatment-resistant depression (TRD)</strong>, for people who havenâ€™t found success with medication alone or have struggled with its side effects. New mothers can read about <a href="/healthcare-services/postpartum-depression-treatment/" class="font-semibold text-brand-700 underline underline-offset-2">postpartum depression treatment</a>.</p>
                 <a href="#consult" class="reveal group mt-8 inline-flex items-center gap-3 rounded-full bg-brand-700 py-2 pl-6 pr-2 font-bold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-800">
                     Talk to Our Team
                     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><?= $arrow ?></span>
@@ -610,16 +611,16 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- ===================== Treatment options ===================== -->
 <section id="treatments" class="bg-sand-50 py-20 lg:py-28" aria-labelledby="options-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('Treatment Options', 'TMS · MeRT'); ?>
+        <?php section_label('Treatment Options', 'TMS Â· MeRT'); ?>
 
         <div class="mt-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <h2 id="options-title" class="reveal max-w-3xl text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">Customized care, built on <em class="text-brand-600">advanced technology.</em></h2>
-            <p class="reveal max-w-md text-slate-600">Two non-invasive, drug-free options. We’ll help you choose at your free consultation.</p>
+            <p class="reveal max-w-md text-slate-600">Two non-invasive, drug-free options. Weâ€™ll help you choose at your free consultation.</p>
         </div>
 
         <div class="mt-12 grid gap-5 md:grid-cols-2">
             <?php foreach ([
-                ['TMS Therapy', 'FDA-cleared', 'A proven, standardized protocol. Focused magnetic pulses stimulate the brain’s mood centers, such as the prefrontal cortex, encouraging new connections.', '/assets/img/apollo/apollo-clinician-session-800.jpg', 'Clinician adjusting the TMS coil for a seated patient', '/healthcare-services/tms-therapy/', 'Explore TMS therapy'],
+                ['TMS Therapy', 'FDA-cleared', 'A proven, standardized protocol. Focused magnetic pulses stimulate the brainâ€™s mood centers, such as the prefrontal cortex, encouraging new connections.', '/assets/img/apollo/apollo-clinician-session-800.jpg', 'Clinician adjusting the TMS coil for a seated patient', '/healthcare-services/tms-therapy/', 'Explore TMS therapy'],
                 ['MeRT', 'Personalized', 'An evolution of TMS. A qEEG brain map and EKG pinpoint where communication is disrupted, then location, frequency and intensity are tailored to your brain.', '/assets/img/mert/mert-brain.jpg', 'Illustration of a glowing human brain', '/healthcare-services/magnetic-eresonance-therapy/', 'Explore MeRT'],
             ] as $i => [$t, $tag, $d, $img, $alt, $href, $cta]): ?>
             <a href="<?= e($href) ?>" class="reveal group flex flex-col overflow-hidden rounded-[2rem] bg-white ring-1 ring-brand-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-soft" style="transition-delay: <?= $i * 100 ?>ms">
@@ -653,8 +654,8 @@ include __DIR__ . '/partials/aeo-summary.php';
 
         <ol class="mt-16 grid gap-10 border-t border-white/10 pt-12 md:grid-cols-3 md:gap-8" data-stagger>
             <?php foreach ([
-                ['Map', 'A comprehensive qEEG brain scan and EKG show your brain’s electrical activity and highlight areas of imbalance.'],
-                ['Personalize', 'Our specialists set the location, frequency and intensity of stimulation for your brain’s specific needs.'],
+                ['Map', 'A comprehensive qEEG brain scan and EKG show your brainâ€™s electrical activity and highlight areas of imbalance.'],
+                ['Personalize', 'Our specialists set the location, frequency and intensity of stimulation for your brainâ€™s specific needs.'],
                 ['Treat', 'Gentle magnetic pulses, about 30 minutes a session, five days a week, typically over 4 to 8 weeks.'],
             ] as $i => [$t, $d]): ?>
             <li class="reveal">
@@ -680,9 +681,9 @@ include __DIR__ . '/partials/aeo-summary.php';
 
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-7">
-                <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">“My spirit was <em class="text-brand-600">revived.”</em></h2>
+                <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">â€œMy spirit was <em class="text-brand-600">revived.â€</em></h2>
                 <div class="relative mt-10 aspect-video overflow-hidden rounded-[2rem] bg-black shadow-soft">
-                    <button type="button" data-yt="98N1WyKce70" data-title="MeRT/TMS for Depression: testimonial at Novara Healthcare" class="group absolute inset-0 h-full w-full" aria-label="Play video: a patient’s story of treatment for depression">
+                    <button type="button" data-yt="98N1WyKce70" data-title="MeRT/TMS for Depression: testimonial at Novara Healthcare" class="group absolute inset-0 h-full w-full" aria-label="Play video: a patientâ€™s story of treatment for depression">
                         <img src="/assets/img/mert/yt-98N1WyKce70.jpg" alt="Video: MeRT/TMS for Depression: testimonial at Novara Healthcare" width="960" height="540" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
                         <span class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-transparent" aria-hidden="true"></span>
                         <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-teal-300" aria-hidden="true">
@@ -690,8 +691,8 @@ include __DIR__ . '/partials/aeo-summary.php';
                             <svg class="relative ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
                         </span>
                         <span class="absolute bottom-5 left-5 right-5 text-left text-white" aria-hidden="true">
-                            <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-teal-300">Novara patient · Depression</span>
-                            <span class="mt-1 block font-display text-2xl sm:text-3xl">A patient’s story of MeRT/TMS for depression</span>
+                            <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-teal-300">Novara patient Â· Depression</span>
+                            <span class="mt-1 block font-display text-2xl sm:text-3xl">A patientâ€™s story of MeRT/TMS for depression</span>
                         </span>
                     </button>
                 </div>
@@ -711,11 +712,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <?php foreach ($quotes as [$q, $who]): ?>
                 <figure class="reveal border-l-2 border-teal-400 pl-6">
                     <?= $stars ?>
-                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950">“<?= e($q) ?>”</blockquote>
+                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950">â€œ<?= e($q) ?>â€</blockquote>
                     <figcaption class="mt-3 text-sm text-slate-500"><?= e($who) ?></figcaption>
                 </figure>
                 <?php endforeach; ?>
-                <p class="reveal text-xs leading-relaxed text-slate-500">Individual experiences. Results vary, and TMS and MeRT don’t work for everyone.</p>
+                <p class="reveal text-xs leading-relaxed text-slate-500">Individual experiences. Results vary, and TMS and MeRT donâ€™t work for everyone.</p>
             </div>
         </div>
     </div>
@@ -724,7 +725,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- Video lightbox -->
 <dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Video">
     <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
-    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">âœ•</button>
 </dialog>
 
 <!-- ===================== Research ===================== -->
@@ -748,10 +749,10 @@ include __DIR__ . '/partials/aeo-summary.php';
             <ol class="border-b border-brand-900/10 lg:col-span-8" id="study-list">
                 <?php foreach ($studies as $i => [$year, $src, $title, $quote, $url]): ?>
                 <li class="reveal border-t border-brand-900/10 py-6 <?= $i >= 5 ? 'study-more hidden' : '' ?>">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> · <?= e($src) ?></p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> Â· <?= e($src) ?></p>
                     <h3 class="mt-2 font-display text-xl font-normal leading-snug text-brand-950 sm:text-2xl"><?= e($title) ?></h3>
-                    <p class="mt-2 leading-relaxed text-slate-600">“<?= e($quote) ?>”</p>
-                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read the study <span aria-hidden="true">↗</span></a>
+                    <p class="mt-2 leading-relaxed text-slate-600">â€œ<?= e($quote) ?>â€</p>
+                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read the study <span aria-hidden="true">â†—</span></a>
                 </li>
                 <?php endforeach; ?>
                 <li class="border-t border-brand-900/10 py-6">
@@ -775,8 +776,8 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <h2 id="ins-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-5xl">Clear answers on <em class="text-brand-600">coverage.</em></h2>
                 <dl class="reveal mt-10 divide-y divide-brand-900/10 border-y border-brand-900/10">
                     <?php foreach ([
-                        ['Texas · Sugar Land', 'Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN.'],
-                        ['Maryland · Gambrills', 'Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military.'],
+                        ['Texas Â· Sugar Land', 'Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN.'],
+                        ['Maryland Â· Gambrills', 'Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military.'],
                         ['Your coverage', 'Coverage depends on your plan, your condition and the treatment. Our team will verify your benefits before you start.'],
                         ['Payment', 'We accept HSA, CareCredit, and credit and debit cards.'],
                     ] as [$k, $v]): ?>
@@ -791,8 +792,8 @@ include __DIR__ . '/partials/aeo-summary.php';
                         Check My Coverage
                         <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><?= $arrow ?></span>
                     </a>
-                    <a href="https://www.carecredit.com/go/527JCK/" target="_blank" rel="noopener" class="font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">CareCredit (TX) ↗</a>
-                    <a href="https://www.carecredit.com/go/586HNV/" target="_blank" rel="noopener" class="font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">CareCredit (MD) ↗</a>
+                    <a href="https://www.carecredit.com/go/527JCK/" target="_blank" rel="noopener" class="font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">CareCredit (TX) â†—</a>
+                    <a href="https://www.carecredit.com/go/586HNV/" target="_blank" rel="noopener" class="font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">CareCredit (MD) â†—</a>
                 </div>
             </div>
             <figure class="reveal lg:col-span-5 lg:col-start-8" data-anim="wipe">
@@ -843,11 +844,11 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-6">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="cta-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-6xl">Take the first step toward <em class="text-teal-300">feeling like yourself again.</em></h2>
-                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about TMS and MeRT for depression. We’ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
+                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about TMS and MeRT for depression. Weâ€™ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
                 <dl class="reveal mt-10 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Mon–Fri, 9:00am–5:00pm</dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX · Gambrills, MD</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Monâ€“Fri, 9:00amâ€“5:00pm</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX Â· Gambrills, MD</dd></div>
                 </dl>
                 <p class="reveal mt-6 text-xs text-white/45">If you or someone you know is in crisis, call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7). TMS and MeRT are not emergency treatments.</p>
             </div>
@@ -857,11 +858,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">See if TMS or MeRT is right for you</p>
-                        <p class="mt-1 text-sm text-white/70">Free consultation · No obligation · Takes 30 seconds</p>
+                        <p class="mt-1 text-sm text-white/70">Free consultation Â· No obligation Â· Takes 30 seconds</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -946,7 +947,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit â†—</a>
             </div>
         </div>
 

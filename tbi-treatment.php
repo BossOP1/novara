@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare — Traumatic Brain Injury condition page (built to /healthcare-services/traumatic-brain-injury-treatment/ by build.php)
+ * Novara Healthcare â€” Traumatic Brain Injury condition page (built to /healthcare-services/traumatic-brain-injury-treatment/ by build.php)
  * New page (no WordPress original). Clinic facts and testimonials come from other novarahc.com pages; research is verified on
  * PubMed and quoted from each abstract's conclusion, including mixed and negative findings.
  * CLINICAL REVIEW: MeRT is off-label for TBI; have Novara's clinical team sign off before publishing.
@@ -45,7 +45,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -90,8 +90,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -109,23 +109,23 @@ $faqs = [
     ['Can MeRT help with lingering concussion symptoms?', 'Some studies report improvements in post-concussion symptoms, headache and mood after rTMS, while others, including a 2026 randomized trial, found no difference from sham treatment. Our clinician will review your brain map and history to discuss whether MeRT is reasonable for you.'],
     ['How long after an injury can I start?', 'MeRT is generally considered for persisting symptoms rather than the acute injury. Your medical team should manage any new head injury first; our clinician will review your history at your consultation.'],
     ['Does Tricare cover MeRT for TBI?', 'Yes. We accept TRICARE at both clinics: TRICARE / TriWest / VACCN in Texas, and TRICARE / TriEast / VACCN and Humana Military in Maryland. Benefits depend on your policy and medical condition, and our New Patient Coordinator will help verify them before you start. We also accept Aetna, Medicare and, depending on location, Blue Cross Blue Shield of Texas, Cigna and Humana.'],
-    ['What does treatment involve?', 'A painless qEEG brain map and EKG, a clinical review, then relaxed sessions of about 30–45 minutes, typically five days a week over several weeks, with progress monitored along the way.'],
+    ['What does treatment involve?', 'A painless qEEG brain map and EKG, a clinical review, then relaxed sessions of about 30â€“45 minutes, typically five days a week over several weeks, with progress monitored along the way.'],
     ['Does it hurt? Are there side effects?', 'MeRT is non-invasive and typically well-tolerated; most people feel a gentle tapping near the scalp. A mild headache at the treatment site is the most commonly reported side effect. Certain implants or metal in the skull may affect eligibility.'],
 ];
 
 $quotes = [
-    ['Within 4 days of being treated, I was sleeping the night… My chronic headaches had ceased, my balance was returning, & my ringing in my ears, (tinnitus) had also ceased.', 'Marine EOD Tech'],
-    ['I have not been able to go up behind him & put my arms around him for 7 years. I was finally able to for the first time yesterday, after only 2 days of treatment… He instead, turned around & hugged me tight.', 'Wife of Marine Veteran who suffered TBI'],
-    ['Of all my injuries, by far the worst were the ones you could not see… Now, I can function again at work, and can spend much needed time with my family.', 'Army Veteran'],
+    ['Within 4 days of being treated, I was sleeping the nightâ€¦ My chronic headaches had ceased, my balance was returning, & my ringing in my ears, (tinnitus) had also ceased.', 'Marine EOD Tech'],
+    ['I have not been able to go up behind him & put my arms around him for 7 years. I was finally able to for the first time yesterday, after only 2 days of treatmentâ€¦ He instead, turned around & hugged me tight.', 'Wife of Marine Veteran who suffered TBI'],
+    ['Of all my injuries, by far the worst were the ones you could not seeâ€¦ Now, I can function again at work, and can spend much needed time with my family.', 'Army Veteran'],
 ];
 
 $studies = [
-    ['2025', 'Surgical Neurology International · 7 RCTs', 'rTMS in traumatic brain injury: a systematic review and meta-analysis of randomized controlled trials', 'The use of rTMS is associated with improved cognitive functions and reduction in pain. No effect was observed regarding depression but future studies are still warranted in this important clinical field.', 'https://pubmed.ncbi.nlm.nih.gov/40469336/'],
-    ['2021', 'Neuromodulation · 11 studies', 'Transcranial magnetic stimulation for the treatment of concussion: a systematic review', 'rTMS for the treatment of concussion/mTBI shows promising preliminary results for post-concussive depression and headache, symptoms that otherwise have limited effective treatment options.', 'https://pubmed.ncbi.nlm.nih.gov/33184973/'],
-    ['2022', 'Brain Injury · Randomized trial', 'Randomized trial of rTMS in TBI: improved subjective neurobehavioral symptoms and increases in EEG delta activity', 'While there is no indication that rTMS is beneficial for neuropsychological performance, it may improve PCS and subjective cognitive dysfunction.', 'https://pubmed.ncbi.nlm.nih.gov/35143365/'],
-    ['2022', 'Neural Plasticity · Meta-analysis', 'rTMS for neuropathic pain and neuropsychiatric symptoms in TBI', 'Moderate evidence suggests that rTMS can effectively and safely improve neuropathic pain, while its effectiveness on depression, postconcussion symptoms, and cognition is limited.', 'https://pubmed.ncbi.nlm.nih.gov/35945967/'],
-    ['2021', 'Scientific Reports · 7 RCTs', 'Effect of rTMS on depression and cognition in individuals with TBI', 'The short-term antidepressant effect of left DLPFC rTMS in patients with TBI was significant. However, the effectiveness of rTMS on cognition and postconcussion syndrome in patients with post-TBI depression was limited.', 'https://pubmed.ncbi.nlm.nih.gov/34417481/'],
-    ['2026', 'Journal of Neurotrauma · Double-blind RCT', 'Treatment of persisting symptoms after concussion with rTMS', 'There was no significant difference between active and sham rTMS when evaluating symptom severity scores. However, both treatment groups significantly improved following intervention, which was maintained up to 3 months.', 'https://pubmed.ncbi.nlm.nih.gov/41968688/'],
+    ['2025', 'Surgical Neurology International Â· 7 RCTs', 'rTMS in traumatic brain injury: a systematic review and meta-analysis of randomized controlled trials', 'The use of rTMS is associated with improved cognitive functions and reduction in pain. No effect was observed regarding depression but future studies are still warranted in this important clinical field.', 'https://pubmed.ncbi.nlm.nih.gov/40469336/'],
+    ['2021', 'Neuromodulation Â· 11 studies', 'Transcranial magnetic stimulation for the treatment of concussion: a systematic review', 'rTMS for the treatment of concussion/mTBI shows promising preliminary results for post-concussive depression and headache, symptoms that otherwise have limited effective treatment options.', 'https://pubmed.ncbi.nlm.nih.gov/33184973/'],
+    ['2022', 'Brain Injury Â· Randomized trial', 'Randomized trial of rTMS in TBI: improved subjective neurobehavioral symptoms and increases in EEG delta activity', 'While there is no indication that rTMS is beneficial for neuropsychological performance, it may improve PCS and subjective cognitive dysfunction.', 'https://pubmed.ncbi.nlm.nih.gov/35143365/'],
+    ['2022', 'Neural Plasticity Â· Meta-analysis', 'rTMS for neuropathic pain and neuropsychiatric symptoms in TBI', 'Moderate evidence suggests that rTMS can effectively and safely improve neuropathic pain, while its effectiveness on depression, postconcussion symptoms, and cognition is limited.', 'https://pubmed.ncbi.nlm.nih.gov/35945967/'],
+    ['2021', 'Scientific Reports Â· 7 RCTs', 'Effect of rTMS on depression and cognition in individuals with TBI', 'The short-term antidepressant effect of left DLPFC rTMS in patients with TBI was significant. However, the effectiveness of rTMS on cognition and postconcussion syndrome in patients with post-TBI depression was limited.', 'https://pubmed.ncbi.nlm.nih.gov/34417481/'],
+    ['2026', 'Journal of Neurotrauma Â· Double-blind RCT', 'Treatment of persisting symptoms after concussion with rTMS', 'There was no significant difference between active and sham rTMS when evaluating symptom severity scores. However, both treatment groups significantly improved following intervention, which was maintained up to 3 months.', 'https://pubmed.ncbi.nlm.nih.gov/41968688/'],
 ];
 
 /* ---------- Structured data ---------- */
@@ -164,7 +164,7 @@ $schema = [
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare — Washington DC Metro',
+                'name'  => 'Novara Healthcare â€” Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
@@ -191,6 +191,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -344,7 +345,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -392,7 +393,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -510,11 +511,11 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                 </a>
                 <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">Call <?= e($site['phone']) ?></a>
             </div>
-            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Veterans &amp; Athletes · TRICARE &amp; VA CCN accepted · Drug-free</p>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Veterans &amp; Athletes Â· TRICARE &amp; VA CCN accepted Â· Drug-free</p>
 
             <a href="#stories" class="hero-in mt-8 flex items-center gap-2 text-sm font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline [animation-delay:.4s]">
                 <?= str_replace('text-amber-400', 'text-amber-300', $stars) ?>
-                “My chronic headaches had ceased, my balance was returning” · Marine EOD Tech
+                â€œMy chronic headaches had ceased, my balance was returningâ€ Â· Marine EOD Tech
             </a>
         </div>
 
@@ -522,7 +523,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
             <?php foreach ([
                 ['Drug-free', 'non-invasive, no sedation'],
                 ['Veterans welcome', 'TRICARE & VA CCN accepted'],
-                ['30–45 min', 'sessions, no downtime'],
+                ['30â€“45 min', 'sessions, no downtime'],
                 ['EEG-guided', 'personalized to your brain map'],
             ] as $i => [$big, $small]): ?>
             <div class="px-5 py-5 sm:px-7 <?= $i % 2 ? 'border-l border-white/15' : '' ?> <?= $i >= 2 ? 'border-t border-white/15 lg:border-t-0' : '' ?> <?= $i === 2 ? 'lg:border-l' : '' ?>">
@@ -537,13 +538,13 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <?php
 $aeo = [
     'bg'       => 'bg-sand-50',
-    'label'    => 'Quick Answer · TBI & Concussion',
+    'label'    => 'Quick Answer Â· TBI & Concussion',
     'right'    => 'Sugar Land, TX & Gambrills, MD',
     'question' => 'How can MeRT help lingering concussion and traumatic brain injury symptoms?',
-    'answer'   => '<strong class="font-semibold text-brand-950">MeRT therapy</strong> uses a painless qEEG brain map to locate disrupted neural communication after concussion or traumatic brain injury, then delivers personalized magnetic pulses during 30–45 minute sessions. Offered off-label for persisting TBI symptoms, it requires no sedation and accepts TRICARE &amp; VA CCN.',
+    'answer'   => '<strong class="font-semibold text-brand-950">MeRT therapy</strong> uses a painless qEEG brain map to locate disrupted neural communication after concussion or traumatic brain injury, then delivers personalized magnetic pulses during 30â€“45 minute sessions. Offered off-label for persisting TBI symptoms, it requires no sedation and accepts TRICARE &amp; VA CCN.',
     'facts'    => [
         ['Target Symptoms', 'Headaches, brain fog, sleep, mood & focus'],
-        ['Session Format', '30–45 min Mon–Fri, non-invasive'],
+        ['Session Format', '30â€“45 min Monâ€“Fri, non-invasive'],
         ['Veteran Benefits', 'TRICARE, TriWest, TriEast & VA CCN accepted'],
         ['FDA Clarity', 'Off-label for TBI; results vary by patient'],
     ],
@@ -572,14 +573,14 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <img src="/assets/img/tbi/tbi-headache.jpg" alt="A man sitting in a dim room holding his head in his hand" width="960" height="626" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
                 </div>
                 <figcaption class="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/90 p-4 text-sm text-brand-950 shadow-soft backdrop-blur sm:right-auto sm:max-w-xs">
-                    <span class="font-display text-lg italic">“Of all my injuries, by far the worst were the ones you could not see.”</span>
+                    <span class="font-display text-lg italic">â€œOf all my injuries, by far the worst were the ones you could not see.â€</span>
                     <span class="mt-1 block text-slate-500">Army Veteran</span>
                 </figcaption>
             </figure>
 
             <div class="lg:col-span-5 lg:col-start-8">
-                <h2 id="und-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">The injury you <em class="text-brand-600">can’t see.</em></h2>
-                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">A traumatic brain injury happens when a blow, jolt or blast disrupts how the brain works. Even a “mild” TBI or concussion can leave symptoms that persist for months or years, affecting work, relationships and quality of life.</p>
+                <h2 id="und-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">The injury you <em class="text-brand-600">canâ€™t see.</em></h2>
+                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">A traumatic brain injury happens when a blow, jolt or blast disrupts how the brain works. Even a â€œmildâ€ TBI or concussion can leave symptoms that persist for months or years, affecting work, relationships and quality of life.</p>
                 <p class="reveal mt-8 text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">Common lingering symptoms</p>
                 <ul class="reveal mt-4 grid grid-cols-2 gap-3">
                     <?php foreach ($symptoms as $item): ?>
@@ -618,16 +619,16 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
             <h2 id="how-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:col-span-6">Helping an injured brain <em class="text-teal-300">reconnect.</em></h2>
             <div class="reveal space-y-5 text-lg leading-relaxed text-brand-100/80 lg:col-span-6">
-                <p>An injury can leave areas of the brain under- or over-active and out of sync. MeRT maps your brainwaves with a qEEG, then uses gentle, precisely tuned magnetic pulses to encourage healthier connectivity, drawing on the brain’s ability to adapt and rewire, known as neuroplasticity.</p>
+                <p>An injury can leave areas of the brain under- or over-active and out of sync. MeRT maps your brainwaves with a qEEG, then uses gentle, precisely tuned magnetic pulses to encourage healthier connectivity, drawing on the brainâ€™s ability to adapt and rewire, known as neuroplasticity.</p>
                 <p>Because the plan is built from your own brain map, it can target symptoms like poor sleep, low mood, irritability and trouble focusing together.</p>
             </div>
         </div>
 
         <ol class="mt-16 grid gap-10 border-t border-white/10 pt-12 md:grid-cols-3 md:gap-8" data-stagger>
             <?php foreach ([
-                ['Map', 'A painless qEEG brain map and EKG record your brain’s electrical activity and heart rhythm.'],
+                ['Map', 'A painless qEEG brain map and EKG record your brainâ€™s electrical activity and heart rhythm.'],
                 ['Personalize', 'Location, frequency and intensity of stimulation are tuned to your own brainwaves.'],
-                ['Rebalance', 'Relaxed 30–45 minute sessions, typically five days a week, with a mid-treatment qEEG to track progress.'],
+                ['Rebalance', 'Relaxed 30â€“45 minute sessions, typically five days a week, with a mid-treatment qEEG to track progress.'],
             ] as $i => [$t, $d]): ?>
             <li class="reveal">
                 <span class="font-display text-5xl italic leading-none text-teal-300/50">0<?= $i + 1 ?></span>
@@ -652,7 +653,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-5">
                 <div class="lg:sticky lg:top-32">
-                    <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">“I have my sense of <em class="text-brand-600">well-being back.</em>”</h2>
+                    <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">â€œI have my sense of <em class="text-brand-600">well-being back.</em>â€</h2>
                     <img src="/assets/img/tbi/tbi-summit.jpg" alt="A man standing on a rocky summit with his arms raised at sunset" width="960" height="640" loading="lazy" decoding="async" class="reveal mt-10 aspect-[4/3] w-full rounded-[2rem] object-cover">
                     <button type="button" data-yt-open="QQEOqbUjXuU" data-title="What is a qEEG brain map? The first step in personalized brain treatment" class="reveal group mt-4 flex w-full items-center gap-4 rounded-[1.5rem] bg-sand-50 p-3 text-left ring-1 ring-brand-900/5 transition hover:bg-brand-50" aria-label="Play video: What is a qEEG brain map? The first step in personalized brain treatment">
                         <span class="relative aspect-video w-36 shrink-0 overflow-hidden rounded-xl sm:w-44">
@@ -670,11 +671,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <?php foreach ($quotes as [$q, $who]): ?>
                 <figure class="reveal border-l-2 border-teal-400 pl-6">
                     <?= $stars ?>
-                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">“<?= e($q) ?>”</blockquote>
+                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">â€œ<?= e($q) ?>â€</blockquote>
                     <figcaption class="mt-3 text-sm font-semibold text-slate-500"><?= e($who) ?></figcaption>
                 </figure>
                 <?php endforeach; ?>
-                <p class="reveal text-xs leading-relaxed text-slate-500">Individual experiences, not all from Novara patients. Results vary, and MeRT doesn’t work for everyone.</p>
+                <p class="reveal text-xs leading-relaxed text-slate-500">Individual experiences, not all from Novara patients. Results vary, and MeRT doesnâ€™t work for everyone.</p>
             </div>
         </div>
     </div>
@@ -683,7 +684,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- Video lightbox -->
 <dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Video">
     <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
-    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">âœ•</button>
 </dialog>
 
 <!-- ===================== Research ===================== -->
@@ -704,10 +705,10 @@ include __DIR__ . '/partials/aeo-summary.php';
             <ol class="border-b border-brand-900/10 lg:col-span-8" id="study-list">
                 <?php foreach ($studies as $i => [$year, $src, $title, $quote, $url]): ?>
                 <li class="reveal border-t border-brand-900/10 py-6 <?= $i >= 4 ? 'study-more hidden' : '' ?>">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> · <?= e($src) ?></p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> Â· <?= e($src) ?></p>
                     <h3 class="mt-2 font-display text-xl font-normal leading-snug text-brand-950 sm:text-2xl"><?= e($title) ?></h3>
-                    <p class="mt-2 leading-relaxed text-slate-600">“<?= e($quote) ?>”</p>
-                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read on PubMed <span aria-hidden="true">↗</span></a>
+                    <p class="mt-2 leading-relaxed text-slate-600">â€œ<?= e($quote) ?>â€</p>
+                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read on PubMed <span aria-hidden="true">â†—</span></a>
                 </li>
                 <?php endforeach; ?>
                 <li class="border-t border-brand-900/10 py-6">
@@ -760,11 +761,11 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-6">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="cta-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-6xl">Take the first step toward <em class="text-teal-300">feeling like you again.</em></h2>
-                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about MeRT for TBI and lingering concussion symptoms. We’ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
+                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about MeRT for TBI and lingering concussion symptoms. Weâ€™ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
                 <dl class="reveal mt-10 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Mon–Fri, 9:00am–5:00pm</dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX · Gambrills, MD</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Monâ€“Fri, 9:00amâ€“5:00pm</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX Â· Gambrills, MD</dd></div>
                 </dl>
                 <p class="reveal mt-6 text-xs text-white/45">If you or someone you know is in crisis, call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7). MeRT is not an emergency treatment.</p>
             </div>
@@ -774,11 +775,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">See if MeRT is right for you</p>
-                        <p class="mt-1 text-sm text-white/70">Free consultation · No obligation · Takes 30 seconds</p>
+                        <p class="mt-1 text-sm text-white/70">Free consultation Â· No obligation Â· Takes 30 seconds</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -863,7 +864,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit â†—</a>
             </div>
         </div>
 

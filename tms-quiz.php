@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/partials/seo-head.php';
 /**
- * Novara Healthcare — TMS & MeRT patient pre-screening quiz (built to /tms-quiz/).
+ * Novara Healthcare â€” TMS & MeRT patient pre-screening quiz (built to /tms-quiz/).
  * Header, nav and footer match partials/legal.php. The quiz itself is a GoHighLevel (LeadConnector)
  * quiz embed: questions, scoring, results and the contact step are all managed in GHL.
  */
@@ -35,7 +35,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -80,8 +80,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -124,6 +124,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -275,7 +276,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -323,7 +324,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -440,7 +441,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
 $aeoSummary = [
     'eyebrow' => 'Quiz & eligibility guide',
     'title' => 'How does the TMS & MeRT candidacy quiz work?',
-    'summary' => 'Our 8-question self-screening helps identify whether FDA-cleared repetitive TMS (for major depression or OCD) or EEG-guided MeRT (for autism, PTSD, anxiety, TBI, ADHD, sleep, or cognitive concerns) fits your goals. All results are reviewed privately by Novara Healthcare’s care team.',
+    'summary' => 'Our 8-question self-screening helps identify whether FDA-cleared repetitive TMS (for major depression or OCD) or EEG-guided MeRT (for autism, PTSD, anxiety, TBI, ADHD, sleep, or cognitive concerns) fits your goals. All results are reviewed privately by Novara Healthcareâ€™s care team.',
     'facts' => [
         ['Length', '8 quick questions (~2 minutes)'],
         ['Cost & Obligation', '100% free & confidential; no referral needed'],
@@ -459,7 +460,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <!-- GHL quiz embed (edit questions, scoring and results in GoHighLevel) -->
         <div id="quiz" class="relative">
             <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading quiz…
+                <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading quizâ€¦
             </p>
             <iframe
                 src="https://api.leadconnectorhq.com/widget/quiz/EvWIFcqCBQNdughyEe2S"
@@ -476,7 +477,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <p class="font-bold">Need help right now?</p>
             <p class="mt-2 leading-relaxed text-brand-100/80">If you or someone you know is in crisis or having thoughts of suicide, call or text <a href="tel:988" class="font-bold text-teal-300 underline">988</a> (Suicide &amp; Crisis Lifeline, 24/7). In an emergency, call 911. TMS and MeRT are not emergency treatments.</p>
         </div>
-        <p class="mt-6 text-sm leading-relaxed text-slate-500"><strong class="text-slate-700">Disclaimer:</strong> This questionnaire is for preliminary screening only. It does not provide a diagnosis or confirm eligibility for TMS or MeRT therapy. A qualified healthcare professional will determine treatment suitability following an individual clinical evaluation. Your answers and contact details are shared with Novara Healthcare’s patient team so we can follow up with you. See our <a href="/disclaimer/" class="font-semibold text-brand-700 hover:text-brand-900">medical disclaimer</a>.</p>
+        <p class="mt-6 text-sm leading-relaxed text-slate-500"><strong class="text-slate-700">Disclaimer:</strong> This questionnaire is for preliminary screening only. It does not provide a diagnosis or confirm eligibility for TMS or MeRT therapy. A qualified healthcare professional will determine treatment suitability following an individual clinical evaluation. Your answers and contact details are shared with Novara Healthcareâ€™s patient team so we can follow up with you. See our <a href="/disclaimer/" class="font-semibold text-brand-700 hover:text-brand-900">medical disclaimer</a>.</p>
     </div>
 </section>
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare — Sleep Disorders condition page (built to /healthcare-services/sleep-disorders-treatment/ by build.php)
+ * Novara Healthcare â€” Sleep Disorders condition page (built to /healthcare-services/sleep-disorders-treatment/ by build.php)
  * New page (no WordPress original). Clinic facts and testimonials come from other novarahc.com pages; research is verified on
  * PubMed and quoted from each abstract's conclusion, with stated limitations.
  * CLINICAL REVIEW: MeRT is off-label for sleep disorders; have Novara's clinical team sign off before publishing.
@@ -45,7 +45,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation — mirrors the homepage / novarahc.com */
+/* Main navigation â€” mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -90,8 +90,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -100,11 +100,11 @@ $symptoms = ['Trouble falling asleep', 'Waking during the night', 'Waking too ea
 
 $faqs = [
     ['Is MeRT FDA-cleared for insomnia?', 'No. rTMS, the technology MeRT builds on, is FDA-cleared for major depressive disorder and OCD. Using it for insomnia or other sleep problems is off-label. Research is encouraging but still developing, and results vary.'],
-    ['Can MeRT help if my poor sleep comes from anxiety, depression, PTSD or TBI?', 'Often, yes, that’s where we see it most. Sleep problems frequently travel with these conditions, and because MeRT is personalized to your whole qEEG brain map, better sleep is often one of the first changes patients notice.'],
+    ['Can MeRT help if my poor sleep comes from anxiety, depression, PTSD or TBI?', 'Often, yes, thatâ€™s where we see it most. Sleep problems frequently travel with these conditions, and because MeRT is personalized to your whole qEEG brain map, better sleep is often one of the first changes patients notice.'],
     ['Does MeRT treat sleep apnea?', 'No. Loud snoring, gasping or pauses in breathing during sleep can be signs of sleep apnea, which needs a medical sleep study and specific treatment. Please talk to your doctor if you notice these signs.'],
     ['Will I be able to stop my sleep medication?', 'Some patients report needing less sleep medication after MeRT, but never stop or change medication on your own. Any adjustment should be made with your prescribing provider.'],
     ['Does it replace CBT for insomnia?', 'No. Cognitive behavioral therapy for insomnia (CBT-I) is a first-line treatment, and good sleep habits matter. MeRT can be considered alongside them, especially when sleep problems are linked to other conditions.'],
-    ['How long does treatment take?', 'Relaxed sessions of about 30–45 minutes, typically five days a week over several weeks, with a mid-treatment qEEG to track progress.'],
+    ['How long does treatment take?', 'Relaxed sessions of about 30â€“45 minutes, typically five days a week over several weeks, with a mid-treatment qEEG to track progress.'],
     ['Is it covered by insurance?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
 ];
 
@@ -115,11 +115,11 @@ $quotes = [
 ];
 
 $studies = [
-    ['2026', 'Frontiers in Neuroscience · 23 RCTs, 1,690 adults', 'Efficacy of rTMS for insomnia disorder: a systematic review and meta-analysis', 'Independent rTMS and rTMS-medication combinations significantly improve sleep patterns and rest quality in patients with Insomnia Disorder.', 'https://pubmed.ncbi.nlm.nih.gov/42305778/'],
-    ['2021', 'Sleep Medicine · 36 trials, 2,357 adults', 'The effect of rTMS for insomnia: a systematic review and meta-analysis', 'Our findings indicate that rTMS may be a safe and effective option for insomnia. Further international, multicenter, high-quality RCTs … are needed.', 'https://pubmed.ncbi.nlm.nih.gov/32830052/'],
-    ['2025', 'Sleep Medicine · Double-blind RCT', 'Effects of mPFC-rTMS in chronic insomnia: a randomized, placebo-controlled study', 'mPFC-rTMS maybe an effective and safety therapeutic in chronic insomnia. (Response and remission were higher with active treatment after 4 weeks, but no longer different at 4-week follow-up.)', 'https://pubmed.ncbi.nlm.nih.gov/40774161/'],
-    ['2025', 'Frontiers in Psychiatry · 11 studies, 548 patients', 'rTMS and sleep quality in people with depressive mood', 'rTMS significantly improves sleep quality in patients with more than mild depression.', 'https://pubmed.ncbi.nlm.nih.gov/39980977/'],
-    ['2026', 'Brain and Behavior · Meta-analysis of RCTs', 'High-frequency TMS for depression with insomnia symptoms', 'Very-low to low certainty evidence suggests that left DLPFC-targeted HF-rTMS may improve sleep quality and depressive symptoms in patients with depression and insomnia symptoms, with a favorable safety profile.', 'https://pubmed.ncbi.nlm.nih.gov/42947345/'],
+    ['2026', 'Frontiers in Neuroscience Â· 23 RCTs, 1,690 adults', 'Efficacy of rTMS for insomnia disorder: a systematic review and meta-analysis', 'Independent rTMS and rTMS-medication combinations significantly improve sleep patterns and rest quality in patients with Insomnia Disorder.', 'https://pubmed.ncbi.nlm.nih.gov/42305778/'],
+    ['2021', 'Sleep Medicine Â· 36 trials, 2,357 adults', 'The effect of rTMS for insomnia: a systematic review and meta-analysis', 'Our findings indicate that rTMS may be a safe and effective option for insomnia. Further international, multicenter, high-quality RCTs â€¦ are needed.', 'https://pubmed.ncbi.nlm.nih.gov/32830052/'],
+    ['2025', 'Sleep Medicine Â· Double-blind RCT', 'Effects of mPFC-rTMS in chronic insomnia: a randomized, placebo-controlled study', 'mPFC-rTMS maybe an effective and safety therapeutic in chronic insomnia. (Response and remission were higher with active treatment after 4 weeks, but no longer different at 4-week follow-up.)', 'https://pubmed.ncbi.nlm.nih.gov/40774161/'],
+    ['2025', 'Frontiers in Psychiatry Â· 11 studies, 548 patients', 'rTMS and sleep quality in people with depressive mood', 'rTMS significantly improves sleep quality in patients with more than mild depression.', 'https://pubmed.ncbi.nlm.nih.gov/39980977/'],
+    ['2026', 'Brain and Behavior Â· Meta-analysis of RCTs', 'High-frequency TMS for depression with insomnia symptoms', 'Very-low to low certainty evidence suggests that left DLPFC-targeted HF-rTMS may improve sleep quality and depressive symptoms in patients with depression and insomnia symptoms, with a favorable safety profile.', 'https://pubmed.ncbi.nlm.nih.gov/42947345/'],
 ];
 
 /* ---------- Structured data ---------- */
@@ -158,7 +158,7 @@ $schema = [
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare — Washington DC Metro',
+                'name'  => 'Novara Healthcare â€” Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
@@ -185,6 +185,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
     <meta charset="UTF-8">
     <!-- Cookie consent: must load before any analytics or ad tags -->
     <script src="/assets/js/consent.js" data-privacy-url="/privacy/#cookies"></script>
+<?php novara_google_tag(); ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(novara_fit_title($page['title'])) ?></title>
     <meta name="description" content="<?= e(novara_fit_desc($page['desc'])) ?>">
@@ -338,7 +339,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -386,7 +387,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -494,7 +495,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                 Sleep disorder treatment in Sugar Land, TX &amp; <em class="text-teal-200">Gambrills, MD</em>
             </h1>
             <p class="hero-in mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_16px_rgba(6,26,53,.6)] [animation-delay:.2s] sm:text-xl">
-                When your mind won’t switch off at night, EEG-guided MeRT offers a non-invasive, drug-free way to help restore healthier rhythms.
+                When your mind wonâ€™t switch off at night, EEG-guided MeRT offers a non-invasive, drug-free way to help restore healthier rhythms.
             </p>
 
             <div class="hero-in mt-10 flex w-full flex-col justify-center gap-3 [animation-delay:.3s] sm:w-auto sm:flex-row">
@@ -504,11 +505,11 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                 </a>
                 <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">Call <?= e($site['phone']) ?></a>
             </div>
-            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Drug-free · EEG-guided · Often one of the earliest reported gains</p>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Drug-free Â· EEG-guided Â· Often one of the earliest reported gains</p>
 
             <a href="#stories" class="hero-in mt-8 flex items-center gap-2 text-sm font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline [animation-delay:.4s]">
                 <?= str_replace('text-amber-400', 'text-amber-300', $stars) ?>
-                “I was able to … sleep through the night without medication” · Army Veteran
+                â€œI was able to â€¦ sleep through the night without medicationâ€ Â· Army Veteran
             </a>
         </div>
 
@@ -516,7 +517,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
             <?php foreach ([
                 ['Drug-free', 'non-invasive, no sedation'],
                 ['Better sleep', 'often one of the first changes'],
-                ['30–45 min', 'sessions, no downtime'],
+                ['30â€“45 min', 'sessions, no downtime'],
                 ['EEG-guided', 'personalized to your brain map'],
             ] as $i => [$big, $small]): ?>
             <div class="px-5 py-5 sm:px-7 <?= $i % 2 ? 'border-l border-white/15' : '' ?> <?= $i >= 2 ? 'border-t border-white/15 lg:border-t-0' : '' ?> <?= $i === 2 ? 'lg:border-l' : '' ?>">
@@ -531,12 +532,12 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <?php
 $aeo = [
     'bg'       => 'bg-sand-50',
-    'label'    => 'Quick Answer · Insomnia & Sleep',
+    'label'    => 'Quick Answer Â· Insomnia & Sleep',
     'right'    => 'Sugar Land, TX & Gambrills, MD',
     'question' => 'How does EEG-guided MeRT address chronic insomnia and disrupted sleep?',
-    'answer'   => '<strong class="font-semibold text-brand-950">MeRT therapy</strong> uses a painless qEEG brain map and EKG to identify hyper-aroused or desynchronized brainwave rhythms behind poor sleep—especially alongside anxiety, depression, PTSD, or TBI. Offered off-label in Sugar Land, TX and Gambrills, MD, 30–45 minute sessions are drug-free and non-invasive.',
+    'answer'   => '<strong class="font-semibold text-brand-950">MeRT therapy</strong> uses a painless qEEG brain map and EKG to identify hyper-aroused or desynchronized brainwave rhythms behind poor sleepâ€”especially alongside anxiety, depression, PTSD, or TBI. Offered off-label in Sugar Land, TX and Gambrills, MD, 30â€“45 minute sessions are drug-free and non-invasive.',
     'facts'    => [
-        ['Session Format', '30–45 min Mon–Fri, no sedation'],
+        ['Session Format', '30â€“45 min Monâ€“Fri, no sedation'],
         ['Note on Apnea', 'Does not treat obstructive sleep apnea'],
         ['Co-Occurring', 'Targets sleep alongside mood, PTSD & TBI'],
         ['FDA Clarity', 'Off-label for insomnia; results vary'],
@@ -566,12 +567,12 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <img src="/assets/img/sleep/sleep-tired.jpg" alt="A tired woman peeking out from under a white duvet" width="960" height="641" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
                 </div>
                 <figcaption class="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/90 p-4 text-sm text-brand-950 shadow-soft backdrop-blur sm:right-auto sm:max-w-xs">
-                    <span class="font-display text-lg italic">“Years of sleeplessness, constant worry, and struggle with everyday life.”</span>
+                    <span class="font-display text-lg italic">â€œYears of sleeplessness, constant worry, and struggle with everyday life.â€</span>
                 </figcaption>
             </figure>
 
             <div class="lg:col-span-5 lg:col-start-8">
-                <h2 id="und-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">When rest won’t <em class="text-brand-600">come.</em></h2>
+                <h2 id="und-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">When rest wonâ€™t <em class="text-brand-600">come.</em></h2>
                 <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">Insomnia, trouble falling or staying asleep, or sleep that never feels restful, affects mood, focus, health and relationships. It often travels with anxiety, depression, PTSD, TBI or autism, each making the other harder.</p>
                 <p class="reveal mt-8 text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">Common signs</p>
                 <ul class="reveal mt-4 grid grid-cols-2 gap-3">
@@ -596,7 +597,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                         ['Traumatic brain injury', '/healthcare-services/traumatic-brain-injury-treatment/'],
                         ['Autism', '/healthcare-services/autism-therapy/'],
                     ] as [$t, $h]): ?>
-                    <li><a href="<?= e($h) ?>" class="inline-flex items-center gap-1.5 rounded-full bg-sand-50 px-4 py-2 text-sm font-semibold text-brand-900 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white hover:ring-brand-700"><?= e($t) ?> <span aria-hidden="true">→</span></a></li>
+                    <li><a href="<?= e($h) ?>" class="inline-flex items-center gap-1.5 rounded-full bg-sand-50 px-4 py-2 text-sm font-semibold text-brand-900 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white hover:ring-brand-700"><?= e($t) ?> <span aria-hidden="true">â†’</span></a></li>
                     <?php endforeach; ?>
                 </ul>
                 <p class="reveal mt-8 rounded-2xl bg-amber-50 p-5 text-[15px] leading-relaxed text-amber-900 ring-1 ring-amber-200"><strong>Snoring, gasping or pauses in breathing?</strong> These can be signs of sleep apnea, which needs a medical sleep study and specific treatment. MeRT does not treat sleep apnea.</p>
@@ -622,9 +623,9 @@ include __DIR__ . '/partials/aeo-summary.php';
 
         <ol class="mt-16 grid gap-10 border-t border-white/10 pt-12 md:grid-cols-3 md:gap-8" data-stagger>
             <?php foreach ([
-                ['Map', 'A painless qEEG brain map and EKG record your brain’s electrical activity and heart rhythm.'],
+                ['Map', 'A painless qEEG brain map and EKG record your brainâ€™s electrical activity and heart rhythm.'],
                 ['Personalize', 'Location, frequency and intensity of stimulation are tuned to your own brainwaves.'],
-                ['Rebalance', 'Relaxed 30–45 minute sessions, typically five days a week, with a mid-treatment qEEG to track progress.'],
+                ['Rebalance', 'Relaxed 30â€“45 minute sessions, typically five days a week, with a mid-treatment qEEG to track progress.'],
             ] as $i => [$t, $d]): ?>
             <li class="reveal">
                 <span class="font-display text-5xl italic leading-none text-teal-300/50">0<?= $i + 1 ?></span>
@@ -649,7 +650,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-5">
                 <div class="lg:sticky lg:top-32">
-                    <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">“He slept through <em class="text-brand-600">the night.</em>”</h2>
+                    <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">â€œHe slept through <em class="text-brand-600">the night.</em>â€</h2>
                     <img src="/assets/img/sleep/sleep-morning.jpg" alt="A woman stretching her arms up in the morning sunshine" width="960" height="640" loading="lazy" decoding="async" class="reveal mt-10 aspect-[4/3] w-full rounded-[2rem] object-cover">
                 </div>
             </div>
@@ -657,7 +658,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <?php foreach ($quotes as [$q, $who]): ?>
                 <figure class="reveal border-l-2 border-teal-400 pl-6">
                     <?= $stars ?>
-                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">“<?= e($q) ?>”</blockquote>
+                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">â€œ<?= e($q) ?>â€</blockquote>
                     <figcaption class="mt-3 text-sm font-semibold text-slate-500"><?= e($who) ?></figcaption>
                 </figure>
                 <?php endforeach; ?>
@@ -670,7 +671,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- Video lightbox -->
 <dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Video">
     <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
-    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">âœ•</button>
 </dialog>
 
 <!-- ===================== Research ===================== -->
@@ -691,10 +692,10 @@ include __DIR__ . '/partials/aeo-summary.php';
             <ol class="border-b border-brand-900/10 lg:col-span-8" id="study-list">
                 <?php foreach ($studies as $i => [$year, $src, $title, $quote, $url]): ?>
                 <li class="reveal border-t border-brand-900/10 py-6 <?= $i >= 4 ? 'study-more hidden' : '' ?>">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> · <?= e($src) ?></p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> Â· <?= e($src) ?></p>
                     <h3 class="mt-2 font-display text-xl font-normal leading-snug text-brand-950 sm:text-2xl"><?= e($title) ?></h3>
-                    <p class="mt-2 leading-relaxed text-slate-600">“<?= e($quote) ?>”</p>
-                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read on PubMed <span aria-hidden="true">↗</span></a>
+                    <p class="mt-2 leading-relaxed text-slate-600">â€œ<?= e($quote) ?>â€</p>
+                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read on PubMed <span aria-hidden="true">â†—</span></a>
                 </li>
                 <?php endforeach; ?>
                 <li class="border-t border-brand-900/10 py-6">
@@ -747,11 +748,11 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-6">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="cta-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-6xl">Take the first step toward <em class="text-teal-300">restful nights.</em></h2>
-                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about MeRT for insomnia and sleep problems. We’ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
+                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about MeRT for insomnia and sleep problems. Weâ€™ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
                 <dl class="reveal mt-10 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Mon–Fri, 9:00am–5:00pm</dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX · Gambrills, MD</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Monâ€“Fri, 9:00amâ€“5:00pm</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX Â· Gambrills, MD</dd></div>
                 </dl>
                 <p class="reveal mt-6 text-xs text-white/45">If you or someone you know is in crisis, call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7). MeRT is not an emergency treatment.</p>
             </div>
@@ -761,11 +762,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">See if MeRT is right for you</p>
-                        <p class="mt-1 text-sm text-white/70">Free consultation · No obligation · Takes 30 seconds</p>
+                        <p class="mt-1 text-sm text-white/70">Free consultation Â· No obligation Â· Takes 30 seconds</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -850,7 +851,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit â†—</a>
             </div>
         </div>
 
