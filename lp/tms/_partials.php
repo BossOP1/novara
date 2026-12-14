@@ -23,6 +23,7 @@ $lp = [
     'street'    => '2401 Brandermill Suite 330',
     'city'      => 'Gambrills, MD 21054',
     'hours'     => 'Mon–Fri, 9:00am–5:00pm',
+    'hours_short' => 'Mon–Fri, 9am–5pm', // top strip
     'maps'      => 'https://www.google.com/maps/search/?api=1&query=2401+Brandermill+Blvd+Suite+330+Gambrills+MD+21054',
     'map_embed' => 'https://www.google.com/maps?q=2401+Brandermill+Blvd+%23330,+Gambrills,+MD+21054&output=embed',
     // Region code, place name and coordinates for the geo meta tags
@@ -160,7 +161,7 @@ function lp_header(array $lp, bool $showCta = true): void { ?>
     <div class="bg-teal-400 text-brand-950">
         <p class="mx-auto flex max-w-6xl items-center justify-center gap-2 px-4 py-1.5 text-center text-[12.5px] font-bold sm:text-[13px]">
             <svg class="h-3.5 w-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.75 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.17 0l-2.8 2.03c-.78.57-1.83-.2-1.53-1.12l1.07-3.29a1 1 0 00-.37-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg>
-            Free TMS consultation in <?= e($lp['area']) ?><span class="hidden sm:inline"> · Mon–Fri, 9am–5pm</span>
+            Free TMS consultation in <?= e($lp['area']) ?><span class="hidden sm:inline"> · <?= e($lp['hours_short']) ?></span>
         </p>
     </div>
     <!-- Main bar: logo + trust + form button. No menu, so visitors stay on the page. -->
