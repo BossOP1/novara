@@ -138,6 +138,7 @@ $pages = [
     'condloc/gambrills-sleep.php'       => 'locations/washington-dc-metro/sleep-insomnia-treatment/index.html',
     'lp/tms/index.php'            => 'lp/tms/index.html',
     'lp/tms/thank-you.php'        => 'lp/tms/thank-you/index.html',
+    'lp/tms-sugar-land/index.php' => 'lp/tms-sugar-land/index.html',
 ];
 
 foreach ($pages as $src => $dest) {

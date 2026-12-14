@@ -1,6 +1,7 @@
 <?php
 /**
- * Shared config + layout for the Maryland (Gambrills, MD) TMS landing page (index.php, thank-you.php).
+ * Shared config + layout for the TMS landing pages. The values below are for Maryland (Gambrills, MD);
+ * ../tms-sugar-land/index.php reuses this file and replaces them with the Sugar Land, TX ones.
  *
  * Every clinical statement on these pages is taken from novarahc.com (TMS page, FAQ)
  * and must still be approved by Novara's clinical team before ads go live.
@@ -24,6 +25,8 @@ $lp = [
     'hours'     => 'Mon–Fri, 9:00am–5:00pm',
     'maps'      => 'https://www.google.com/maps/search/?api=1&query=2401+Brandermill+Blvd+Suite+330+Gambrills+MD+21054',
     'map_embed' => 'https://www.google.com/maps?q=2401+Brandermill+Blvd+%23330,+Gambrills,+MD+21054&output=embed',
+    // Region code, place name and coordinates for the geo meta tags
+    'geo'       => ['US-MD', 'Gambrills, Maryland', '39.0762;-76.6694'],
     'img'       => $lpBase . 'img/',
     // Static (Netlify) build posts to Netlify Forms and lands on <base>thank-you/.
     'thanks'    => $isStatic ? $lpBase . 'thank-you/' : 'thank-you.php',
@@ -50,9 +53,9 @@ function lp_head(array $lp, string $title, string $desc, string $extraHead = '',
     <meta name="description" content="<?= e($desc) ?>">
     <meta name="keywords" content="<?= e($keywords) ?>">
     <meta name="author" content="Novara Healthcare — Clinical Review by Dr. Gabriel N. Agbanyim, MD">
-    <meta name="geo.region" content="US-MD">
-    <meta name="geo.placename" content="Gambrills, Maryland">
-    <meta name="geo.position" content="39.0762;-76.6694">
+    <meta name="geo.region" content="<?= e($lp['geo'][0]) ?>">
+    <meta name="geo.placename" content="<?= e($lp['geo'][1]) ?>">
+    <meta name="geo.position" content="<?= e($lp['geo'][2]) ?>">
     <!-- Paid-traffic landing page: kept out of search so it doesn't compete with the main site -->
     <meta name="robots" content="noindex, follow">
     <?php if ($lp['lp_url'] !== ''): ?><link rel="canonical" href="<?= e($lp['lp_url']) ?>"><?php endif; ?>
