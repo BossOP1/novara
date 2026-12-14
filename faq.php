@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare â€” FAQ (built to /faq/ by build.php)
+ * Novara Healthcare — FAQ (built to /faq/ by build.php)
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
  * MeRT answers from novarahc.com/faq/; TMS answers from the TMS therapy page.
  */
@@ -35,7 +35,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation â€” mirrors the homepage / novarahc.com */
+/* Main navigation — mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -80,8 +80,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -98,25 +98,25 @@ $seoKeywords = 'MeRT FAQ, TMS FAQ, MeRT therapy side effects safety, is TMS cove
    [question, answer, optional bullet list] */
 $groups = [
     'mert' => ['About MeRT', 'What it is and how it works', [
-        ['What is MeRT treatment and how does it work?', 'MeRT stands for Magnetic e-Resonance Therapy. MeRT treatment combines technologies of repetitive transcranial magnetic stimulation (rTMS, an FDA-cleared therapy), Quantitative Electroencephalogram (qEEG), and Electrocardiogram (ECG/EKG) to deliver treatments tailored for each individualâ€™s unique brain pattern. The treatment protocol is aimed at restoring the brain to its optimal state, which can lead to significant clinical improvements.'],
-        ['How is MeRT treatment different from rTMS?', 'Unlike standard rTMS therapy, which delivers stimulation to one location at a fixed frequency for all patients, MeRT treatment individualizes the treatment frequency and location based on each clientâ€™s Quantitative EEG and ECG. This results in a â€œcustom-fitâ€ MeRT treatment protocol as opposed to the â€œone-size-fits-allâ€ approach of rTMS.'],
+        ['What is MeRT treatment and how does it work?', 'MeRT stands for Magnetic e-Resonance Therapy. MeRT treatment combines technologies of repetitive transcranial magnetic stimulation (rTMS, an FDA-cleared therapy), Quantitative Electroencephalogram (qEEG), and Electrocardiogram (ECG/EKG) to deliver treatments tailored for each individual’s unique brain pattern. The treatment protocol is aimed at restoring the brain to its optimal state, which can lead to significant clinical improvements.'],
+        ['How is MeRT treatment different from rTMS?', 'Unlike standard rTMS therapy, which delivers stimulation to one location at a fixed frequency for all patients, MeRT treatment individualizes the treatment frequency and location based on each client’s Quantitative EEG and ECG. This results in a “custom-fit” MeRT treatment protocol as opposed to the “one-size-fits-all” approach of rTMS.'],
         ['What takes place during a typical MeRT treatment session?', 'Cortical MeRT treatment delivers magnetic pulses to specifically targeted areas of the brain via a coil that sits on the head at a particular location. The session lasts approximately thirty minutes.'],
-        ['What benefits may result from MeRT treatment?', 'Results are individual in nature, depending on the initial presenting symptoms and the patientâ€™s current status of functioning. As with any treatment intervention, it isnâ€™t 100% effective for all patients. Some patients will not respond to treatment. Some may show improvement well after completing 6 weeks of therapy. Common benefits of functional recovery include:', ['Increased sleep quality / duration', 'Increased motivation', 'Increased attention span', 'Increased concentration and focus', 'Increased sociability', 'Increased emotional stability', 'Increased ability to adapt to change', 'Improvement in clarity of thought', 'Improvement in mood', 'Improved self-confidence and self-esteem', 'Reduction of anxiety']],
-        ['What are the side effects of the treatment?', 'From our current data, side effects are few and generally mild. The most commonly reported side effect is a mild tension headache at the site of stimulation, which can last 1â€“2 hours and responds well to over-the-counter analgesics. Other possible side effects are hyperactivity, increased agitation, euphoria, or very rarely a seizure (1:100,000).'],
+        ['What benefits may result from MeRT treatment?', 'Results are individual in nature, depending on the initial presenting symptoms and the patient’s current status of functioning. As with any treatment intervention, it isn’t 100% effective for all patients. Some patients will not respond to treatment. Some may show improvement well after completing 6 weeks of therapy. Common benefits of functional recovery include:', ['Increased sleep quality / duration', 'Increased motivation', 'Increased attention span', 'Increased concentration and focus', 'Increased sociability', 'Increased emotional stability', 'Increased ability to adapt to change', 'Improvement in clarity of thought', 'Improvement in mood', 'Improved self-confidence and self-esteem', 'Reduction of anxiety']],
+        ['What are the side effects of the treatment?', 'From our current data, side effects are few and generally mild. The most commonly reported side effect is a mild tension headache at the site of stimulation, which can last 1–2 hours and responds well to over-the-counter analgesics. Other possible side effects are hyperactivity, increased agitation, euphoria, or very rarely a seizure (1:100,000).'],
     ]],
     'tms' => ['TMS therapy', 'FDA-cleared treatment for depression', [
         ['Is TMS FDA-cleared?', 'Yes. TMS is FDA-cleared to treat major depressive disorder in adults who have not improved enough with antidepressant medication. Other uses, including MeRT for autism, PTSD or TBI, are not FDA-cleared indications.'],
         ['How does TMS work?', 'TMS delivers focused magnetic pulses to areas of the brain linked to mood regulation, such as the prefrontal cortex. The pulses stimulate neural activity and encourage brain cells to communicate and form new connections, a process called neuroplasticity.'],
         ['Does TMS hurt?', 'You stay awake and seated. Most people feel a gentle tapping on the scalp. The most commonly reported side effect is a mild headache at the treatment site that usually passes within a few hours. Serious side effects such as seizures are very rare.'],
-        ['How long does TMS treatment take?', 'Each session lasts about 20â€“40 minutes. Patients typically come in five days a week for several weeks. Your clinician confirms the exact schedule.'],
-        ['Is TMS right for me?', 'Thatâ€™s decided by our clinical team after an assessment. TMS isnâ€™t suitable for everyone, for example people with certain implants or metal in or near the head. A free consultation is the first step to finding out.'],
+        ['How long does TMS treatment take?', 'Each session lasts about 20–40 minutes. Patients typically come in five days a week for several weeks. Your clinician confirms the exact schedule.'],
+        ['Is TMS right for me?', 'That’s decided by our clinical team after an assessment. TMS isn’t suitable for everyone, for example people with certain implants or metal in or near the head. A free consultation is the first step to finding out.'],
     ]],
     'results' => ['Treatment & results', 'Timing, duration and consistency', [
-        ['How soon after I start MeRT treatment should I expect to see a response?', 'Every individualâ€™s response to treatment is different. However, some response is typically observed during the assessment week.'],
-        ['For how long should I receive MeRT treatment to achieve the best results?', 'Overall duration of treatment is based on an individualâ€™s response rate. Length of treatment will be decided by the clinician and patient after reviewing clinical and EEG changes. It is commonly recommended to do at least 6 weeks (27 daily MeRT treatment sessions) of therapy.'],
+        ['How soon after I start MeRT treatment should I expect to see a response?', 'Every individual’s response to treatment is different. However, some response is typically observed during the assessment week.'],
+        ['For how long should I receive MeRT treatment to achieve the best results?', 'Overall duration of treatment is based on an individual’s response rate. Length of treatment will be decided by the clinician and patient after reviewing clinical and EEG changes. It is commonly recommended to do at least 6 weeks (27 daily MeRT treatment sessions) of therapy.'],
         ['How long will the effects of MeRT treatment last?', 'Results vary per individual. In general, the longer the length of treatment, the longer the changes remain, especially if receiving treatment for greater than one month. If a reduction in positive gains is noted after leaving Novara Healthcare, clients may return for additional treatment.'],
         ['Will missing one MeRT treatment affect my results?', 'Consistency of treatment is important, especially during the first assessment week of treatment. However, outside of the assessment period, missing one day of treatment should not affect overall results.'],
-        ['Why do I have to keep my eyes closed during MeRT treatment stimulation?', 'The treatment is most effective when the individualâ€™s brain is in a calm, awake state, without receiving and processing too much information. Therefore, the treatment should be administered with the client sitting awake in a chair with their eyes closed (reduced visual information) during the MeRT treatment stimulation (5-second periods).'],
+        ['Why do I have to keep my eyes closed during MeRT treatment stimulation?', 'The treatment is most effective when the individual’s brain is in a calm, awake state, without receiving and processing too much information. Therefore, the treatment should be administered with the client sitting awake in a chair with their eyes closed (reduced visual information) during the MeRT treatment stimulation (5-second periods).'],
         ['Does my child still get the benefits of MeRT treatment if they do not close their eyes?', 'Yes, the treatment will still be effective with eyes open, but to maximize the effects we recommend that patients close their eyes during the MeRT treatment stimulation (5-second periods).'],
     ]],
     'prep' => ['Before & during treatment', 'Medications, devices and routines', [
@@ -124,11 +124,11 @@ $groups = [
         ['Should I continue other medical or therapeutic treatments and activities while receiving MeRT treatment?', 'We do not advise making any changes to your normal routine without first seeking the guidance and direction of your primary medical provider.'],
         ['Should I be concerned if I have a pacemaker?', 'Notify the clinician during your intake session if you have a pacemaker or other internal electric device.'],
         ['Can I wear eyeglasses, earrings, jewelry, or hearing aids during MeRT treatment?', 'It is not necessary to remove eyeglasses, earrings, or jewelry, but it is recommended. It is recommended to remove hearing aids during treatment.'],
-        ['Why is it important to eat after a MeRT treatment session?', 'You should eat a snack soon after a MeRT session in order to replenish your bodyâ€™s glucose stores that may be decreased during the treatment session. This is especially important if you feel light-headed or tired after treatment.'],
+        ['Why is it important to eat after a MeRT treatment session?', 'You should eat a snack soon after a MeRT session in order to replenish your body’s glucose stores that may be decreased during the treatment session. This is especially important if you feel light-headed or tired after treatment.'],
         ['Will MeRT treatment affect my appetite?', 'A change in appetite might be noticed as a by-product of decreased anxiety or increased energy level and motivation.'],
     ]],
     'sleep' => ['Sleep & morning light', 'Habits that support your results', [
-        ['How does morning light help me?', 'Exposure to morning sunlight (blue light) regulates your circadian rhythm to keep you alert and awake during the day and help you sleep well at night. Blue light exposure from electronic gadgets and screens after sunset is counterproductive to obtaining quality sleep. It is highly recommended to limit the use of electronic devices 1â€“2 hours prior to bedtime or use the blue light filter on electronic devices (on Apple devices it is called â€œNight Shiftâ€).'],
+        ['How does morning light help me?', 'Exposure to morning sunlight (blue light) regulates your circadian rhythm to keep you alert and awake during the day and help you sleep well at night. Blue light exposure from electronic gadgets and screens after sunset is counterproductive to obtaining quality sleep. It is highly recommended to limit the use of electronic devices 1–2 hours prior to bedtime or use the blue light filter on electronic devices (on Apple devices it is called “Night Shift”).'],
         ['Why is sleep important, especially between 10pm and 2am?', 'People are in their deepest sleep in the earlier parts of the night. Deep sleep allows your body to regenerate and allows the brain to rest and recharge. If your brain does not get enough rest, it will not function optimally. Maintaining healthy sleep habits plays an important role in obtaining the best results from MeRT treatment.'],
         ['If I already sleep well, do I still need the morning light?', 'Yes. Although you may be sleeping through the night, your sleep may not necessarily be deep or restful. Morning light will help regulate your sleep-wake cycle and improve the quality of your sleep.'],
         ['Do I still get the benefits of morning light if it is overcast?', 'Yes, the blue light penetrates through the clouds.'],
@@ -138,15 +138,15 @@ $groups = [
     'safety' => ['Safety & eligibility', 'Who can be treated', [
         ['What ages do you accept for treatment?', 'We treat children 3 years and up.'],
         ['Do you treat children for any conditions other than ADHD and/or Autism Spectrum Disorder?', 'No, we currently only treat children for ADHD and/or Autism.'],
-        ['If Iâ€™m pregnant, can I bring my child in for MeRT therapy?', 'No. If you are pregnant, you should arrange for another trusted family member to bring the child in for therapy sessions.'],
+        ['If I’m pregnant, can I bring my child in for MeRT therapy?', 'No. If you are pregnant, you should arrange for another trusted family member to bring the child in for therapy sessions.'],
         ['What are the absolute contraindications?', 'Absolute contraindications for cortical MeRT treatment:', ['Pacemaker', 'Defibrillator', 'Vagal nerve stimulator', 'VP shunt / magnetic intracranial shunts', 'Deep brain stimulator', 'Epidural cortical stimulator', 'Steel shunts/stents', 'Cranial metal fragments (i.e. shrapnel, excluding titanium)', 'Cochlear implant', 'Aneurysm clips, coils, pipelines flow diversion', 'Pregnant or breastfeeding', 'Primary brain cancer / metastatic lesions in brain (unless palliative care)', 'Magnetic dental implants', 'Implanted cardioverter defibrillators (ICD)', 'Ocular implants', 'Suicide attempts']],
-        ['What are the relative contraindications?', 'Relative contraindications require closer protocol attention and may or may not disqualify someone from receiving cortical MeRT treatment, depending on the doctorâ€™s discretion and the personâ€™s individual condition. These include:', ['History of seizure or seizure disorder', 'Titanium shunts/stents', 'Spinal cord stimulator', 'Hearing aids', 'Ferrous cortical implants', 'Magnetic ink tattoo', 'Bipolar disorder type I/II', 'Baha implant', 'Suicidal ideation']],
+        ['What are the relative contraindications?', 'Relative contraindications require closer protocol attention and may or may not disqualify someone from receiving cortical MeRT treatment, depending on the doctor’s discretion and the person’s individual condition. These include:', ['History of seizure or seizure disorder', 'Titanium shunts/stents', 'Spinal cord stimulator', 'Hearing aids', 'Ferrous cortical implants', 'Magnetic ink tattoo', 'Bipolar disorder type I/II', 'Baha implant', 'Suicidal ideation']],
     ]],
     'cost' => ['Cost & insurance', 'Coverage and payment', [
         ['Which insurance plans do you accept?', 'Plans we currently accept by location:', ['Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare, TRICARE / TriWest / VACCN', 'Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN, Humana Military', 'We also accept HSA, CareCredit, and credit and debit cards']],
         ['Does insurance cover MeRT and TMS?', 'Coverage depends on your plan, your condition and the treatment. Our team will verify your benefits before you start, so you know what to expect.'],
         ['What payment forms do you accept?', 'Health Savings Accounts (HSA), CareCredit, credit cards, and debit cards.'],
-        ['Is the first consultation free?', 'Yes. Your first consultation is free and thereâ€™s no obligation. Itâ€™s a chance to ask questions and find out whether MeRT or TMS may be a fit.'],
+        ['Is the first consultation free?', 'Yes. Your first consultation is free and there’s no obligation. It’s a chance to ask questions and find out whether MeRT or TMS may be a fit.'],
     ]],
 ];
 $total = array_sum(array_map(fn($g) => count($g[2]), $groups));
@@ -346,7 +346,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -394,7 +394,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -485,7 +485,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                     Frequently asked questions
                 </span>
                 <span class="hero-in mt-7 block text-balance font-display text-[3rem] font-normal leading-[1] tracking-[-0.03em] text-brand-950 [animation-delay:.1s] sm:text-7xl lg:text-[5.5rem]">
-                    Questions? <em class="text-teal-600">Weâ€™ve got answers.</em>
+                    Questions? <em class="text-teal-600">We’ve got answers.</em>
                 </span>
             </h1>
             <div class="hero-in [animation-delay:.2s] lg:col-span-5 lg:pb-3">
@@ -501,7 +501,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
         <label class="hero-in relative mt-12 block [animation-delay:.3s]">
             <span class="sr-only">Search the FAQ</span>
             <svg class="pointer-events-none absolute left-6 top-1/2 h-6 w-6 -translate-y-1/2 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-            <input id="faq-search" type="search" placeholder="Search <?= $total ?> questions, e.g. â€œside effectsâ€, â€œsleepâ€, â€œinsuranceâ€" class="w-full rounded-full border-0 bg-white py-5 pl-16 pr-6 text-lg text-brand-950 shadow-soft ring-1 ring-brand-900/5 placeholder:text-slate-400 focus:ring-2 focus:ring-teal-500">
+            <input id="faq-search" type="search" placeholder="Search <?= $total ?> questions, e.g. “side effects”, “sleep”, “insurance”" class="w-full rounded-full border-0 bg-white py-5 pl-16 pr-6 text-lg text-brand-950 shadow-soft ring-1 ring-brand-900/5 placeholder:text-slate-400 focus:ring-2 focus:ring-teal-500">
         </label>
         <p id="faq-count" class="mt-4 hidden pl-6 text-sm font-semibold text-slate-500" aria-live="polite"></p>
     </div>
@@ -514,7 +514,7 @@ $aeoSummary = [
     'facts' => [
         ['Session Comfort', 'Awake, alert, zero anesthesia, resume driving immediately'],
         ['Side Effects', 'Mild transient headache or scalp tapping sensitivity only'],
-        ['MeRT Schedule', 'Monâ€“Fri ~30â€“45 min/day; 2-week clinical EEG reassessment cycles'],
+        ['MeRT Schedule', 'Mon–Fri ~30–45 min/day; 2-week clinical EEG reassessment cycles'],
         ['Financing & Cost', 'Insurance coverage options for FDA-cleared rTMS + CareCredit'],
     ],
     'primaryCta' => ['#consult', 'Ask a Specialist Free'],
@@ -537,7 +537,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 </ul>
                 <div class="mt-8 hidden rounded-[1.5rem] bg-brand-950 p-6 text-white lg:block">
                     <p class="font-display text-xl">Still have questions?</p>
-                    <p class="mt-2 text-sm leading-relaxed text-white/65">Our New Patient Coordinator is here Monâ€“Fri, 9â€“5.</p>
+                    <p class="mt-2 text-sm leading-relaxed text-white/65">Our New Patient Coordinator is here Mon–Fri, 9–5.</p>
                     <a href="tel:<?= e($site['phone_raw']) ?>" class="mt-4 block font-display text-2xl text-teal-300 hover:text-white"><?= e($site['phone']) ?></a>
                     <a href="#consult" class="mt-4 inline-flex rounded-full bg-teal-300 px-4 py-2 text-sm font-extrabold text-brand-950 transition hover:bg-white">Send a message</a>
                 </div>
@@ -721,7 +721,7 @@ include __DIR__ . '/partials/consult-form.php';
             items.forEach(d => { const hit = !q || d.dataset.text.includes(q); d.hidden = !hit; if (hit) n++; d.open = !!q && hit && n <= 3; });
             groups.forEach(g => g.hidden = !g.querySelector('.faq-item:not([hidden])'));
             count.classList.toggle('hidden', !q);
-            count.textContent = n + (n === 1 ? ' question matches' : ' questions match') + ' â€œ' + input.value.trim() + 'â€';
+            count.textContent = n + (n === 1 ? ' question matches' : ' questions match') + ' “' + input.value.trim() + '”';
             empty.classList.toggle('hidden', n > 0);
         });
         const links = document.querySelectorAll('[data-topic-link]');

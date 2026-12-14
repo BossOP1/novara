@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/seo-head.php';
 /**
- * Novara Healthcare â€” shared legal-page template (Disclaimer, Privacy Policy, Terms of Service).
+ * Novara Healthcare — shared legal-page template (Disclaimer, Privacy Policy, Terms of Service).
  * The including file sets $doc. DRAFT TEXT: written for this site because the Termageddon embeds on the
  * WordPress site are broken (policy IDs return 404). Have Novara's attorney review before launch.
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
@@ -36,7 +36,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation â€” mirrors the homepage / novarahc.com */
+/* Main navigation — mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -81,8 +81,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -279,7 +279,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -327,7 +327,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -478,7 +478,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
             <!-- Contact -->
             <div class="mt-6 rounded-[1.75rem] bg-brand-950 p-8 text-white sm:p-10">
                 <p class="font-display text-2xl">Questions about this policy?</p>
-                <p class="mt-3 leading-relaxed text-brand-100/75">Contact Novara Healthcare and weâ€™ll be glad to help.</p>
+                <p class="mt-3 leading-relaxed text-brand-100/75">Contact Novara Healthcare and we’ll be glad to help.</p>
                 <dl class="mt-6 grid gap-4 text-sm sm:grid-cols-3">
                     <div><dt class="text-white/50">Email</dt><dd class="mt-1"><a href="mailto:<?= e($site['email']) ?>" class="font-semibold hover:text-teal-300"><?= e($site['email']) ?></a></dd></div>
                     <div><dt class="text-white/50">Phone</dt><dd class="mt-1"><a href="tel:<?= e($site['phone_raw']) ?>" class="font-semibold hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
@@ -494,7 +494,7 @@ $consultCfg = [
     'bg' => 'bg-white',
     'eyebrow' => 'Free consultation',
     'title' => 'Need help or ready to <em class="text-teal-300">schedule?</em>',
-    'text' => 'Submit a request below to connect directly with Novara Healthcareâ€™s New Patient Coordinator in Sugar Land, TX or Gambrills, MD.',
+    'text' => 'Submit a request below to connect directly with Novara Healthcare’s New Patient Coordinator in Sugar Land, TX or Gambrills, MD.',
 ];
 include __DIR__ . '/consult-form.php';
 ?>

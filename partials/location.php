@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare â€” shared clinic location template.
+ * Novara Healthcare — shared clinic location template.
  * Included by locations-sugar-land.php and locations-gambrills.php, which set $loc.
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
  * Content from novarahc.com/locations/houston-sugar-land-tx/ and /locations/washington-dc-metro/.
@@ -39,7 +39,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation â€” mirrors the homepage / novarahc.com */
+/* Main navigation — mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -84,8 +84,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -115,7 +115,7 @@ $schema = [
         [
             '@type'     => 'MedicalClinic',
             '@id'       => $page['url'] . '#clinic',
-            'name'      => 'Novara Healthcare â€” ' . $loc['city'],
+            'name'      => 'Novara Healthcare — ' . $loc['city'],
             'parentOrganization' => ['@id' => $site['url'] . '#clinic'],
             'url'       => $page['url'],
             'image'     => array_map(fn($g) => rtrim($site['url'], '/') . $g[0], array_merge($loc['gallery'], $loc['tour'] ?? [])),
@@ -316,7 +316,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -364,7 +364,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -476,13 +476,13 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                     <a href="tel:<?= e($loc['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">Call <?= e($loc['phone']) ?></a>
                     <a href="#map" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-3.5 font-bold ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">Interactive Map &darr;</a>
                 </div>
-                <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]"><?= e($loc['street']) ?> Â· Insurance &amp; CareCredit accepted</p>
+                <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]"><?= e($loc['street']) ?> · Insurance &amp; CareCredit accepted</p>
             </div>
 
             <dl class="hero-in mb-8 grid grid-cols-2 overflow-hidden rounded-3xl bg-white/10 text-left ring-1 ring-white/15 backdrop-blur-md [animation-delay:.4s] lg:grid-cols-4">
                 <?php foreach ([
                     ['Address', $loc['street'], $loc['cityline']],
-                    ['Hours', $loc['hoursShort'], 'Satâ€“Sun closed'],
+                    ['Hours', $loc['hoursShort'], 'Sat–Sun closed'],
                     ['Call', $loc['phone'], 'New Patient Coordinator'],
                     ['First visit', 'Free consultation', 'No obligation, just answers'],
                 ] as $i => [$label, $big, $small]): ?>
@@ -531,7 +531,7 @@ if (!empty($loc['aeo'])) {
                 </button>
                 <a href="#tour" class="absolute bottom-5 left-5 flex items-center gap-3 rounded-full bg-white/95 py-2 pl-2 pr-5 text-sm font-bold text-brand-950 shadow-soft backdrop-blur transition hover:bg-teal-50">
                     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700 text-white"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg></span>
-                    Tour the clinic Â· <?= count($loc['tour']) + 1 ?> photos
+                    Tour the clinic · <?= count($loc['tour']) + 1 ?> photos
                 </a>
             </figure>
             <?php else: ?>
@@ -585,7 +585,7 @@ if (!empty($loc['aeo'])) {
     </figure>
     <button type="button" id="photo-prev" class="absolute left-2 top-[41vh] flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-950 shadow-lg hover:bg-white sm:-left-16" aria-label="Previous photo"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg></button>
     <button type="button" id="photo-next" class="absolute right-2 top-[41vh] flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-950 shadow-lg hover:bg-white sm:-right-16" aria-label="Next photo"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg></button>
-    <button type="button" id="photo-close" class="absolute -top-14 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close">âœ•</button>
+    <button type="button" id="photo-close" class="absolute -top-14 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close">✕</button>
     <script type="application/json" id="photo-data"><?= json_encode(array_map(fn($t) => ['src' => $t[0], 'alt' => $t[1], 'cap' => $t[4]], $tourAll), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 </dialog>
 <?php endif; ?>
@@ -644,7 +644,7 @@ if (!empty($loc['aeo'])) {
             <?php foreach ($loc['conditions'] as [$c, $href]): ?>
             <li class="reveal">
                 <?php if ($href): ?>
-                <a href="<?= e($href) ?>" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-brand-950 transition hover:bg-teal-100"><?= e($c) ?> <span class="text-brand-700" aria-hidden="true">â†’</span></a>
+                <a href="<?= e($href) ?>" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-brand-950 transition hover:bg-teal-100"><?= e($c) ?> <span class="text-brand-700" aria-hidden="true">→</span></a>
                 <?php else: ?>
                 <span class="inline-flex rounded-full px-5 py-3 font-semibold text-white/85 ring-1 ring-white/20"><?= e($c) ?></span>
                 <?php endif; ?>
@@ -678,13 +678,13 @@ if (!empty($loc['aeo'])) {
         <div class="lg:col-span-6">
             <?php section_label('Our technology', 'neurocare Apollo'); ?>
             <h2 id="apollo-title" class="reveal mt-8 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl">German-engineered <em class="text-teal-600">precision.</em></h2>
-            <p class="reveal mt-5 text-lg leading-relaxed text-slate-600">We use neurocareâ€™s patented Apollo TMS therapy system, engineered in Germany to deliver precise, non-invasive brain stimulation: a non-pharmacological approach to treating depression, autism spectrum disorder, and other neurological conditions.</p>
+            <p class="reveal mt-5 text-lg leading-relaxed text-slate-600">We use neurocare’s patented Apollo TMS therapy system, engineered in Germany to deliver precise, non-invasive brain stimulation: a non-pharmacological approach to treating depression, autism spectrum disorder, and other neurological conditions.</p>
             <ul class="reveal mt-7 grid gap-2.5 sm:grid-cols-2">
                 <?php foreach (['Precise, personalized brain stimulation', 'Non-invasive and non-pharmacological', 'FDA-cleared equipment', 'Engineered for patient comfort', 'Advanced EEG-guided protocols'] as $f): ?>
                 <li class="flex gap-2.5 text-slate-700"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" aria-hidden="true"></span><?= e($f) ?></li>
                 <?php endforeach; ?>
             </ul>
-            <p class="reveal mt-6 text-xs text-slate-500">Treatment recommendations are personalized according to each patientâ€™s assessment and clinical requirements.</p>
+            <p class="reveal mt-6 text-xs text-slate-500">Treatment recommendations are personalized according to each patient’s assessment and clinical requirements.</p>
         </div>
     </div>
 </section>
@@ -697,10 +697,10 @@ if (!empty($loc['aeo'])) {
         <div class="mt-10 grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-5">
                 <h2 id="dir-title" class="reveal font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl">Gabriel N. Agbanyim, <em class="text-teal-600">MD</em></h2>
-                <p class="reveal mt-3 font-semibold text-teal-700">Board-Certified Physician Â· Medical Director</p>
-                <p class="reveal mt-2 text-sm font-semibold text-slate-500">Page medically reviewed by Gabriel N. Agbanyim, MD Â· Updated <time datetime="<?= NOVARA_UPDATED ?>"><?= date('M j, Y', strtotime(NOVARA_UPDATED)) ?></time></p>
+                <p class="reveal mt-3 font-semibold text-teal-700">Board-Certified Physician · Medical Director</p>
+                <p class="reveal mt-2 text-sm font-semibold text-slate-500">Page medically reviewed by Gabriel N. Agbanyim, MD · Updated <time datetime="<?= NOVARA_UPDATED ?>"><?= date('M j, Y', strtotime(NOVARA_UPDATED)) ?></time></p>
                 <blockquote class="reveal mt-8 rounded-[1.75rem] bg-brand-950 p-7 text-white">
-                    <p class="font-display text-xl leading-relaxed">â€œWatching a nonverbal child speak their parentâ€™s name for the first time â€” those are the moments that remind me why I do this work. Itâ€™s about more than improvement. Itâ€™s about hope.â€</p>
+                    <p class="font-display text-xl leading-relaxed">“Watching a nonverbal child speak their parent’s name for the first time — those are the moments that remind me why I do this work. It’s about more than improvement. It’s about hope.”</p>
                 </blockquote>
             </div>
             <div class="space-y-5 text-lg leading-relaxed text-slate-600 lg:col-span-6 lg:col-start-7">
@@ -723,14 +723,14 @@ if (!empty($loc['aeo'])) {
             <?php foreach ($loc['stories'] as [$q, $who]): ?>
             <li class="reveal">
                 <figure class="flex h-full flex-col rounded-[1.75rem] bg-sand-50 p-7 ring-1 ring-brand-900/5 sm:p-8">
-                    <span class="text-amber-400" aria-label="5 out of 5 stars">â˜…â˜…â˜…â˜…â˜…</span>
-                    <blockquote class="mt-4 flex-1 font-display text-xl leading-relaxed text-brand-950">â€œ<?= e($q) ?>â€</blockquote>
+                    <span class="text-amber-400" aria-label="5 out of 5 stars">★★★★★</span>
+                    <blockquote class="mt-4 flex-1 font-display text-xl leading-relaxed text-brand-950">“<?= e($q) ?>”</blockquote>
                     <figcaption class="mt-5 text-sm font-semibold text-slate-500"><?= e($who) ?></figcaption>
                 </figure>
             </li>
             <?php endforeach; ?>
         </ul>
-        <p class="reveal mt-6 text-xs text-slate-500">Individual experiences. Results vary, and MeRT doesnâ€™t work for everyone.</p>
+        <p class="reveal mt-6 text-xs text-slate-500">Individual experiences. Results vary, and MeRT doesn’t work for everyone.</p>
     </div>
 </section>
 <?php endif; ?>
@@ -738,7 +738,7 @@ if (!empty($loc['aeo'])) {
 <!-- ===================== Interactive Clinic Map & Directions ===================== -->
 <section id="map" class="scroll-mt-24 bg-sand-50 py-16 lg:py-24" aria-labelledby="map-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('Location & interactive map', $loc['street'] . ' Â· ' . $loc['cityline']); ?>
+        <?php section_label('Location & interactive map', $loc['street'] . ' · ' . $loc['cityline']); ?>
         <div class="mt-8 grid items-stretch gap-8 lg:grid-cols-12">
             <div class="flex flex-col justify-between rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-brand-900/10 sm:p-9 lg:col-span-5">
                 <div>
@@ -838,7 +838,7 @@ if (!empty($loc['aeo'])) {
                     <?php endforeach; ?>
                 </ul>
                 <p class="mt-6 leading-relaxed text-slate-600">Coverage depends on your plan, your condition and the treatment. Our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.</p>
-                <a href="<?= e($loc['carecredit']) ?>" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">Apply for CareCredit â†—</a>
+                <a href="<?= e($loc['carecredit']) ?>" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">Apply for CareCredit ↗</a>
             </div>
             <div class="reveal flex flex-col rounded-[2rem] bg-brand-950 p-8 text-white sm:p-10 lg:col-span-5">
                 <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Book online</p>
@@ -891,14 +891,14 @@ if (!empty($loc['aeo'])) {
                 <dl class="reveal mt-8 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($loc['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($loc['phone']) ?></a></dd></div>
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Email</dt><dd><a href="mailto:<?= e($loc['email']) ?>" class="text-lg hover:text-teal-300"><?= e($loc['email']) ?></a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-right text-lg"><?= e($loc['hours']) ?><span class="block text-sm text-white/50">Satâ€“Sun closed</span></dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-right text-lg"><?= e($loc['hours']) ?><span class="block text-sm text-white/50">Sat–Sun closed</span></dd></div>
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Address</dt><dd class="text-right text-lg"><address class="not-italic"><?= e($loc['street']) ?><br><?= e($loc['cityline']) ?></address></dd></div>
                 </dl>
                 <!-- Live clinic map -->
                 <div class="reveal relative mt-6 aspect-[16/9] overflow-hidden rounded-[1.5rem] bg-white/5 ring-1 ring-white/15">
                     <iframe src="<?= e($loc['mapEmbed']) ?>" title="Map of Novara Healthcare <?= e($loc['city']) ?>" class="absolute inset-0 h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                 </div>
-                <a href="<?= e($loc['mapLink']) ?>" target="_blank" rel="noopener" class="reveal mt-4 inline-flex items-center gap-2 font-bold text-teal-300 hover:text-white">Get directions â†—</a>
+                <a href="<?= e($loc['mapLink']) ?>" target="_blank" rel="noopener" class="reveal mt-4 inline-flex items-center gap-2 font-bold text-teal-300 hover:text-white">Get directions ↗</a>
                 <p class="reveal mt-6 text-xs text-white/45">In crisis? Call or text <a href="tel:988" class="font-bold text-white/75 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7).</p>
             </div>
 
@@ -906,11 +906,11 @@ if (!empty($loc['aeo'])) {
                 <div class="overflow-hidden rounded-[2rem] bg-white text-slate-700 shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">Request your free consultation</p>
-                        <p class="mt-1 text-sm text-white/70"><?= e($loc['city']) ?> Â· No obligation, just answers</p>
+                        <p class="mt-1 text-sm text-white/70"><?= e($loc['city']) ?> · No obligation, just answers</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -992,7 +992,7 @@ if (!empty($loc['aeo'])) {
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="<?= e($loc['carecredit']) ?>" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit â†—</a>
+                <a href="<?= e($loc['carecredit']) ?>" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
             </div>
         </div>
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare â€” Lodging & attractions in Sugar Land (same URL as the WordPress page)
+ * Novara Healthcare — Lodging & attractions in Sugar Land (same URL as the WordPress page)
  * Same design system as the homepage: Tailwind (CDN), Fraunces + Manrope, brand / teal / sand palette.
  * Hotels and attractions from novarahc.com/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/.
  */
@@ -35,7 +35,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation â€” mirrors the homepage / novarahc.com */
+/* Main navigation — mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -80,8 +80,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -111,9 +111,9 @@ $hotels = [
 /* [name, address, price note, category] */
 $attractions = [
     ['We Rock The Spectrum', '4899 Hwy 6 #205B, Missouri City', 'Child $16', 'play'],
-    ['Play Street Museum â€“ Katy', '9910 Gaston Rd Ste 120, Katy', 'Child $14', 'play'],
-    ['Childrenâ€™s Museum Houston', '1500 Binz St, Houston', 'Adult $20, Child $20', 'play'],
-    ['Monkey Joeâ€™s', '511-A S Mason Rd, Katy', 'Monâ€“Thu $10.99, Friâ€“Sun $15.99', 'play'],
+    ['Play Street Museum – Katy', '9910 Gaston Rd Ste 120, Katy', 'Child $14', 'play'],
+    ['Children’s Museum Houston', '1500 Binz St, Houston', 'Adult $20, Child $20', 'play'],
+    ['Monkey Joe’s', '511-A S Mason Rd, Katy', 'Mon–Thu $10.99, Fri–Sun $15.99', 'play'],
     ['Altitude Trampoline Park', '24952 Katy Ranch Dr, Katy', 'Call for pricing: (281) 394-9221', 'active'],
     ['Main Event', '12626 Fountain Lake Circle, Stafford', 'Call for pricing: (281) 313-7200', 'active'],
     ['PopStroke', '23110 Grand Cir Blvd, Katy', 'Adult $30, Child $19', 'active'],
@@ -127,16 +127,16 @@ $attractions = [
     ['Hermann Park', '6001 Fannin St, Houston', 'Free admission', 'free'],
     ['Discovery Green', '1500 McKinney St, Houston', 'Free admission', 'free'],
 ];
-$cats = ['all' => 'All', 'play' => 'Kidsâ€™ play & museums', 'active' => 'Active fun', 'animals' => 'Zoos & aquariums', 'free' => 'Free'];
+$cats = ['all' => 'All', 'play' => 'Kids’ play & museums', 'active' => 'Active fun', 'animals' => 'Zoos & aquariums', 'free' => 'Free'];
 
 $planning = [
     ['Visit Sugar Land', 'Places to stay, shop and eat, things to do and much more.', 'https://visitsugarlandtx.com/'],
-    ['Visitorâ€™s Guide', 'The official downloadable Sugar Land visitorâ€™s guide.', 'https://visitsugarlandtx.com/visitor-guide'],
+    ['Visitor’s Guide', 'The official downloadable Sugar Land visitor’s guide.', 'https://visitsugarlandtx.com/visitor-guide'],
     ['Tripadvisor', 'Reviews and options for hotels, restaurants and things to do in Sugar Land.', 'https://www.tripadvisor.com/Tourism-g56723-Sugar_Land_Texas-Vacations.html'],
 ];
 
 $steps = [
-    ['Talk with our New Patient Coordinator', 'Theyâ€™ll explain how it all works, answer your questions, and help you plan your trip.'],
+    ['Talk with our New Patient Coordinator', 'They’ll explain how it all works, answer your questions, and help you plan your trip.'],
     ['Schedule a qEEG', 'A painless, non-invasive brain scan.'],
     ['Meet our clinician', 'Review your results together and decide, fully informed, whether to move forward with treatment.'],
 ];
@@ -158,7 +158,7 @@ $schema = [
             'primaryImageOfPage' => $page['image'],
             'about'       => ['@type' => 'City', 'name' => 'Sugar Land, Texas'],
             'hasPart'     => [
-                ['@type' => 'ItemList', 'name' => 'Hotels near Novara Healthcare Sugar Land', 'itemListElement' => array_map(fn($h, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'item' => ['@type' => 'Hotel', 'name' => $h[0], 'address' => $h[1], 'priceRange' => '$' . $h[2] . 'â€“$' . $h[3]]], $hotels, array_keys($hotels))],
+                ['@type' => 'ItemList', 'name' => 'Hotels near Novara Healthcare Sugar Land', 'itemListElement' => array_map(fn($h, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'item' => ['@type' => 'Hotel', 'name' => $h[0], 'address' => $h[1], 'priceRange' => '$' . $h[2] . '–$' . $h[3]]], $hotels, array_keys($hotels))],
                 ['@type' => 'ItemList', 'name' => 'Things to do near Sugar Land', 'itemListElement' => array_map(fn($a, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'item' => ['@type' => 'TouristAttraction', 'name' => $a[0], 'address' => $a[1]]], $attractions, array_keys($attractions))],
             ],
         ],
@@ -343,7 +343,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -391,7 +391,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -486,7 +486,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                     Places to stay &amp; things to do in <em class="text-teal-200">Sugar Land, Texas</em>
                 </h1>
                 <p class="hero-in mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_16px_rgba(6,26,53,.6)] [animation-delay:.2s] sm:text-xl">
-                    Many families travel to our Sugar Land clinic for MeRT and TMS. Hereâ€™s where to stay nearby, and how to enjoy your downtime between sessions.
+                    Many families travel to our Sugar Land clinic for MeRT and TMS. Here’s where to stay nearby, and how to enjoy your downtime between sessions.
                 </p>
                 <div class="hero-in mt-9 flex w-full flex-col justify-center gap-3 [animation-delay:.3s] sm:w-auto sm:flex-row">
                     <a href="#consult" class="group inline-flex items-center justify-center gap-3 rounded-full bg-teal-300 py-2.5 pl-7 pr-2.5 font-extrabold text-brand-950 shadow-soft transition hover:bg-white">
@@ -511,7 +511,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                 </div>
                 <?php endforeach; ?>
             </dl>
-            <p class="mb-4 text-right text-[11px] text-white/45">Photo: â€œSugar Land Memorial Parkâ€ by <a href="https://www.flickr.com/photos/78147607@N00/29982498377" target="_blank" rel="noopener" class="underline">euthman</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" class="underline">CC BY 2.0</a></p>
+            <p class="mb-4 text-right text-[11px] text-white/45">Photo: “Sugar Land Memorial Park” by <a href="https://www.flickr.com/photos/78147607@N00/29982498377" target="_blank" rel="noopener" class="underline">euthman</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" class="underline">CC BY 2.0</a></p>
         </div>
     </div>
 </section>
@@ -523,7 +523,7 @@ $aeoSummary = [
     'facts' => [
         ['Clinic Address', '5501 Cabrera Dr Suite 503, Sugar Land, TX 77479'],
         ['Closest Lodging', 'Fairfield Inn & Suites (2.2 mi) & Spark by Hilton (2.3 mi)'],
-        ['Treatment Hours', 'Mondayâ€“Friday, 9:00 AM â€“ 5:00 PM'],
+        ['Treatment Hours', 'Monday–Friday, 9:00 AM – 5:00 PM'],
         ['Travel Help', 'Our coordinator helps schedule qEEG before you travel'],
     ],
     'primaryCta' => ['#consult', 'Schedule Pre-Travel Consultation'],
@@ -558,19 +558,19 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
                             <h3 class="font-display text-xl leading-snug text-brand-950"><?= e($name) ?></h3>
-                            <p class="whitespace-nowrap font-bold text-brand-800">$<?= $lo ?>â€“$<?= $hi ?><span class="text-xs font-semibold text-slate-400"> /night</span></p>
+                            <p class="whitespace-nowrap font-bold text-brand-800">$<?= $lo ?>–$<?= $hi ?><span class="text-xs font-semibold text-slate-400"> /night</span></p>
                         </div>
                         <p class="mt-1 text-sm text-slate-600"><?= e($addr) ?></p>
                         <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
-                            <a href="<?= e($mapsUrl($name . ', ' . $addr)) ?>" target="_blank" rel="noopener" class="text-brand-700 hover:text-teal-600">View on map â†—</a>
-                            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=<?= e(rawurlencode($name . ', ' . $addr)) ?>&amp;destination=<?= e(rawurlencode($clinic)) ?>" target="_blank" rel="noopener" class="text-brand-700 hover:text-teal-600">Route to clinic â†—</a>
+                            <a href="<?= e($mapsUrl($name . ', ' . $addr)) ?>" target="_blank" rel="noopener" class="text-brand-700 hover:text-teal-600">View on map ↗</a>
+                            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=<?= e(rawurlencode($name . ', ' . $addr)) ?>&amp;destination=<?= e(rawurlencode($clinic)) ?>" target="_blank" rel="noopener" class="text-brand-700 hover:text-teal-600">Route to clinic ↗</a>
                         </div>
                     </div>
                 </article>
             </li>
             <?php endforeach; ?>
         </ol>
-        <p class="mt-8 text-xs leading-relaxed text-slate-500">Prices are approximate and change with dates and availability, so please check with the hotel before booking. Novara Healthcare isnâ€™t affiliated with these hotels.</p>
+        <p class="mt-8 text-xs leading-relaxed text-slate-500">Prices are approximate and change with dates and availability, so please check with the hotel before booking. Novara Healthcare isn’t affiliated with these hotels.</p>
     </div>
 </section>
 
@@ -598,13 +598,13 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <span class="mt-2 text-sm text-slate-500"><?= e($addr) ?></span>
                     <span class="mt-auto pt-5">
                         <span class="block text-sm font-semibold <?= $cat === 'free' ? 'text-teal-700' : 'text-brand-900' ?>"><?= e($price) ?></span>
-                        <span class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand-700 group-hover:text-teal-600">Open in Maps â†—</span>
+                        <span class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand-700 group-hover:text-teal-600">Open in Maps ↗</span>
                     </span>
                 </a>
             </li>
             <?php endforeach; ?>
         </ul>
-        <p class="mt-8 text-xs leading-relaxed text-slate-500">Ticket prices are approximate and may have changed, so check before you go. We Rock The Spectrum, where we hosted our <a href="/events-specials/" class="underline underline-offset-2">open play day</a>, is a kidsâ€™ gym for children of all abilities.</p>
+        <p class="mt-8 text-xs leading-relaxed text-slate-500">Ticket prices are approximate and may have changed, so check before you go. We Rock The Spectrum, where we hosted our <a href="/events-specials/" class="underline underline-offset-2">open play day</a>, is a kids’ gym for children of all abilities.</p>
     </div>
 </section>
 
@@ -614,7 +614,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <?php section_label('Plan your trip', 'Helpful resources'); ?>
         <div class="mt-10 grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-5">
-                <h2 id="plan-title" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl">Everything else <em class="text-teal-600">youâ€™ll need.</em></h2>
+                <h2 id="plan-title" class="reveal text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-brand-950 sm:text-5xl">Everything else <em class="text-teal-600">you’ll need.</em></h2>
                 <ul class="mt-8 space-y-3" data-stagger>
                     <?php foreach ($planning as [$t, $d, $h]): ?>
                     <li class="reveal">
@@ -623,7 +623,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                                 <span class="block font-display text-xl text-brand-950"><?= e($t) ?></span>
                                 <span class="mt-1 block text-sm text-slate-600"><?= e($d) ?></span>
                             </span>
-                            <span class="text-brand-700 transition group-hover:translate-x-0.5" aria-hidden="true">â†—</span>
+                            <span class="text-brand-700 transition group-hover:translate-x-0.5" aria-hidden="true">↗</span>
                         </a>
                     </li>
                     <?php endforeach; ?>
@@ -634,7 +634,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="reveal rounded-[2rem] bg-brand-950 p-8 text-white sm:p-10 lg:col-span-7">
                 <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Before you travel</p>
                 <h3 class="mt-4 font-display text-3xl sm:text-4xl">No decisions needed yet.</h3>
-                <p class="mt-4 max-w-xl leading-relaxed text-brand-100/75">You donâ€™t need to decide now whether MeRT is the right therapy. There are a few steps to find out first.</p>
+                <p class="mt-4 max-w-xl leading-relaxed text-brand-100/75">You don’t need to decide now whether MeRT is the right therapy. There are a few steps to find out first.</p>
                 <ol class="mt-8 space-y-5">
                     <?php foreach ($steps as $i => [$t, $d]): ?>
                     <li class="flex gap-4">

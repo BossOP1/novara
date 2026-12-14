@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare â€” Healthcare Services overview (built to /healthcare-services/ by build.php)
+ * Novara Healthcare — Healthcare Services overview (built to /healthcare-services/ by build.php)
  * Hub page: condition chooser, TMS & MeRT, condition clinics, autism programs, steps, clinics, FAQ, form.
  * CLINICAL REVIEW: wording comes from novarahc.com and the individual service pages.
  */
@@ -43,7 +43,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation â€” mirrors the homepage / novarahc.com */
+/* Main navigation — mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -88,8 +88,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -108,18 +108,18 @@ $help = [
 ];
 
 $treatments = [
-    ['Transcranial Magnetic Stimulation (TMS)', 'FDA-cleared for depression', 'A non-invasive treatment for depression that uses magnetic pulses to stimulate the prefrontal cortex, which is often underactive in depression. Typically used when medication or therapy hasnâ€™t been effective.', ['Depression', '20â€“40 min sessions', 'No sedation'], '/assets/img/apollo/apollo-clinician-session-800.jpg', 800, 533, 'Clinician adjusting the coil for a patient seated beside the Apollo TMS system', '/healthcare-services/tms-therapy/'],
+    ['Transcranial Magnetic Stimulation (TMS)', 'FDA-cleared for depression', 'A non-invasive treatment for depression that uses magnetic pulses to stimulate the prefrontal cortex, which is often underactive in depression. Typically used when medication or therapy hasn’t been effective.', ['Depression', '20–40 min sessions', 'No sedation'], '/assets/img/apollo/apollo-clinician-session-800.jpg', 800, 533, 'Clinician adjusting the coil for a patient seated beside the Apollo TMS system', '/healthcare-services/tms-therapy/'],
     ['Magnetic eResonance Therapy (MeRT)', 'Personalized by your EEG', 'An advanced, non-invasive treatment that maps your brainwaves with a qEEG, then tunes gentle magnetic pulses to balance activity and improve communication between brain regions.', ['Autism', 'Depression', 'PTSD', 'Anxiety', 'TBI'], '/assets/img/mert/mert-brain.jpg', 960, 640, 'Illustration of a glowing human brain', '/healthcare-services/magnetic-eresonance-therapy/'],
 ];
 
 $clinics = [
-    ['Depression Clinic', 'Overcome the weight of depression', 'Relieving depression improves mood, health, relationships and productivity. TMS and MeRT offer drug-free options when medication hasnâ€™t been enough.', '/assets/img/depression/dep-hope-sunlight.jpg', 'A woman raising her arms in the sunlight', '/healthcare-services/depression-therapy/'],
+    ['Depression Clinic', 'Overcome the weight of depression', 'Relieving depression improves mood, health, relationships and productivity. TMS and MeRT offer drug-free options when medication hasn’t been enough.', '/assets/img/depression/dep-hope-sunlight.jpg', 'A woman raising her arms in the sunlight', '/healthcare-services/depression-therapy/'],
     ['ASD Clinic', 'A safe, sensory-friendly space', 'Designed to minimize distractions and promote comfort, our autism clinic uses MeRT to help improve communication, focus and behavior.', '/assets/img/autism/aut-bubbles.jpg', 'A girl blowing a giant soap bubble', '/healthcare-services/autism-therapy/'],
     ['PTSD Treatment', 'Trusted by veterans & families', 'EEG-guided MeRT helps restore healthier brainwave patterns. TRICARE and VA Community Care accepted.', '/assets/img/ptsd/ptsd-lake-calm.jpg', 'A man looking out over a calm mountain lake', '/healthcare-services/ptsd-treatment-with-mert/'],
 ];
 
 $faqs = [
-    ['Which treatment is right for me, TMS or MeRT?', 'TMS is a proven, standardized protocol that is FDA-cleared for depression. MeRT is an evolution of TMS that personalizes treatment to your qEEG brain map and is used for autism, PTSD, anxiety and more. Weâ€™ll help you choose at your free consultation.'],
+    ['Which treatment is right for me, TMS or MeRT?', 'TMS is a proven, standardized protocol that is FDA-cleared for depression. MeRT is an evolution of TMS that personalizes treatment to your qEEG brain map and is used for autism, PTSD, anxiety and more. We’ll help you choose at your free consultation.'],
     ['Do you treat children?', 'Yes. Our ASD clinic is designed for children and families, and MeRT may be considered for children, teens and adults. TMS for depression is for adults.'],
     ['Is treatment FDA-cleared?', 'TMS (rTMS) is FDA-cleared for major depressive disorder and OCD. MeRT for autism, PTSD, TBI and other conditions is an off-label use and not FDA-cleared. Results vary.'],
     ['Is it covered by insurance?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
@@ -171,7 +171,7 @@ $schema = [
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare â€” Washington DC Metro',
+                'name'  => 'Novara Healthcare — Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
@@ -351,7 +351,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -399,7 +399,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -513,15 +513,15 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                 </a>
                 <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">Call <?= e($site['phone']) ?></a>
             </div>
-            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Free 15-min consultation Â· Insurance &amp; CareCredit accepted Â· No referral required</p>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Free 15-min consultation · Insurance &amp; CareCredit accepted · No referral required</p>
         </div>
 
         <!-- Chooser -->
         <nav aria-label="Find care by condition" class="hero-in mb-8 rounded-3xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur-md [animation-delay:.5s] sm:p-6">
-            <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-white/60">Iâ€™m looking for help with</p>
+            <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-white/60">I’m looking for help with</p>
             <ul class="mt-4 flex flex-wrap justify-center gap-2">
                 <?php foreach ($help as [$t, $h]): ?>
-                <li><a href="<?= e($h) ?>" class="group inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 font-display text-lg ring-1 ring-white/20 transition hover:bg-white hover:text-brand-950"><?= e($t) ?><span class="text-teal-200 transition group-hover:translate-x-0.5 group-hover:text-brand-700" aria-hidden="true">â†’</span></a></li>
+                <li><a href="<?= e($h) ?>" class="group inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 font-display text-lg ring-1 ring-white/20 transition hover:bg-white hover:text-brand-950"><?= e($t) ?><span class="text-teal-200 transition group-hover:translate-x-0.5 group-hover:text-brand-700" aria-hidden="true">→</span></a></li>
                 <?php endforeach; ?>
             </ul>
         </nav>
@@ -531,13 +531,13 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <?php
 $aeo = [
     'bg'       => 'bg-sand-50',
-    'label'    => 'Quick Answer Â· Healthcare Services',
+    'label'    => 'Quick Answer · Healthcare Services',
     'right'    => 'Sugar Land, TX & Gambrills, MD',
     'question' => 'What brain therapies and conditions are treated at Novara Healthcare?',
     'answer'   => 'Novara Healthcare offers two non-invasive magnetic brain stimulation therapies: <strong class="font-semibold text-brand-950">TMS Therapy</strong> (FDA-cleared for major depressive disorder and OCD) and <strong class="font-semibold text-brand-950">MeRT Therapy</strong> (EEG-guided, off-label care for autism, PTSD, anxiety, TBI, ADHD, sleep disorders, and cognitive decline). All care starts with a free consultation and painless qEEG brain scan.',
     'facts'    => [
         ['Core Treatments', 'TMS Therapy, MeRT, ABA + MeRT, MeRT Plus'],
-        ['Session Format', '20â€“45 min outpatient, awake & seated, no sedation'],
+        ['Session Format', '20–45 min outpatient, awake & seated, no sedation'],
         ['Clinic Locations', 'Sugar Land (Houston), TX & Gambrills (DC Metro), MD'],
         ['Coverage & Pay', 'Major insurance, Medicare, TRICARE/VA, HSA, CareCredit'],
     ],
@@ -550,7 +550,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- ===================== Treatments ===================== -->
 <section id="treatments" class="bg-white py-20 lg:py-28" aria-labelledby="treat-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('Our Treatments', 'TMS Â· MeRT'); ?>
+        <?php section_label('Our Treatments', 'TMS · MeRT'); ?>
 
         <div class="mt-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <h2 id="treat-title" class="reveal max-w-3xl text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">Two non-invasive, <em class="text-brand-600">drug-free</em> therapies.</h2>
@@ -619,7 +619,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <li class="flex items-center gap-3 text-brand-950"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700"><?= $check ?></span><?php if ($ch): ?><a href="<?= e($ch) ?>" class="font-semibold underline decoration-teal-300 decoration-2 underline-offset-4 hover:text-brand-700"><?= e($c) ?></a><?php else: ?><?= e($c) ?><?php endif; ?></li>
                     <?php endforeach; ?>
                 </ul>
-                <a href="/healthcare-services/magnetic-eresonance-therapy/#conditions" class="mt-6 inline-flex items-center gap-2 font-bold text-brand-700 hover:text-brand-900">All MeRT conditions <span aria-hidden="true">â†’</span></a>
+                <a href="/healthcare-services/magnetic-eresonance-therapy/#conditions" class="mt-6 inline-flex items-center gap-2 font-bold text-brand-700 hover:text-brand-900">All MeRT conditions <span aria-hidden="true">→</span></a>
             </div>
             <div class="reveal grid gap-5 sm:grid-cols-2 lg:col-span-7">
                 <?php foreach ([
@@ -648,7 +648,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <ol class="mt-14 grid gap-10 border-t border-white/10 pt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8" data-stagger>
             <?php foreach ([
                 ['Free consultation', 'A no-obligation conversation with our New Patient Coordinator about your history and goals.'],
-                ['qEEG brain map & EKG', 'A painless evaluation records your brainâ€™s electrical activity and heart rhythm.'],
+                ['qEEG brain map & EKG', 'A painless evaluation records your brain’s electrical activity and heart rhythm.'],
                 ['Clinical review', 'Our clinician reviews your results and recommends TMS, MeRT, or neither.'],
                 ['Personalized treatment', 'Relaxed sessions, typically five days a week, with progress monitored along the way.'],
             ] as $i => [$t, $d]): ?>
@@ -669,10 +669,10 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- ===================== Locations ===================== -->
 <section id="locations" class="bg-white py-20 lg:py-28" aria-labelledby="loc-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('Our Clinics', 'Texas Â· Maryland'); ?>
+        <?php section_label('Our Clinics', 'Texas · Maryland'); ?>
         <div class="mt-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <h2 id="loc-title" class="reveal max-w-3xl text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">Two clinics, one standard of <em class="text-brand-600">care.</em></h2>
-            <p class="reveal max-w-sm text-slate-600">Open Monday to Friday, 9:00amâ€“5:00pm. Ample parking and a sensory-friendly space.</p>
+            <p class="reveal max-w-sm text-slate-600">Open Monday to Friday, 9:00am–5:00pm. Ample parking and a sensory-friendly space.</p>
         </div>
         <div class="mt-12 grid gap-10 md:grid-cols-2">
             <?php foreach ([
@@ -685,7 +685,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <address class="mt-2 not-italic leading-relaxed text-slate-600"><?= e($street) ?><br><?= e($city) ?></address>
                 <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
                     <a href="<?= e($href) ?>" class="text-brand-700 hover:text-brand-900">Clinic details</a>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=<?= e($q) ?>" target="_blank" rel="noopener" class="text-brand-700 hover:text-brand-900">Directions â†—</a>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=<?= e($q) ?>" target="_blank" rel="noopener" class="text-brand-700 hover:text-brand-900">Directions ↗</a>
                     <a href="tel:<?= e($site['phone_raw']) ?>" class="text-brand-700 hover:text-brand-900"><?= e($site['phone']) ?></a>
                 </div>
             </div>
@@ -733,11 +733,11 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-6">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="cta-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-6xl">Ready to walk the path to a <em class="text-teal-300">better future?</em></h2>
-                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Book a free consultation and weâ€™ll help you find the right path: TMS, MeRT, or neither. Weâ€™ll answer your questions and help check your coverage. No pressure, no commitment.</p>
+                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Book a free consultation and we’ll help you find the right path: TMS, MeRT, or neither. We’ll answer your questions and help check your coverage. No pressure, no commitment.</p>
                 <dl class="reveal mt-10 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Monâ€“Fri, 9:00amâ€“5:00pm</dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX Â· Gambrills, MD</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Mon–Fri, 9:00am–5:00pm</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX · Gambrills, MD</dd></div>
                 </dl>
                 <p class="reveal mt-6 text-xs text-white/45">If you or someone you know is in crisis, call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7). TMS and MeRT are not emergency treatments.</p>
             </div>
@@ -747,11 +747,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">Book your free consultation</p>
-                        <p class="mt-1 text-sm text-white/70">Free consultation Â· No obligation Â· Takes 30 seconds</p>
+                        <p class="mt-1 text-sm text-white/70">Free consultation · No obligation · Takes 30 seconds</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -836,7 +836,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit â†—</a>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
             </div>
         </div>
 

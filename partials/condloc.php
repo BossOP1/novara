@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared SEO + AEO template for all 16 Condition Ã— Primary Location pages
+ * Shared SEO + AEO template for all 16 Condition × Primary Location pages
  * (8 conditions in Sugar Land, TX 77479 + 8 conditions in Gambrills, MD 21054).
  */
 require_once __DIR__ . '/seo-head.php';
@@ -80,8 +80,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -113,7 +113,7 @@ $faqs = [
     ],
     [
         'How long do sessions last and can I drive home afterward?',
-        'Visits take roughly 20â€“45 minutes while you remain fully awake without anesthesia or sedation, so you can immediately drive home across ' . ($cl['hub'] === 'tx' ? 'Greater Houston and Fort Bend County' : 'Anne Arundel County and the Washington DC metro') . '.',
+        'Visits take roughly 20–45 minutes while you remain fully awake without anesthesia or sedation, so you can immediately drive home across ' . ($cl['hub'] === 'tx' ? 'Greater Houston and Fort Bend County' : 'Anne Arundel County and the Washington DC metro') . '.',
     ],
 ];
 
@@ -309,7 +309,7 @@ $siblingConds = array_filter($condLocPages, fn($v) => $v['hub'] === $cl['hub'] &
             <div class="lg:col-span-7">
                 <p class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-teal-700 shadow-sm ring-1 ring-brand-900/10">
                     <span class="h-2 w-2 rounded-full bg-teal-500" aria-hidden="true"></span>
-                    <?= e($hub['short']) ?> Â· <?= e($c['therapy']) ?>
+                    <?= e($hub['short']) ?> · <?= e($c['therapy']) ?>
                 </p>
                 <h1 id="cl-hero-title" class="mt-5 text-balance font-display text-[2.55rem] font-normal leading-[1.04] tracking-[-0.025em] text-brand-950 sm:text-6xl">
                     <?= e($c['short']) ?> Treatment in <em class="text-teal-600"><?= e($hub['city']) ?>, <?= e($hub['state']) ?></em>
@@ -340,14 +340,14 @@ $siblingConds = array_filter($condLocPages, fn($v) => $v['hub'] === $cl['hub'] &
 <?php
 $aeo = [
     'bg'       => 'bg-white',
-    'label'    => 'Quick Answer Â· ' . $hub['city'] . ' Clinic',
+    'label'    => 'Quick Answer · ' . $hub['city'] . ' Clinic',
     'right'    => $hub['street'] . ', ' . $hub['zip'],
     'question' => 'Does Novara Healthcare offer ' . strtolower($c['short']) . ' treatment in ' . $hub['city'] . ', ' . $hub['state'] . '?',
     'answer'   => 'Yes. At ' . $hub['full_addr'] . ' (' . $hub['phone'] . '), Novara Healthcare provides non-invasive ' . $c['therapy'] . ' for ' . strtolower($c['name']) . '. ' . $c['fda'],
     'facts'    => [
         ['Clinic Location', $hub['full_addr']],
         ['Modality', $c['therapy']],
-        ['Hours & Phone', $hub['hours'] . ' Â· ' . $hub['phone']],
+        ['Hours & Phone', $hub['hours'] . ' · ' . $hub['phone']],
         ['Insurance & Pay', $hub['insurance']],
     ],
     'cta'      => ['Verify Coverage / Book Consult', '#consult'],
@@ -450,7 +450,7 @@ include __DIR__ . '/aeo-summary.php';
 <?php
 $consultCfg = [
     'bg'      => 'bg-white',
-    'eyebrow' => 'Free consultation Â· ' . $hub['city'],
+    'eyebrow' => 'Free consultation · ' . $hub['city'],
     'title'   => 'Explore <em class="text-teal-300">' . e($c['short']) . '</em> care in ' . e($hub['city']) . '.',
     'text'    => 'Request your free 15-minute phone or clinic consultation at ' . $hub['full_addr'] . '.',
 ];

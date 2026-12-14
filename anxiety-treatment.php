@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare â€” Anxiety Treatment condition page (built to /healthcare-services/anxiety-treatment/ by build.php)
+ * Novara Healthcare — Anxiety Treatment condition page (built to /healthcare-services/anxiety-treatment/ by build.php)
  * New page (no WordPress original). Clinic facts come from the other novarahc.com pages; research is verified on PubMed
  * and quoted from each abstract's conclusion.
  * CLINICAL REVIEW: MeRT is off-label for anxiety; have Novara's clinical team sign off before publishing.
@@ -20,7 +20,7 @@ $site = [
 $page = [
     'url'      => $site['url'] . 'healthcare-services/anxiety-treatment/',
     'title'    => 'Anxiety Treatment with MeRT | Sugar Land, TX & Gambrills, MD',
-    'desc'     => 'Drug-free, EEG-guided MeRT for anxiety in Sugar Land (Houston), TX & Gambrills, MD. Personalized brain stimulation when worry wonâ€™t switch off. Free consult.',
+    'desc'     => 'Drug-free, EEG-guided MeRT for anxiety in Sugar Land (Houston), TX & Gambrills, MD. Personalized brain stimulation when worry won’t switch off. Free consult.',
     'keywords' => 'anxiety treatment Sugar Land TX, MeRT for anxiety Gambrills MD, generalized anxiety brain stimulation Houston, drug-free anxiety relief, qEEG anxiety therapy, Novara Healthcare',
     'image'    => $site['url'] . 'assets/img/anxiety/anx-sea-calm.jpg',
 ];
@@ -45,7 +45,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation â€” mirrors the homepage / novarahc.com */
+/* Main navigation — mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -90,8 +90,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -103,7 +103,7 @@ $faqs = [
     ['Does it help panic attacks?', 'Evidence is strongest for generalized anxiety disorder (GAD). One 2022 meta-analysis found rTMS improved anxiety scores in GAD but not significantly in panic disorder. Our clinician will discuss what the research means for your symptoms.'],
     ['Can MeRT help anxiety that comes with depression or PTSD?', 'Yes, anxiety often occurs alongside depression or PTSD, and MeRT is personalized to your whole qEEG brain map rather than a single diagnosis. See our depression and PTSD pages for more.'],
     ['Do I have to stop my anxiety medication?', 'No. Never change or stop medication on your own. Some families report a reduced need for certain medications after MeRT, but any adjustment must be made with your prescribing provider.'],
-    ['How long does treatment take?', 'Sessions last about 30â€“45 minutes, typically five days a week over several weeks. A mid-treatment qEEG helps track progress.'],
+    ['How long does treatment take?', 'Sessions last about 30–45 minutes, typically five days a week over several weeks. A mid-treatment qEEG helps track progress.'],
     ['Does it hurt? Are there side effects?', 'MeRT is non-invasive and typically well-tolerated; most people feel a gentle tapping near the scalp. A mild headache at the treatment site is the most commonly reported side effect. No sedation or recovery time is needed.'],
     ['Is it covered by insurance?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
 ];
@@ -111,15 +111,15 @@ $faqs = [
 $quotes = [
     ['I was able to reset my circadian rhythm & sleep through the night without medication. My nightmares became few and far between. My anxiety lessened almost immediately & I became able to do the things I used to enjoy like going to the gym, cooking & reading.', 'Army Veteran'],
     ['My experience was life changing. I struggled through years of sleeplessness, constant worry, and struggle with everyday life. Halfway through my first treatment plan, my spirit was revived.', 'MeRT patient'],
-    ['I had degraded to the point of not being able to leave my home because of panic attacks and severe anxietyâ€¦ I underwent neural restorative therapy for two months with total symptom resolution.', 'Army Veteran'],
+    ['I had degraded to the point of not being able to leave my home because of panic attacks and severe anxiety… I underwent neural restorative therapy for two months with total symptom resolution.', 'Army Veteran'],
 ];
 
 $studies = [
-    ['2025', 'General Hospital Psychiatry Â· 29 RCTs', 'Effectiveness and safety of rTMS for generalized anxiety disorder: a meta-analysis', 'The rTMS could be an effective and safe treatment for patients with GAD. However, these findings should be interpreted with caution due to high heterogeneity and limited number of RCTs.', 'https://pubmed.ncbi.nlm.nih.gov/40974751/'],
-    ['2025', 'Journal of Affective Disorders Â· 41 trials, 1,333 patients', 'Brain stimulation for anxiety disorders, OCD and PTSD: a network meta-analysis', 'The study results suggest that [brain stimulation techniques] are effective treatments for anxiety disorders, OCD and PTSD; low-frequency rTMS may be considered as the most promising option.', 'https://pubmed.ncbi.nlm.nih.gov/39477076/'],
-    ['2022', 'Annals of Clinical Psychiatry Â· 13 studies, 677 participants', 'rTMS for generalized anxiety and panic disorders: a systematic review and meta-analysis', 'rTMS is safe and improves anxiety and depression scores only in GAD patients, regardless of underlying comorbidities or rTMS parameters.', 'https://pubmed.ncbi.nlm.nih.gov/35550035/'],
+    ['2025', 'General Hospital Psychiatry · 29 RCTs', 'Effectiveness and safety of rTMS for generalized anxiety disorder: a meta-analysis', 'The rTMS could be an effective and safe treatment for patients with GAD. However, these findings should be interpreted with caution due to high heterogeneity and limited number of RCTs.', 'https://pubmed.ncbi.nlm.nih.gov/40974751/'],
+    ['2025', 'Journal of Affective Disorders · 41 trials, 1,333 patients', 'Brain stimulation for anxiety disorders, OCD and PTSD: a network meta-analysis', 'The study results suggest that [brain stimulation techniques] are effective treatments for anxiety disorders, OCD and PTSD; low-frequency rTMS may be considered as the most promising option.', 'https://pubmed.ncbi.nlm.nih.gov/39477076/'],
+    ['2022', 'Annals of Clinical Psychiatry · 13 studies, 677 participants', 'rTMS for generalized anxiety and panic disorders: a systematic review and meta-analysis', 'rTMS is safe and improves anxiety and depression scores only in GAD patients, regardless of underlying comorbidities or rTMS parameters.', 'https://pubmed.ncbi.nlm.nih.gov/35550035/'],
     ['2022', 'Int. Journal of Neuropsychopharmacology', 'rTMS for generalized anxiety disorder: a systematic literature review and meta-analysis', 'The results suggest a robust effect of rTMS in GAD in the context of limited, heterogenous studies. Rigorously designed, randomized controlled trials of rTMS for GAD and related anxiety disorders are urgently needed.', 'https://pubmed.ncbi.nlm.nih.gov/34791241/'],
-    ['2023', 'The Lancet Psychiatry Â· 174 studies, 7,905 patients', 'rTMS of the left DLPFC on symptom domains across neuropsychiatric disorders', 'Effect size was â€¦ small for anxiety â€¦ The cross-diagnostic meta-analysis shows the efficacy of repetitive TMS of the left dorsolateral prefrontal cortex on distinct symptom domains.', 'https://pubmed.ncbi.nlm.nih.gov/36898403/'],
+    ['2023', 'The Lancet Psychiatry · 174 studies, 7,905 patients', 'rTMS of the left DLPFC on symptom domains across neuropsychiatric disorders', 'Effect size was … small for anxiety … The cross-diagnostic meta-analysis shows the efficacy of repetitive TMS of the left dorsolateral prefrontal cortex on distinct symptom domains.', 'https://pubmed.ncbi.nlm.nih.gov/36898403/'],
 ];
 
 /* ---------- Structured data ---------- */
@@ -158,7 +158,7 @@ $schema = [
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare â€” Washington DC Metro',
+                'name'  => 'Novara Healthcare — Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
@@ -339,7 +339,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -387,7 +387,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -495,7 +495,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                 Anxiety treatment in Sugar Land, TX &amp; <em class="text-teal-200">Gambrills, MD</em>
             </h1>
             <p class="hero-in mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_16px_rgba(6,26,53,.6)] [animation-delay:.2s] sm:text-xl">
-                When worry wonâ€™t switch off, EEG-guided MeRT offers a non-invasive, drug-free way to help calm an over-active brain.
+                When worry won’t switch off, EEG-guided MeRT offers a non-invasive, drug-free way to help calm an over-active brain.
             </p>
 
             <div class="hero-in mt-10 flex w-full flex-col justify-center gap-3 [animation-delay:.3s] sm:w-auto sm:flex-row">
@@ -505,11 +505,11 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                 </a>
                 <a href="tel:<?= e($site['phone_raw']) ?>" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">Call <?= e($site['phone']) ?></a>
             </div>
-            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Drug-free Â· qEEG brain-mapped Â· Insurance &amp; CareCredit accepted</p>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Drug-free · qEEG brain-mapped · Insurance &amp; CareCredit accepted</p>
 
             <a href="#stories" class="hero-in mt-8 flex items-center gap-2 text-sm font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline [animation-delay:.4s]">
                 <?= str_replace('text-amber-400', 'text-amber-300', $stars) ?>
-                â€œMy anxiety lessened almost immediatelyâ€ Â· Army Veteran
+                “My anxiety lessened almost immediately” · Army Veteran
             </a>
         </div>
 
@@ -517,7 +517,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
             <?php foreach ([
                 ['Drug-free', 'non-invasive, no sedation'],
                 ['EEG-guided', 'personalized to your brain map'],
-                ['30â€“45 min', 'sessions, no downtime'],
+                ['30–45 min', 'sessions, no downtime'],
                 ['Insurance accepted', 'TRICARE, Medicare & more'],
             ] as $i => [$big, $small]): ?>
             <div class="px-5 py-5 sm:px-7 <?= $i % 2 ? 'border-l border-white/15' : '' ?> <?= $i >= 2 ? 'border-t border-white/15 lg:border-t-0' : '' ?> <?= $i === 2 ? 'lg:border-l' : '' ?>">
@@ -532,13 +532,13 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <?php
 $aeo = [
     'bg'       => 'bg-sand-50',
-    'label'    => 'Quick Answer Â· Anxiety & MeRT',
+    'label'    => 'Quick Answer · Anxiety & MeRT',
     'right'    => 'Sugar Land, TX & Gambrills, MD',
-    'question' => 'Can EEG-guided MeRT help when chronic anxiety and worry wonâ€™t switch off?',
-    'answer'   => '<strong class="font-semibold text-brand-950">MeRT therapy</strong> maps your whole brain via qEEG and EKG to identify over-active anxiety circuits, then delivers personalized magnetic pulses during calm 30â€“45 minute sessions. Offered off-label for anxietyâ€”especially alongside depression or PTSDâ€”it requires no medication changes to start.',
+    'question' => 'Can EEG-guided MeRT help when chronic anxiety and worry won’t switch off?',
+    'answer'   => '<strong class="font-semibold text-brand-950">MeRT therapy</strong> maps your whole brain via qEEG and EKG to identify over-active anxiety circuits, then delivers personalized magnetic pulses during calm 30–45 minute sessions. Offered off-label for anxiety—especially alongside depression or PTSD—it requires no medication changes to start.',
     'facts'    => [
         ['Approach', 'Off-label qEEG-guided brain stimulation'],
-        ['Session Length', '30â€“45 min Monâ€“Fri, no sedation'],
+        ['Session Length', '30–45 min Mon–Fri, no sedation'],
         ['Co-Occurring Care', 'Addresses anxiety alongside depression or PTSD'],
         ['Insurance', 'Aetna, BCBS TX, Cigna, Humana, Medicare, TRICARE'],
     ],
@@ -567,13 +567,13 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <img src="/assets/img/anxiety/anx-stress.jpg" alt="A woman at her desk holding her head in her hands, overwhelmed" width="960" height="640" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
                 </div>
                 <figcaption class="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/90 p-4 text-sm text-brand-950 shadow-soft backdrop-blur sm:right-auto sm:max-w-xs">
-                    <span class="font-display text-lg italic">â€œYears of sleeplessness, constant worry, and struggle with everyday life.â€</span>
+                    <span class="font-display text-lg italic">“Years of sleeplessness, constant worry, and struggle with everyday life.”</span>
                 </figcaption>
             </figure>
 
             <div class="lg:col-span-5 lg:col-start-8">
                 <h2 id="und-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">When worry takes <em class="text-brand-600">over.</em></h2>
-                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">Everyone feels anxious sometimes. An anxiety disorder is different: the worry is persistent, hard to control and out of proportion to whatâ€™s happening, and it gets in the way of work, sleep and relationships.</p>
+                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">Everyone feels anxious sometimes. An anxiety disorder is different: the worry is persistent, hard to control and out of proportion to what’s happening, and it gets in the way of work, sleep and relationships.</p>
                 <p class="reveal mt-8 text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">Common signs</p>
                 <ul class="reveal mt-4 grid grid-cols-2 gap-3">
                     <?php foreach ($symptoms as $item): ?>
@@ -602,9 +602,9 @@ include __DIR__ . '/partials/aeo-summary.php';
 
         <ol class="mt-16 grid gap-10 border-t border-white/10 pt-12 md:grid-cols-3 md:gap-8" data-stagger>
             <?php foreach ([
-                ['Map', 'A painless qEEG brain map and EKG record your brainâ€™s electrical activity and heart rhythm.'],
+                ['Map', 'A painless qEEG brain map and EKG record your brain’s electrical activity and heart rhythm.'],
                 ['Personalize', 'Location, frequency and intensity of stimulation are tuned to your own brainwaves.'],
-                ['Rebalance', 'Relaxed 30â€“45 minute sessions, typically five days a week, with a mid-treatment qEEG to track progress.'],
+                ['Rebalance', 'Relaxed 30–45 minute sessions, typically five days a week, with a mid-treatment qEEG to track progress.'],
             ] as $i => [$t, $d]): ?>
             <li class="reveal">
                 <span class="font-display text-5xl italic leading-none text-teal-300/50">0<?= $i + 1 ?></span>
@@ -629,7 +629,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-5">
                 <div class="lg:sticky lg:top-32">
-                    <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">â€œI went from losing hope to <em class="text-brand-600">cherishing every moment.</em>â€</h2>
+                    <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">“I went from losing hope to <em class="text-brand-600">cherishing every moment.</em>”</h2>
                     <img src="/assets/img/anxiety/anx-relaxed.jpg" alt="A smiling man relaxing outdoors with his hands behind his head" width="960" height="888" loading="lazy" decoding="async" class="reveal mt-10 aspect-[4/3] w-full rounded-[2rem] object-cover object-[50%_30%]">
                     <button type="button" data-yt-open="QQEOqbUjXuU" data-title="What is a qEEG brain map? The first step in personalized brain treatment" class="reveal group mt-4 flex w-full items-center gap-4 rounded-[1.5rem] bg-sand-50 p-3 text-left ring-1 ring-brand-900/5 transition hover:bg-brand-50" aria-label="Play video: What is a qEEG brain map? The first step in personalized brain treatment">
                         <span class="relative aspect-video w-36 shrink-0 overflow-hidden rounded-xl sm:w-44">
@@ -647,7 +647,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <?php foreach ($quotes as [$q, $who]): ?>
                 <figure class="reveal border-l-2 border-teal-400 pl-6">
                     <?= $stars ?>
-                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">â€œ<?= e($q) ?>â€</blockquote>
+                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">“<?= e($q) ?>”</blockquote>
                     <figcaption class="mt-3 text-sm font-semibold text-slate-500"><?= e($who) ?></figcaption>
                 </figure>
                 <?php endforeach; ?>
@@ -660,7 +660,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- Video lightbox -->
 <dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Video">
     <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
-    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">âœ•</button>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
 </dialog>
 
 <!-- ===================== Research ===================== -->
@@ -681,10 +681,10 @@ include __DIR__ . '/partials/aeo-summary.php';
             <ol class="border-b border-brand-900/10 lg:col-span-8" id="study-list">
                 <?php foreach ($studies as $i => [$year, $src, $title, $quote, $url]): ?>
                 <li class="reveal border-t border-brand-900/10 py-6 <?= $i >= 4 ? 'study-more hidden' : '' ?>">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> Â· <?= e($src) ?></p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= e($year) ?> · <?= e($src) ?></p>
                     <h3 class="mt-2 font-display text-xl font-normal leading-snug text-brand-950 sm:text-2xl"><?= e($title) ?></h3>
-                    <p class="mt-2 leading-relaxed text-slate-600">â€œ<?= e($quote) ?>â€</p>
-                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read on PubMed <span aria-hidden="true">â†—</span></a>
+                    <p class="mt-2 leading-relaxed text-slate-600">“<?= e($quote) ?>”</p>
+                    <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read on PubMed <span aria-hidden="true">↗</span></a>
                 </li>
                 <?php endforeach; ?>
                 <li class="border-t border-brand-900/10 py-6">
@@ -737,11 +737,11 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-6">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="cta-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-6xl">Take the first step toward <em class="text-teal-300">a calmer mind.</em></h2>
-                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about MeRT for anxiety. Weâ€™ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
+                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our team in Sugar Land or Gambrills about MeRT for anxiety. We’ll answer your questions about timing and cost, and help check your coverage. No pressure, no commitment.</p>
                 <dl class="reveal mt-10 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Monâ€“Fri, 9:00amâ€“5:00pm</dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX Â· Gambrills, MD</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Mon–Fri, 9:00am–5:00pm</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX · Gambrills, MD</dd></div>
                 </dl>
                 <p class="reveal mt-6 text-xs text-white/45">If you or someone you know is in crisis, call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7). MeRT is not an emergency treatment.</p>
             </div>
@@ -751,11 +751,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">See if MeRT is right for you</p>
-                        <p class="mt-1 text-sm text-white/70">Free consultation Â· No obligation Â· Takes 30 seconds</p>
+                        <p class="mt-1 text-sm text-white/70">Free consultation · No obligation · Takes 30 seconds</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -840,7 +840,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit â†—</a>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
             </div>
         </div>
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare â€” PTSD Treatment with MeRT service page (built to /healthcare-services/ptsd-treatment-with-mert/ by build.php)
+ * Novara Healthcare — PTSD Treatment with MeRT service page (built to /healthcare-services/ptsd-treatment-with-mert/ by build.php)
  * SEO + conversion: text-on-image hero, crisis + Veterans Crisis Line, brainwave explainer, veteran stories, Tricare, research, FAQ, form.
  * CLINICAL REVIEW: MeRT is off-label for PTSD; FDA, results and insurance wording comes from novarahc.com and must be signed off
  * by Novara's clinical team before publishing. Stock photos: see assets/img/ptsd/SOURCES.md.
@@ -44,7 +44,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation â€” mirrors the homepage / novarahc.com */
+/* Main navigation — mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -89,8 +89,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -101,25 +101,25 @@ $faqs = [
     ['Is MeRT FDA-cleared for PTSD?', 'No. The rTMS technology MeRT relies on is FDA-cleared for Major Depressive Disorder and Obsessive-Compulsive Disorder. MeRT is considered an off-label application for PTSD, though many patients experience positive outcomes in managing trauma-related symptoms. Results vary.'],
     ['How is MeRT different from standard TMS?', 'Standard TMS stimulates a fixed brain region at a preset frequency. MeRT uses a quantitative EEG (qEEG) and EKG to map your brainwave activity, then tailors the frequency, location and intensity of stimulation to your brain.'],
     ['What happens at the first visit?', 'A detailed assessment with our trained neuro-technician, including a qEEG and EKG and a brief questionnaire about your symptoms and history. It typically takes 45 minutes to an hour. At a follow-up visit of about 45 minutes, a provider reviews your results and walks you through a potential treatment plan, with no obligation to move forward.'],
-    ['How long does treatment take?', 'Sessions are brief, about 30â€“45 minutes, Monday through Friday, typically over several weeks. Your clinician confirms the schedule for your protocol.'],
+    ['How long does treatment take?', 'Sessions are brief, about 30–45 minutes, Monday through Friday, typically over several weeks. Your clinician confirms the schedule for your protocol.'],
     ['Does Tricare cover MeRT?', 'Yes. We accept TRICARE at both clinics: TRICARE / TriWest / VACCN in Texas, and TRICARE / TriEast / VACCN and Humana Military in Maryland. Benefits depend on your policy and medical condition, and our New Patient Coordinator will help verify them before you start. We also accept Aetna, Medicare and, depending on location, Blue Cross Blue Shield of Texas, Cigna and Humana.'],
     ['Does it hurt? Are there side effects?', 'MeRT is non-invasive and typically well-tolerated. Most people feel a gentle tapping near the scalp. A mild headache at the treatment site is the most commonly reported side effect. No anesthesia or recovery time is needed.'],
-    ['What if Iâ€™m in crisis?', 'MeRT is not an emergency treatment. If you or someone you know is in crisis, call or text 988 to reach the Suicide & Crisis Lifeline, available 24/7. Veterans can press 1 to reach the Veterans Crisis Line.'],
+    ['What if I’m in crisis?', 'MeRT is not an emergency treatment. If you or someone you know is in crisis, call or text 988 to reach the Suicide & Crisis Lifeline, available 24/7. Veterans can press 1 to reach the Veterans Crisis Line.'],
 ];
 
 $quotes = [
     ['Within 4 days of being treated, I was sleeping the night. My anger had subsided significantly, & I was smiling & enjoying things again. I was able to focus & concentrate on information much more efficiently & easily, & did not get lost in conversation as I had prior to coming to Novara Healthcare.', 'Marine EOD Tech'],
-    ['I was able to reset my circadian rhythm & sleep through the night without medication. My nightmares became few and far between. My anxiety lessened almost immediatelyâ€¦ My fiancÃ© & family immediately noticed the change in me & said that it was like they had gotten their â€˜oldâ€™ Sarah back.', 'Army Veteran'],
-    ['We have seen dramatic change in Alex. He is so calm, happy & positiveâ€¦ The VA has treated him for the past 6 years and heâ€™s undergone so much individual and group therapy, but it has NEVER had this positive effect on him. I will forever be grateful.', 'Wife of Army Veteran'],
-    ['I have not been able to go up behind him & put my arms around him for 7 years. I was finally able to for the first time yesterday, after only 2 days of treatmentâ€¦ He instead, turned around & hugged me tight, kissed me & said, â€˜I love you, love.â€™', 'Wife of Marine Veteran who suffered TBI'],
+    ['I was able to reset my circadian rhythm & sleep through the night without medication. My nightmares became few and far between. My anxiety lessened almost immediately… My fiancé & family immediately noticed the change in me & said that it was like they had gotten their ‘old’ Sarah back.', 'Army Veteran'],
+    ['We have seen dramatic change in Alex. He is so calm, happy & positive… The VA has treated him for the past 6 years and he’s undergone so much individual and group therapy, but it has NEVER had this positive effect on him. I will forever be grateful.', 'Wife of Army Veteran'],
+    ['I have not been able to go up behind him & put my arms around him for 7 years. I was finally able to for the first time yesterday, after only 2 days of treatment… He instead, turned around & hugged me tight, kissed me & said, ‘I love you, love.’', 'Wife of Marine Veteran who suffered TBI'],
 ];
 
 $studies = [
     ['2024', 'Frontiers in Psychiatry', 'Alpha-guided TMS for PTSD and depression in active-duty special operations service members', 'A demonstration of significant reduction in PTSD and depression symptoms and safety with the application of a-rTMS in active-duty special operations military personnel.', 'https://novarahc.com/wp-content/uploads/2026/04/fpsyt-15-1354763.pdf'],
-    ['', 'Randomized, double-blind pilot study', 'EEG/EKG-guided TMS in veterans with PTSD', 'Following 2 weeks of EEG-EKG guided transmagnetic stimulation, significant changes in symptom severity and EEG measures are reported for 80 retired military veterans with PTSDâ€¦ No patient worsened in clinical PTSD symptoms after receiving therapy.', ''],
+    ['', 'Randomized, double-blind pilot study', 'EEG/EKG-guided TMS in veterans with PTSD', 'Following 2 weeks of EEG-EKG guided transmagnetic stimulation, significant changes in symptom severity and EEG measures are reported for 80 retired military veterans with PTSD… No patient worsened in clinical PTSD symptoms after receiving therapy.', ''],
     ['', 'Taghva et al.', 'Individualized electromagnetic treatment in PTSD: a randomized, double-blind, sham-controlled trial', 'Transcranial magnetic therapy based on individualized frequencies derived from EEG/EKG is an effective therapy for PTSD in improving overall symptoms and quality of sleep.', 'https://novarahc.com/wp-content/uploads/2026/04/Individualized-Electromagnetic-Treatment-in-Posttraumatic.pdf'],
     ['2017', 'Aerospace Medical Association', 'Magnetic e-Resonant Therapy alleviates combat-related PTSD', 'Our preliminary results suggest that transcranial MeRT may provide an alternate method to help veterans suffering from PTSD.', 'https://novarahc.com/wp-content/uploads/2026/04/Noninvasive-EEG-EKG-guided-trans-magnetic-stimulation-at-natural-resonance-.pdf'],
-    ['', 'PubMed', 'Synchronized TMS for PTSD and comorbid major depression', 'All participants demonstrated significant reductions in PTSD and MDD symptomsâ€¦ active stimulation did provide greater reductions in count of PTSD moderate-to-severe symptoms.', 'https://pubmed.ncbi.nlm.nih.gov/31204205/'],
+    ['', 'PubMed', 'Synchronized TMS for PTSD and comorbid major depression', 'All participants demonstrated significant reductions in PTSD and MDD symptoms… active stimulation did provide greater reductions in count of PTSD moderate-to-severe symptoms.', 'https://pubmed.ncbi.nlm.nih.gov/31204205/'],
     ['2019', 'Defense One', 'How electric therapy is curing Navy SEALs of PTSD', 'All said that they saw big improvements after a course of therapy that ran five days a week for about four weeks.', 'https://www.defenseone.com/technology/2019/01/zap-how-electric-therapy-curing-navy-seals-ptsd-and-could-remake-brain-science/154301/'],
     ['2013', 'Nam et al.', 'Low-frequency rTMS for PTSD: a double-blind, sham-controlled study', 'The present study showed low-frequency rTMS to be an effective and tolerable option for the treatment of PTSD.', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3766761/'],
 ];
@@ -160,7 +160,7 @@ $schema = [
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare â€” Washington DC Metro',
+                'name'  => 'Novara Healthcare — Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
@@ -341,7 +341,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -389,7 +389,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -510,11 +510,11 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                     TRICARE &amp; VA CCN Coverage
                 </a>
             </div>
-            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Veterans &amp; First Responders Â· TRICARE, TriWest, TriEast &amp; VA CCN accepted</p>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Veterans &amp; First Responders · TRICARE, TriWest, TriEast &amp; VA CCN accepted</p>
 
             <a href="#stories" class="hero-in mt-8 flex items-center gap-2 text-sm font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline [animation-delay:.4s]">
                 <?= str_replace('text-amber-400', 'text-amber-300', $stars) ?>
-                â€œWithin 4 days of being treated, I was sleeping the night.â€ Â· Marine EOD Tech
+                “Within 4 days of being treated, I was sleeping the night.” · Marine EOD Tech
             </a>
         </div>
 
@@ -537,13 +537,13 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <?php
 $aeo = [
     'bg'       => 'bg-sand-50',
-    'label'    => 'Quick Answer Â· PTSD & MeRT',
+    'label'    => 'Quick Answer · PTSD & MeRT',
     'right'    => 'TRICARE & VA CCN Accepted',
     'question' => 'How does EEG-guided MeRT help veterans and trauma survivors with PTSD?',
-    'answer'   => '<strong class="font-semibold text-brand-950">MeRT (Magnetic eResonance Therapy)</strong> uses a qEEG brain map and EKG to pinpoint trauma-related brainwave dysregulation and deliver personalized, non-invasive magnetic pulses. Offered off-label for PTSD in Sugar Land, TX and Gambrills, MD, sessions take 30â€“45 minutes without medication or sedation.',
+    'answer'   => '<strong class="font-semibold text-brand-950">MeRT (Magnetic eResonance Therapy)</strong> uses a qEEG brain map and EKG to pinpoint trauma-related brainwave dysregulation and deliver personalized, non-invasive magnetic pulses. Offered off-label for PTSD in Sugar Land, TX and Gambrills, MD, sessions take 30–45 minutes without medication or sedation.',
     'facts'    => [
         ['Veteran Coverage', 'TRICARE (TriWest/TriEast), VA CCN & Humana Military'],
-        ['Session Length', '30â€“45 min Monâ€“Fri, zero downtime'],
+        ['Session Length', '30–45 min Mon–Fri, zero downtime'],
         ['Evaluation First', 'qEEG + EKG + clinician review before starting'],
         ['FDA Clarity', 'Off-label for PTSD; rTMS cleared for MDD & OCD'],
     ],
@@ -569,7 +569,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-6">
                 <h2 id="what-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">
-                    When the stress response <em class="text-brand-600">wonâ€™t switch off.</em>
+                    When the stress response <em class="text-brand-600">won’t switch off.</em>
                 </h2>
                 <div class="reveal mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
                     <p>PTSD can develop after experiencing or witnessing a traumatic event or a long period of extreme stress, from combat exposure and serious accidents to assault or natural disasters.</p>
@@ -589,7 +589,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <img src="/assets/img/ptsd/ptsd-stress.jpg" alt="A man sitting at a desk with his head in his hand, looking exhausted" width="960" height="632" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover object-[60%_center]">
                 </div>
                 <figcaption class="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/90 p-4 text-sm text-brand-950 shadow-soft backdrop-blur">
-                    <span class="font-display text-lg italic">â€œOf all my injuries, by far the worst were the ones you could not see.â€</span>
+                    <span class="font-display text-lg italic">“Of all my injuries, by far the worst were the ones you could not see.”</span>
                     <span class="mt-1 block text-slate-500">Army Veteran</span>
                 </figcaption>
             </figure>
@@ -612,7 +612,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 
             <div class="reveal space-y-4 lg:col-span-7" data-anim="right">
                 <figure class="rounded-[1.75rem] bg-white/[.04] p-6 ring-1 ring-white/10 sm:p-8">
-                    <figcaption class="flex items-center justify-between text-sm"><span class="font-bold text-white/85">Often seen with PTSD</span><span class="text-white/45">Conflicting alpha Â· excess delta &amp; theta</span></figcaption>
+                    <figcaption class="flex items-center justify-between text-sm"><span class="font-bold text-white/85">Often seen with PTSD</span><span class="text-white/45">Conflicting alpha · excess delta &amp; theta</span></figcaption>
                     <svg class="mt-5 h-24 w-full" viewBox="0 0 600 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
                         <path d="M0 50 C20 10 35 90 55 40 S80 85 95 30 S120 95 140 55 S160 15 175 70 S200 20 230 60 S250 95 270 35 S300 80 315 45 S340 5 360 75 S385 30 400 55 S430 95 450 25 S475 70 495 50 S520 10 540 80 S570 40 600 55" stroke="#f0a35e" stroke-width="2" stroke-linecap="round"/>
                     </svg>
@@ -631,7 +631,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <?php foreach ([
                 ['Map', 'A quantitative EEG and EKG capture a detailed map of your brainwave activity.'],
                 ['Analyze', 'Our scientific team analyzes the data and builds a plan for your unique neurological profile.'],
-                ['Recalibrate', 'Magnetic stimulation, tuned in frequency, intensity and location, helps recalibrate the brainâ€™s electrical activity.'],
+                ['Recalibrate', 'Magnetic stimulation, tuned in frequency, intensity and location, helps recalibrate the brain’s electrical activity.'],
             ] as $i => [$t, $d]): ?>
             <li class="reveal">
                 <span class="font-display text-5xl italic leading-none text-teal-300/50">0<?= $i + 1 ?></span>
@@ -652,12 +652,12 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-5">
                 <div class="lg:sticky lg:top-32">
-                    <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">â€œNothing short of a <em class="text-brand-600">miracle.â€</em></h2>
+                    <h2 id="stories-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">“Nothing short of a <em class="text-brand-600">miracle.”</em></h2>
                     <!-- Novara Shorts (vertical) -->
                     <ul class="mt-10 grid grid-cols-2 gap-4">
                         <?php foreach ([
                             ['o9JEzfXaiOg', 'PTSD recovery is possible', 'Novara Healthcare'],
-                            ['uqH8LThA1wk', 'Fort Bend Countyâ€™s first VetConnect Day', 'Connecting with veterans'],
+                            ['uqH8LThA1wk', 'Fort Bend County’s first VetConnect Day', 'Connecting with veterans'],
                         ] as [$id, $t, $sub]): ?>
                         <li class="reveal">
                             <button type="button" data-yt-open="<?= e($id) ?>" data-vertical data-title="<?= e($t) ?>" class="group relative block aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] bg-brand-950 text-left shadow-soft" aria-label="Play video: <?= e($t) ?>">
@@ -689,11 +689,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <?php foreach ($quotes as [$q, $who]): ?>
                 <figure class="reveal border-l-2 border-teal-400 pl-6">
                     <?= $stars ?>
-                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">â€œ<?= e($q) ?>â€</blockquote>
+                    <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">“<?= e($q) ?>”</blockquote>
                     <figcaption class="mt-3 text-sm font-semibold text-slate-500"><?= e($who) ?></figcaption>
                 </figure>
                 <?php endforeach; ?>
-                <p class="reveal text-xs leading-relaxed text-slate-500">Individual experiences. Results vary, and MeRT doesnâ€™t work for everyone.</p>
+                <p class="reveal text-xs leading-relaxed text-slate-500">Individual experiences. Results vary, and MeRT doesn’t work for everyone.</p>
                 <a href="#consult" class="reveal group inline-flex items-center gap-3 rounded-full bg-brand-700 py-2 pl-6 pr-2 font-bold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-800">
                     Start Your Evaluation
                     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><?= $arrow ?></span>
@@ -706,7 +706,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- Video lightbox -->
 <dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Video">
     <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
-    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">âœ•</button>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
 </dialog>
 
 <!-- ===================== Tricare ===================== -->
@@ -745,7 +745,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-5">
                 <h2 id="expect-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">A clear picture <em class="text-brand-600">before you decide.</em></h2>
-                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">You donâ€™t need to make any decisions right away. Our two-step evaluation shows how MeRT could help, with no obligation to move forward until youâ€™re ready.</p>
+                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">You don’t need to make any decisions right away. Our two-step evaluation shows how MeRT could help, with no obligation to move forward until you’re ready.</p>
                 <figure class="reveal mt-10 overflow-hidden rounded-[2rem]" data-anim="wipe">
                     <img src="/assets/img/ptsd/ptsd-couple.jpg" alt="A couple walking arm in arm through an autumn field" width="960" height="641" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
                 </figure>
@@ -753,10 +753,10 @@ include __DIR__ . '/partials/aeo-summary.php';
             <ol class="relative lg:col-span-7">
                 <span class="absolute bottom-10 left-[1.65rem] top-10 w-px bg-gradient-to-b from-teal-400 via-brand-200 to-transparent sm:left-[2.15rem]" aria-hidden="true"></span>
                 <?php foreach ([
-                    ['Free call', 'Talk with our New Patient Coordinator', 'Theyâ€™ll explain how it all works and answer any questions or concerns, including your TRICARE or insurance benefits.'],
-                    ['45â€“60 minutes', 'qEEG, EKG & questionnaire', 'A painless, non-invasive brain scan with our trained neuro-technician, plus a brief questionnaire about your symptoms and history.'],
+                    ['Free call', 'Talk with our New Patient Coordinator', 'They’ll explain how it all works and answer any questions or concerns, including your TRICARE or insurance benefits.'],
+                    ['45–60 minutes', 'qEEG, EKG & questionnaire', 'A painless, non-invasive brain scan with our trained neuro-technician, plus a brief questionnaire about your symptoms and history.'],
                     ['About 45 minutes', 'Clinical review with a provider', 'We go over your results, answer your questions and walk you through a potential treatment plan tailored to your brain.'],
-                    ['Your decision', 'Begin treatment if you choose', 'Brief sessions of about 30â€“45 minutes, Monday through Friday, with progress monitored along the way.'],
+                    ['Your decision', 'Begin treatment if you choose', 'Brief sessions of about 30–45 minutes, Monday through Friday, with progress monitored along the way.'],
                 ] as $i => [$meta, $t, $d]): ?>
                 <li class="reveal relative grid grid-cols-[3.5rem_1fr] gap-5 pb-10 last:pb-0 sm:grid-cols-[4.5rem_1fr] sm:gap-8" data-anim="right">
                     <span class="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-white font-display text-xl text-brand-800 ring-1 ring-brand-900/10 sm:h-[4.3rem] sm:w-[4.3rem] sm:text-2xl"><?= str_pad($i + 1, 2, '0', STR_PAD_LEFT) ?></span>
@@ -780,7 +780,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-4">
                 <div class="lg:sticky lg:top-32">
-                    <h2 id="research-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-5xl">Research supports MeRTâ€™s role in <em class="text-brand-600">PTSD care.</em></h2>
+                    <h2 id="research-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-5xl">Research supports MeRT’s role in <em class="text-brand-600">PTSD care.</em></h2>
                     <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">MeRT incorporates targeted rTMS, the focus of numerous clinical studies for PTSD symptoms over many years.</p>
                     <figure class="reveal mt-8 rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-900/5">
                         <p class="font-display text-5xl text-brand-950">80</p>
@@ -791,10 +791,10 @@ include __DIR__ . '/partials/aeo-summary.php';
             <ol class="border-b border-brand-900/10 lg:col-span-8" id="study-list">
                 <?php foreach ($studies as $i => [$year, $src, $title, $quote, $url]): ?>
                 <li class="reveal border-t border-brand-900/10 py-6 <?= $i >= 5 ? 'study-more hidden' : '' ?>">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= $year !== '' ? e($year) . ' Â· ' : '' ?><?= e($src) ?></p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600"><?= $year !== '' ? e($year) . ' · ' : '' ?><?= e($src) ?></p>
                     <h3 class="mt-2 font-display text-xl font-normal leading-snug text-brand-950 sm:text-2xl"><?= e($title) ?></h3>
-                    <p class="mt-2 leading-relaxed text-slate-600">â€œ<?= e($quote) ?>â€</p>
-                    <?php if ($url): ?><a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read the study <span aria-hidden="true">â†—</span></a><?php endif; ?>
+                    <p class="mt-2 leading-relaxed text-slate-600">“<?= e($quote) ?>”</p>
+                    <?php if ($url): ?><a href="<?= e($url) ?>" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:text-brand-900">Read the study <span aria-hidden="true">↗</span></a><?php endif; ?>
                 </li>
                 <?php endforeach; ?>
                 <li class="border-t border-brand-900/10 py-6">
@@ -848,11 +848,11 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-6">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="cta-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-6xl">Take the first step toward <em class="text-teal-300">peace of mind.</em></h2>
-                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our New Patient Coordinator about MeRT for PTSD. Weâ€™ll explain how it works, answer your questions and help check your TRICARE or insurance benefits. No pressure, no commitment.</p>
+                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our New Patient Coordinator about MeRT for PTSD. We’ll explain how it works, answer your questions and help check your TRICARE or insurance benefits. No pressure, no commitment.</p>
                 <dl class="reveal mt-10 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Monâ€“Fri, 9:00amâ€“5:00pm</dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX Â· Gambrills, MD</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Mon–Fri, 9:00am–5:00pm</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX · Gambrills, MD</dd></div>
                 </dl>
                 <p class="reveal mt-6 text-xs text-white/45">If you or someone you know is in crisis, call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7). Veterans: press 1. MeRT is not an emergency treatment.</p>
             </div>
@@ -862,11 +862,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">See if MeRT is right for you</p>
-                        <p class="mt-1 text-sm text-white/70">Free consultation Â· No obligation Â· Takes 30 seconds</p>
+                        <p class="mt-1 text-sm text-white/70">Free consultation · No obligation · Takes 30 seconds</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -951,7 +951,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit â†—</a>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
             </div>
         </div>
 

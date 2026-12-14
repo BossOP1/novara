@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare â€” MeRT service page (built to /healthcare-services/magnetic-eresonance-therapy/ by build.php)
+ * Novara Healthcare — MeRT service page (built to /healthcare-services/magnetic-eresonance-therapy/ by build.php)
  * SEO + conversion: text-on-image hero, Vimeo explainer, MeRT vs TMS table, FAQ/MedicalTherapy schema, form at the end.
  * CLINICAL REVIEW: MeRT is not FDA-cleared; condition, safety and insurance wording comes from novarahc.com
  * and must be signed off by Novara's clinical team before publishing. Stock photos: see assets/img/mert/SOURCES.md.
@@ -44,7 +44,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation â€” mirrors the homepage / novarahc.com */
+/* Main navigation — mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -89,15 +89,15 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
 /* ---------- MeRT content (wording from novarahc.com: MeRT page, homepage FAQ and the reviewed TMS landing page) ---------- */
 $conditions = [
     ['Autism (ASD)', 'Communication, focus, sleep and emotional regulation.', '/healthcare-services/autism-therapy/'],
-    ['Depression', 'Including depression that hasnâ€™t responded to medication.', '/healthcare-services/depression-therapy/'],
+    ['Depression', 'Including depression that hasn’t responded to medication.', '/healthcare-services/depression-therapy/'],
     ['PTSD', 'Support for trauma-related symptoms and sleep.', '/healthcare-services/ptsd-treatment-with-mert/'],
     ['Anxiety', 'Calming over-active patterns linked to worry.', '/healthcare-services/anxiety-treatment/'],
     ['Traumatic brain injury', 'Helping the brain rebuild healthier connections.', '/healthcare-services/traumatic-brain-injury-treatment/'],
@@ -106,11 +106,11 @@ $conditions = [
 
 $faqs = [
     ['What is MeRT?', 'Magnetic e-Resonance Therapy (MeRT) is an advanced, non-invasive brain stimulation technique. It uses your EEG brainwave patterns to deliver precisely tuned magnetic pulses to the areas of the brain that need support. It was developed as an evolution of repetitive Transcranial Magnetic Stimulation (rTMS).'],
-    ['What conditions does MeRT treat?', 'MeRT has been used to support patients experiencing treatment-resistant depression, anxiety, PTSD, traumatic brain injury (TBI), autism spectrum disorder, and sleep disorders. Unlike standard TMS protocols, it uses your brainâ€™s own EEG patterns to personalize treatment.'],
+    ['What conditions does MeRT treat?', 'MeRT has been used to support patients experiencing treatment-resistant depression, anxiety, PTSD, traumatic brain injury (TBI), autism spectrum disorder, and sleep disorders. Unlike standard TMS protocols, it uses your brain’s own EEG patterns to personalize treatment.'],
     ['Is MeRT FDA-cleared?', 'No. TMS is FDA-cleared for major depressive disorder, but MeRT, including its use for autism, PTSD or TBI, is not an FDA-cleared indication. Results vary, and MeRT is not a guaranteed cure.'],
-    ['How do I know if Iâ€™m a candidate?', 'Candidacy is determined through a simple, non-invasive evaluation that includes a qEEG brain map and an EKG. Certain medical implants (such as cochlear implants or metal in the skull) may affect eligibility.'],
-    ['Is MeRT painful or time-consuming?', 'Sessions are non-invasive and typically well-tolerated. Most patients describe a gentle tapping or clicking near the scalp. Each session lasts about 30â€“45 minutes, generally five days a week over several weeks, with no anesthesia or recovery time.'],
-    ['What results can I expect, and how soon?', 'Results vary by individual and condition. Many patients begin noticing changes in sleep quality, mood, focus or energy within the first 2â€“3 weeks, while others see more gradual changes after completing a full protocol. A follow-up qEEG is typically performed mid-treatment to track changes objectively.'],
+    ['How do I know if I’m a candidate?', 'Candidacy is determined through a simple, non-invasive evaluation that includes a qEEG brain map and an EKG. Certain medical implants (such as cochlear implants or metal in the skull) may affect eligibility.'],
+    ['Is MeRT painful or time-consuming?', 'Sessions are non-invasive and typically well-tolerated. Most patients describe a gentle tapping or clicking near the scalp. Each session lasts about 30–45 minutes, generally five days a week over several weeks, with no anesthesia or recovery time.'],
+    ['What results can I expect, and how soon?', 'Results vary by individual and condition. Many patients begin noticing changes in sleep quality, mood, focus or energy within the first 2–3 weeks, while others see more gradual changes after completing a full protocol. A follow-up qEEG is typically performed mid-treatment to track changes objectively.'],
     ['Is insurance accepted?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
 ];
 
@@ -139,7 +139,7 @@ $schema = [
             '@id'         => $page['url'] . '#mert',
             'name'        => 'Magnetic eResonance Therapy (MeRT)',
             'alternateName' => ['MeRT', 'Magnetic e-Resonance Therapy'],
-            'description' => 'Non-invasive, EEG-guided brain stimulation that personalizes the location, frequency and intensity of magnetic pulses to each patientâ€™s brainwave patterns. An evolution of repetitive TMS.',
+            'description' => 'Non-invasive, EEG-guided brain stimulation that personalizes the location, frequency and intensity of magnetic pulses to each patient’s brainwave patterns. An evolution of repetitive TMS.',
             'relevantSpecialty' => ['Neurologic', 'Psychiatric'],
             'contraindication' => ['@type' => 'MedicalContraindication', 'name' => 'Certain medical implants, such as cochlear implants or metal in the skull'],
         ],
@@ -158,7 +158,7 @@ $schema = [
         ]),
         [
             '@type'     => 'VideoObject',
-            'name'      => 'MeRTâ„¢ video',
+            'name'      => 'MeRT™ video',
             'description' => 'An introduction to Magnetic eResonance Therapy (MeRT).',
             'thumbnailUrl' => $site['url'] . 'assets/img/mert/mert-brain.jpg',
             'embedUrl'  => 'https://player.vimeo.com/video/1051293606',
@@ -177,7 +177,7 @@ $schema = [
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '09:00', 'closes' => '17:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
-                'name'  => 'Novara Healthcare â€” Washington DC Metro',
+                'name'  => 'Novara Healthcare — Washington DC Metro',
                 'telephone' => $site['phone_raw'],
                 'availableService' => ['@id' => $page['url'] . '#mert'],
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
@@ -359,7 +359,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -407,7 +407,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -527,18 +527,18 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                     Watch: What is MeRT?
                 </a>
             </div>
-            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">qEEG-guided Â· Ages 3+ &amp; Adults Â· Insurance &amp; CareCredit accepted</p>
+            <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">qEEG-guided · Ages 3+ &amp; Adults · Insurance &amp; CareCredit accepted</p>
 
             <a href="#testimonials" class="hero-in mt-8 flex items-center gap-2 text-sm font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline [animation-delay:.4s]">
                 <?= str_replace('text-amber-400', 'text-amber-300', $stars) ?>
-                â€œVery knowledgeable with MeRT!â€ Â· Watch family stories
+                “Very knowledgeable with MeRT!” · Watch family stories
             </a>
         </div>
 
         <dl class="hero-in mb-8 grid grid-cols-2 overflow-hidden rounded-3xl bg-white/10 text-left ring-1 ring-white/15 backdrop-blur-md [animation-delay:.5s] lg:grid-cols-4">
             <?php foreach ([
                 ['EEG-guided', 'protocol built from your brain map'],
-                ['30â€“45 min', 'sessions, no downtime'],
+                ['30–45 min', 'sessions, no downtime'],
                 ['Non-invasive', 'no sedation or anesthesia'],
                 ['All ages', 'children, teens and adults'],
             ] as $i => [$big, $small]): ?>
@@ -554,13 +554,13 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <?php
 $aeo = [
     'bg'       => 'bg-sand-50',
-    'label'    => 'Quick Answer Â· MeRT Therapy',
+    'label'    => 'Quick Answer · MeRT Therapy',
     'right'    => 'EEG-Guided Personalized Brain Care',
     'question' => 'What is Magnetic eResonance Therapy (MeRT), and how is it different from TMS?',
-    'answer'   => '<strong class="font-semibold text-brand-950">Magnetic eResonance Therapy (MeRT)</strong> is an evolution of TMS that uses a quantitative EEG (qEEG) brain map and EKG to customize stimulation frequency, location, and intensity to each personâ€™s unique brainwaves. While rTMS is FDA-cleared for depression and OCD, MeRT is an off-label protocol used for autism, PTSD, anxiety, TBI, ADHD, and sleep.',
+    'answer'   => '<strong class="font-semibold text-brand-950">Magnetic eResonance Therapy (MeRT)</strong> is an evolution of TMS that uses a quantitative EEG (qEEG) brain map and EKG to customize stimulation frequency, location, and intensity to each person’s unique brainwaves. While rTMS is FDA-cleared for depression and OCD, MeRT is an off-label protocol used for autism, PTSD, anxiety, TBI, ADHD, and sleep.',
     'facts'    => [
         ['Personalization', 'Built from your painless qEEG brain map + EKG'],
-        ['Session Length', '30â€“45 minutes, 5 days/week, no anesthesia'],
+        ['Session Length', '30–45 minutes, 5 days/week, no anesthesia'],
         ['Who It Serves', 'Children ages 3+ (autism/ADHD) and adults'],
         ['Clinics', 'Sugar Land, TX & Gambrills, MD'],
     ],
@@ -581,7 +581,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     Magnetic therapy, personalized to <em class="text-brand-600">your</em> brain.
                 </h2>
                 <div class="reveal mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
-                    <p>Magnetic e-Resonance Therapy (MeRT) is an advanced, non-invasive brain stimulation technique that uses highly individualized protocols to optimize brain function. By analyzing a patientâ€™s unique brainwave patterns through an EEG, MeRT targets areas of dysregulation with precisely tuned magnetic pulses to encourage neural connectivity and balance.</p>
+                    <p>Magnetic e-Resonance Therapy (MeRT) is an advanced, non-invasive brain stimulation technique that uses highly individualized protocols to optimize brain function. By analyzing a patient’s unique brainwave patterns through an EEG, MeRT targets areas of dysregulation with precisely tuned magnetic pulses to encourage neural connectivity and balance.</p>
                     <p>Developed as an evolution of repetitive Transcranial Magnetic Stimulation (rTMS), MeRT builds on decades of research into brainwave modulation, offering a more personalized alternative to one-size-fits-all protocols.</p>
                 </div>
                 <a href="/research/" class="reveal mt-8 inline-flex font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">View our research studies</a>
@@ -640,14 +640,14 @@ include __DIR__ . '/partials/aeo-summary.php';
                 A closer look at <em class="text-teal-300">MeRT.</em>
             </h2>
             <div class="reveal space-y-5 text-lg leading-relaxed text-brand-100/80 lg:col-span-6">
-                <p>The process begins with an EEG to map the brainâ€™s electrical signals, identifying areas of dysregulation or imbalance. These findings guide the application of magnetic pulses through a precisely calibrated device.</p>
-                <p>The principle behind MeRT is neuroplasticity, the brainâ€™s ability to adapt and reorganize itself. By stimulating underactive areas and calming overactive regions, MeRT encourages healthier patterns of activity.</p>
+                <p>The process begins with an EEG to map the brain’s electrical signals, identifying areas of dysregulation or imbalance. These findings guide the application of magnetic pulses through a precisely calibrated device.</p>
+                <p>The principle behind MeRT is neuroplasticity, the brain’s ability to adapt and reorganize itself. By stimulating underactive areas and calming overactive regions, MeRT encourages healthier patterns of activity.</p>
             </div>
         </div>
 
         <ol class="mt-16 grid gap-10 border-t border-white/10 pt-12 md:grid-cols-3 md:gap-8" data-stagger>
             <?php foreach ([
-                ['Map', 'A painless qEEG brain map and EKG record your brainâ€™s electrical activity and heart rhythm.'],
+                ['Map', 'A painless qEEG brain map and EKG record your brain’s electrical activity and heart rhythm.'],
                 ['Personalize', 'Location, frequency and intensity of the magnetic pulses are tuned to your own brainwaves.'],
                 ['Rebalance', 'Repeated sessions calm over-active areas and stimulate under-active ones, with a mid-treatment qEEG to track progress.'],
             ] as $i => [$t, $d]): ?>
@@ -686,7 +686,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                             <span class="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2.4s]"></span>
                             <svg class="relative ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
                         </span>
-                        <span class="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-brand-950 backdrop-blur" aria-hidden="true">What is MeRT? Â· 1:35</span>
+                        <span class="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-brand-950 backdrop-blur" aria-hidden="true">What is MeRT? · 1:35</span>
                     </button>
                 </div>
             </div>
@@ -697,7 +697,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- ===================== Novara's approach ===================== -->
 <section id="approach" class="bg-sand-50 py-20 lg:py-28" aria-labelledby="approach-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <?php section_label('What to Expect', 'Novaraâ€™s approach to MeRT'); ?>
+        <?php section_label('What to Expect', 'Novara’s approach to MeRT'); ?>
 
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-5">
@@ -714,8 +714,8 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <span class="absolute bottom-10 left-[1.65rem] top-10 w-px bg-gradient-to-b from-teal-400 via-brand-200 to-transparent sm:left-[2.15rem]" aria-hidden="true"></span>
                 <?php foreach ([
                     ['No obligation', 'Free consultation', 'A no-obligation conversation with a patient coordinator about your history, symptoms and goals.'],
-                    ['Painless & non-invasive', 'qEEG brain map & EKG', 'A diagnostic evaluation records your brainâ€™s electrical activity and heart rhythm to build a protocol as unique as your brain.'],
-                    ['Typically 5 days a week', 'Personalized treatment', 'Relaxed sessions of about 30â€“45 minutes, typically five days a week for several weeks.'],
+                    ['Painless & non-invasive', 'qEEG brain map & EKG', 'A diagnostic evaluation records your brain’s electrical activity and heart rhythm to build a protocol as unique as your brain.'],
+                    ['Typically 5 days a week', 'Personalized treatment', 'Relaxed sessions of about 30–45 minutes, typically five days a week for several weeks.'],
                     ['Measured progress', 'Mid-treatment qEEG & follow-up', 'A follow-up brain map tracks changes objectively, and your plan is fine-tuned. Our team stays your partner in long-term wellness.'],
                 ] as $i => [$meta, $t, $d]): ?>
                 <li class="reveal relative grid grid-cols-[3.5rem_1fr] gap-5 pb-10 last:pb-0 sm:grid-cols-[4.5rem_1fr] sm:gap-8" data-anim="right">
@@ -746,7 +746,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-4">
                 <h2 id="compare-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-5xl">MeRT or <em class="text-brand-600">TMS?</em></h2>
-                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">Both use gentle magnetic pulses. The difference is how the treatment is designed. Not sure which fits? Weâ€™ll talk it through at your free consultation.</p>
+                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">Both use gentle magnetic pulses. The difference is how the treatment is designed. Not sure which fits? We’ll talk it through at your free consultation.</p>
                 <a href="/healthcare-services/tms-therapy/" class="reveal group mt-8 inline-flex items-center gap-2 font-bold text-brand-700 hover:text-brand-900">Learn about TMS therapy <span class="transition group-hover:translate-x-1"><?= $arrow ?></span></a>
             </div>
             <div class="reveal overflow-x-auto lg:col-span-8">
@@ -764,7 +764,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                             ['Targets', 'Areas of dysregulation found on your EEG', 'Brain areas linked to mood, such as the prefrontal cortex'],
                             ['Used for', 'Autism, depression, PTSD, anxiety, TBI, sleep', 'Depression'],
                             ['FDA status', 'Not FDA-cleared', 'FDA-cleared for major depression'],
-                            ['Sessions', 'About 30â€“45 min, 5 days a week', 'About 20â€“40 min, 5 days a week'],
+                            ['Sessions', 'About 30–45 min, 5 days a week', 'About 20–40 min, 5 days a week'],
                         ] as [$k, $m, $t]): ?>
                         <tr>
                             <th scope="row" class="py-4 pr-4 align-top font-semibold text-slate-500"><?= e($k) ?></th>
@@ -792,9 +792,9 @@ include __DIR__ . '/partials/aeo-summary.php';
 
         <?php
         $videos = [
-            ['gD366Dvx3Pw', 'MeRT for Autism', 'A family shares their sonâ€™s MeRT journey'],
+            ['gD366Dvx3Pw', 'MeRT for Autism', 'A family shares their son’s MeRT journey'],
             ['C3M6DxKeY08', 'MeRT for Autism', 'A father on his experience with our team'],
-            ['98N1WyKce70', 'MeRT/TMS for Depression', 'A patientâ€™s story of treatment for depression'],
+            ['98N1WyKce70', 'MeRT/TMS for Depression', 'A patient’s story of treatment for depression'],
             ['p8VofvI4Huw', 'Novara explains', 'Can MeRT help autism?'],
         ];
         $play = '<svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>';
@@ -844,7 +844,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 <!-- Video lightbox for the smaller testimonial cards -->
 <dialog id="yt-dialog" class="m-auto w-[min(92vw,64rem)] max-w-none bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Testimonial video">
     <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" id="yt-dialog-slot"></div>
-    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">âœ•</button>
+    <button type="button" id="yt-dialog-close" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25" aria-label="Close video">✕</button>
 </dialog>
 
 <!-- ===================== Reviews + TV ===================== -->
@@ -859,8 +859,8 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <?php foreach ($reviews as [$q, $who, $role]): ?>
                     <figure class="reveal border-l-2 border-teal-400 pl-6">
                         <?= $stars ?>
-                        <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">â€œ<?= e($q) ?>â€</blockquote>
-                        <figcaption class="mt-4 text-sm text-slate-500"><span class="font-bold text-brand-950"><?= e($who) ?></span> Â· <?= e($role) ?></figcaption>
+                        <blockquote class="mt-4 font-display text-xl leading-[1.45] text-brand-950 sm:text-2xl">“<?= e($q) ?>”</blockquote>
+                        <figcaption class="mt-4 text-sm text-slate-500"><span class="font-bold text-brand-950"><?= e($who) ?></span> · <?= e($role) ?></figcaption>
                     </figure>
                     <?php endforeach; ?>
                 </div>
@@ -921,11 +921,11 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-6">
                 <p class="reveal text-[11px] font-bold uppercase tracking-[0.24em] text-teal-300">Free consultation</p>
                 <h2 id="cta-title" class="reveal mt-5 text-balance font-display text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-6xl">Find out if MeRT is right for <em class="text-teal-300">you or your child.</em></h2>
-                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our MeRT team in Sugar Land or Gambrills. Weâ€™ll answer your questions about MeRT, the brain map, timing and cost, and help check your insurance. No pressure, no commitment.</p>
+                <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-brand-100/75">Talk to our MeRT team in Sugar Land or Gambrills. We’ll answer your questions about MeRT, the brain map, timing and cost, and help check your insurance. No pressure, no commitment.</p>
                 <dl class="reveal mt-10 divide-y divide-white/10 border-y border-white/10">
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Call</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-display text-2xl hover:text-teal-300"><?= e($site['phone']) ?></a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Monâ€“Fri, 9:00amâ€“5:00pm</dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX Â· Gambrills, MD</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Hours</dt><dd class="text-lg">Mon–Fri, 9:00am–5:00pm</dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-4"><dt class="text-sm text-white/50">Clinics</dt><dd class="text-lg">Sugar Land, TX · Gambrills, MD</dd></div>
                 </dl>
                 <p class="reveal mt-6 text-xs text-white/45">If you or someone you know is in crisis, call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7). MeRT is not an emergency treatment.</p>
             </div>
@@ -935,11 +935,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-brand-900/10">
                     <div class="bg-brand-700 px-6 py-5 text-white sm:px-8">
                         <p class="font-display text-2xl">See if MeRT is right for you</p>
-                        <p class="mt-1 text-sm text-white/70">Free consultation Â· No obligation Â· Takes 30 seconds</p>
+                        <p class="mt-1 text-sm text-white/70">Free consultation · No obligation · Takes 30 seconds</p>
                     </div>
                     <div class="relative min-h-[560px] p-3 sm:p-4">
                         <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
+                            <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
                         </p>
                         <iframe
                             src="https://api.leadconnectorhq.com/widget/form/y1YRU5i5TlWvJkSP3laM"
@@ -1024,7 +1024,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
                     <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
                 </address>
-                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit â†—</a>
+                <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
             </div>
         </div>
 

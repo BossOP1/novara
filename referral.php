@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/partials/seo-head.php';
 /**
- * Novara Healthcare â€” provider referral form (built to /referral/).
+ * Novara Healthcare — provider referral form (built to /referral/).
  * Header, nav and footer match partials/legal.php. The form is a GoHighLevel (LeadConnector)
  * embed: fields, notifications and the thank-you message are managed in GHL.
  */
@@ -35,7 +35,7 @@ function link_attrs($href) {
 
 $arrow = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>';
 
-/* Main navigation â€” mirrors the homepage / novarahc.com */
+/* Main navigation — mirrors the homepage / novarahc.com */
 $nav = [
     ['Home', '/', []],
     ['About', '/about/', []],
@@ -80,8 +80,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -276,7 +276,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
                         '/healthcare-services/autism-therapy/' => ['EEG-guided support for children & adults', ''],
                         '/healthcare-services/adhd-treatment/' => ['Focus and impulse control', ''],
-                        '/healthcare-services/anxiety-treatment/' => ['When worry wonâ€™t switch off', ''],
+                        '/healthcare-services/anxiety-treatment/' => ['When worry won’t switch off', ''],
                         '/healthcare-services/ocd-treatment/' => ['Intrusive thoughts and compulsions', ''],
                         '/healthcare-services/traumatic-brain-injury-treatment/' => ['Lingering concussion symptoms', ''],
                         '/healthcare-services/sleep-disorders-treatment/' => ['Insomnia and poor sleep', ''],
@@ -324,7 +324,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                                     <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-300 transition group-hover/item:scale-125 group-hover/item:bg-brand-700" aria-hidden="true"></span>
                                     <?php endif; ?>
                                     <span class="min-w-0">
-                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">â†—</span><?php endif; ?></span>
+                                        <span class="flex items-center gap-1.5 text-[15px] font-bold leading-snug transition group-hover/item:text-brand-700"><?= e($t) ?><?php if ($ext): ?><span class="text-xs font-semibold text-slate-400" aria-hidden="true">↗</span><?php endif; ?></span>
                                         <?php if ($desc): ?><span class="mt-0.5 block text-[13px] font-medium leading-snug text-slate-500"><?= e($desc) ?></span><?php endif; ?>
                                     </span>
                                 </<?= $navLive($h) ? 'a' : 'span' ?>>
@@ -423,7 +423,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                 <span class="hero-in mt-6 block font-display text-5xl font-normal leading-[1] tracking-[-0.03em] text-brand-950 [animation-delay:.1s] sm:text-7xl">Refer a <em class="text-brand-700">patient.</em></span>
             </h1>
             <div class="hero-in [animation-delay:.2s] lg:col-span-5 lg:pb-2">
-                <p class="text-lg leading-relaxed text-slate-600">Physicians, therapists and other providers can refer patients for MeRT or TMS. Share the patientâ€™s details and any supporting documents, and our team will contact the patient to arrange a consultation.</p>
+                <p class="text-lg leading-relaxed text-slate-600">Physicians, therapists and other providers can refer patients for MeRT or TMS. Share the patient’s details and any supporting documents, and our team will contact the patient to arrange a consultation.</p>
                 <ul class="mt-5 flex flex-wrap gap-2 text-sm font-semibold text-brand-800">
                     <li class="rounded-full bg-white px-4 py-2 ring-1 ring-brand-900/10">MeRT &amp; TMS</li>
                     <li class="rounded-full bg-white px-4 py-2 ring-1 ring-brand-900/10">Attach supporting docs</li>
@@ -446,7 +446,7 @@ $aeoSummary = [
         ['Treatments Offered', 'FDA-cleared rTMS (MDD, OCD) & individualized EEG-guided MeRT'],
         ['Follow-Up', 'Our coordinator contacts your patient directly & coordinates care'],
         ['Locations', 'Sugar Land (Houston Metro, TX) & Gambrills (DC Metro, MD)'],
-        ['Provider Support', 'Direct coordinator phone line: (713) 818-4809 (Monâ€“Fri, 9â€“5)'],
+        ['Provider Support', 'Direct coordinator phone line: (713) 818-4809 (Mon–Fri, 9–5)'],
     ],
     'primaryCta' => ['#referral', 'Complete Online Referral Form'],
     'secondaryCta' => ['/research/', 'Review Clinical Trial Library'],
@@ -460,7 +460,7 @@ include __DIR__ . '/partials/aeo-summary.php';
         <!-- GHL form embed (edit fields, notifications and thank-you message in GoHighLevel) -->
         <div id="referral" class="relative overflow-hidden rounded-[2rem] bg-white p-3 ring-1 ring-brand-900/10 shadow-soft sm:p-5">
             <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
-                <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading formâ€¦
+                <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
             </p>
             <iframe
                 src="https://api.leadconnectorhq.com/widget/form/IROiwkIphiSk2xvJ9zgL"
@@ -487,14 +487,14 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-8 grid gap-4 sm:grid-cols-2">
             <div class="rounded-[1.5rem] bg-sand-50 p-6 ring-1 ring-brand-900/5">
                 <p class="font-bold text-brand-950">Prefer to talk first?</p>
-                <p class="mt-2 text-sm leading-relaxed text-slate-600">Call our New Patient Coordinator on <a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold text-brand-700 hover:text-brand-900"><?= e($site['phone']) ?></a>, Monday to Friday, 9amâ€“5pm.</p>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">Call our New Patient Coordinator on <a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold text-brand-700 hover:text-brand-900"><?= e($site['phone']) ?></a>, Monday to Friday, 9am–5pm.</p>
             </div>
             <div class="rounded-[1.5rem] bg-sand-50 p-6 ring-1 ring-brand-900/5">
                 <p class="font-bold text-brand-950">Patient enquiring for themselves?</p>
                 <p class="mt-2 text-sm leading-relaxed text-slate-600">Patients and families can <a href="/contact/" class="font-bold text-brand-700 hover:text-brand-900">contact us</a> directly or take our <a href="/tms-quiz/" class="font-bold text-brand-700 hover:text-brand-900">TMS &amp; MeRT quiz</a>.</p>
             </div>
         </div>
-        <p class="mt-6 text-sm leading-relaxed text-slate-500">This form is not monitored for emergencies. If a patient is in crisis, call or text <a href="tel:988" class="font-semibold text-brand-700">988</a> or call 911. Referral details are shared with Novara Healthcareâ€™s patient team to follow up. See our <a href="/privacy/" class="font-semibold text-brand-700 hover:text-brand-900">privacy policy</a>.</p>
+        <p class="mt-6 text-sm leading-relaxed text-slate-500">This form is not monitored for emergencies. If a patient is in crisis, call or text <a href="tel:988" class="font-semibold text-brand-700">988</a> or call 911. Referral details are shared with Novara Healthcare’s patient team to follow up. See our <a href="/privacy/" class="font-semibold text-brand-700 hover:text-brand-900">privacy policy</a>.</p>
     </div>
 </section>
 

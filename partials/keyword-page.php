@@ -1,6 +1,6 @@
 <?php
 /**
- * Novara Healthcare â€” Shared template for high-intent "Near Me" & Keyword-Focused Pillar Pages.
+ * Novara Healthcare — Shared template for high-intent "Near Me" & Keyword-Focused Pillar Pages.
  * Renders full SEO/AEO/GEO meta, dual TX + MD clinic cards + interactive Google Maps,
  * structured schema, comparison/content sections, FAQs, and #consult conversion form.
  */
@@ -85,8 +85,8 @@ $nav = [
     ['Log In', null, [
         ['SimplePractice Patient Portal', 'https://novarahealthcare.clientsecure.me/'],
         ['MeRT Portal', 'https://mymert.health/'],
-        ['Apply for CareCredit Â· Texas', 'https://www.carecredit.com/go/527JCK/'],
-        ['Apply for CareCredit Â· Maryland', 'https://www.carecredit.com/go/586HNV/'],
+        ['Apply for CareCredit · Texas', 'https://www.carecredit.com/go/527JCK/'],
+        ['Apply for CareCredit · Maryland', 'https://www.carecredit.com/go/586HNV/'],
     ]],
 ];
 
@@ -121,7 +121,7 @@ $schema = [
             'address'   => ['@type' => 'PostalAddress', 'streetAddress' => '5501 Cabrera Dr Suite 503', 'addressLocality' => 'Sugar Land', 'addressRegion' => 'TX', 'postalCode' => '77479', 'addressCountry' => 'US'],
             'department'=> [[
                 '@type'     => 'MedicalClinic',
-                'name'      => 'Novara Healthcare â€” Gambrills / Washington DC Metro',
+                'name'      => 'Novara Healthcare — Gambrills / Washington DC Metro',
                 'telephone' => '+13013810293',
                 'address'   => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Blvd Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
@@ -324,7 +324,7 @@ include __DIR__ . '/aeo-summary.php';
                 [
                     'Houston / Sugar Land, TX (77479)',
                     '5501 Cabrera Dr Suite 503, Sugar Land, TX 77479',
-                    '(281) 249-9445', '+12812499445', 'Monâ€“Fri, 7:00amâ€“6:00pm',
+                    '(281) 249-9445', '+12812499445', 'Mon–Fri, 7:00am–6:00pm',
                     'Aetna, BCBS TX, Cigna, Medicare, TRICARE / TriWest / VACCN',
                     '/locations/houston-sugar-land-tx/',
                     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3470.7558637132643!2d-95.58730682446496!3d29.55260327517493!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8640e5be51dbad1f%3A0x813d7578a8551bac!2s5501%20Cabrera%20Dr%20Suite%20503%2C%20Sugar%20Land%2C%20TX%2077479%2C%20USA!5e0!3m2!1sen!2sus!4v1',
@@ -332,7 +332,7 @@ include __DIR__ . '/aeo-summary.php';
                 [
                     'Washington DC Metro / Gambrills, MD (21054)',
                     '2401 Brandermill Blvd Suite 330, Gambrills, MD 21054',
-                    '(301) 381-0293', '+13013810293', 'Monâ€“Fri, 9:00amâ€“5:00pm',
+                    '(301) 381-0293', '+13013810293', 'Mon–Fri, 9:00am–5:00pm',
                     'Humana, Aetna, Medicare, TRICARE / TriEast / VACCN, Humana Military',
                     '/locations/washington-dc-metro/',
                     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3099.139685784053!2d-76.68409112458758!3d39.03493443857802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7ef9955077e4f%3A0x5cc97512c91327a3!2s2401%20Brandermill%20Blvd%20%23330%2C%20Gambrills%2C%20MD%2021054%2C%20USA!5e0!3m2!1sen!2sus!4v1',
