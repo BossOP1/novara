@@ -22,9 +22,9 @@ $site = [
     'email'     => 'info@novarahealthtx.com',
     'logo'      => 'https://novarahc.com/assets/img/novara-logo.png',
     'favicon'   => 'https://novarahc.com/assets/img/favicon-192.png',
-    'title'     => 'TMS & MeRT Therapy in Houston & Sugar Land, TX | Novara',
-    'desc'      => 'FDA-cleared TMS for depression and EEG-guided MeRT in Sugar Land (Houston), TX and Gambrills, MD. Call (713) 818-4809 to book a consultation.',
-    'keywords'  => 'TMS therapy Sugar Land TX, MeRT therapy Houston TX, TMS therapy Gambrills MD, Magnetic eResonance Therapy, autism MeRT clinic, depression TMS treatment, PTSD MeRT therapy, qEEG brain mapping, Novara Healthcare',
+    'title'     => 'TMS & MeRT Therapy in Houston, TX & Gambrills, MD | Novara',
+    'desc'      => 'FDA-cleared TMS therapy & qEEG-guided MeRT clinic in Sugar Land (Houston), TX & Gambrills, MD. Drug-free mental health & autism care. Book a free consult.',
+    'keywords'  => 'psychiatry Sugar Land TX, medication management Houston TX, depression treatment Gambrills MD, TRICARE PTSD psychiatry, TMS therapy Houston & Gambrills',
 ];
 
 /* Set by build.php when rendering the static site for Netlify. */
@@ -88,6 +88,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -408,7 +409,7 @@ $schema = novara_enrich_schema($schema, $site['keywords']);
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/tricare-insurance/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -451,6 +452,7 @@ $schema = novara_enrich_schema($schema, $site['keywords']);
                         '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
                         '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
                         '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/tricare-insurance/' => ['Check TRICARE & military TMS benefits', 'bolt'],
                         '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
                         '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
@@ -606,15 +608,12 @@ $schema = novara_enrich_schema($schema, $site['keywords']);
     <div class="mx-auto flex min-h-[calc(100svh-6rem)] max-w-7xl flex-col px-4 sm:min-h-[calc(100svh-7rem)] sm:px-6 lg:min-h-[740px]">
         <div class="flex flex-1 items-center py-12 lg:py-16">
             <div class="max-w-2xl">
-                <h1 id="hero-title" class="[text-shadow:0_2px_30px_rgba(6,26,53,.35)]">
-                    <span class="hero-in flex items-center gap-4 text-xs font-bold uppercase tracking-[0.28em] text-teal-300 sm:text-sm">
-                        <span class="h-px w-10 bg-teal-300" aria-hidden="true"></span>
-                        TMS &amp; MeRT Brain Therapy · Sugar Land, TX &amp; Gambrills, MD
-                    </span>
-                    <span class="hero-in mt-7 block font-display text-[2.75rem] font-normal leading-[1.02] tracking-[-0.02em] text-white [animation-delay:.1s] sm:text-6xl lg:text-[5.25rem]">
-                        Every brain has<br class="hidden sm:block"> its own rhythm.<br>
-                        <em class="font-normal text-teal-200">We treat yours.</em>
-                    </span>
+                <p class="hero-in flex items-center gap-4 text-xs font-bold uppercase tracking-[0.28em] text-teal-300 sm:text-sm">
+                    <span class="h-px w-10 bg-teal-300" aria-hidden="true"></span>
+                    Every brain has its own rhythm. We treat yours.
+                </p>
+                <h1 id="hero-title" class="hero-in mt-7 block font-display text-[2.6rem] font-normal leading-[1.02] tracking-[-0.02em] text-white [text-shadow:0_2px_30px_rgba(6,26,53,.35)] [animation-delay:.1s] sm:text-6xl lg:text-[4.8rem]">
+                    Trusted Psychiatric Care<br class="hidden sm:block"> in Houston, TX &amp; <em class="font-normal text-teal-200">Gambrills, MD</em>
                 </h1>
 
                 <p class="hero-in mt-8 max-w-lg text-lg leading-relaxed text-white/90 [animation-delay:.2s] [text-shadow:0_1px_16px_rgba(6,26,53,.45)]">

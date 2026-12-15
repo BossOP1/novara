@@ -44,6 +44,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -91,7 +92,7 @@ $page = [
     'desc'  => 'Studies and articles on MeRT and TMS for depression, PTSD, autism, ADHD, OCD, anxiety, TBI and sleep, with every source linked.',
     'image' => $site['url'] . 'assets/img/apollo/apollo-system.jpg',
 ];
-$seoKeywords = 'MeRT research studies, TMS clinical trials PubMed, EEG guided TMS research, autism TMS studies, PTSD MeRT clinical trials, depression TMS meta-analysis, TBI rTMS studies';
+$seoKeywords = 'psychiatry clinical research, psychiatric medication trials & alternatives, major depression studies, PTSD veteran brain research, TMS therapy meta-analysis';
 
 /* ---------- Research library ----------
    Studies with quoted findings come from the condition pages (verified on PubMed / the source, quoted from abstracts).
@@ -124,7 +125,7 @@ $library = [
     array (0 => '2023',1 => 'The Lancet Psychiatry · 174 studies, 7,905 patients',2 => 'rTMS of the left DLPFC on symptom domains across neuropsychiatric disorders',3 => 'Effect size was … small for anxiety … The cross-diagnostic meta-analysis shows the efficacy of repetitive TMS of the left dorsolateral prefrontal cortex on distinct symptom domains.',4 => 'https://pubmed.ncbi.nlm.nih.gov/36898403/',5 => array (0 => 'anxiety',),),
     array (0 => '2024',1 => 'Heliyon',2 => 'A systematic review of TMS treatment for autism spectrum disorder',3 => 'After TMS intervention, discernible enhancements across a spectrum of scales are evident in stereotyped behavior, repetitive behavior, and verbal social domains.',4 => 'https://www.cell.com/heliyon/fulltext/S2405-8440(24)08282-3',5 => array (0 => 'autism',),),
     array (0 => '2023',1 => 'PubMed',2 => 'rTMS modulates long-range functional connectivity in autism spectrum disorder',3 => 'High-frequency rTMS over the parietal lobe is potentially an effective strategy to improve core symptoms by enhancing long-range connectivity reorganization in ASD.',4 => 'https://pubmed.ncbi.nlm.nih.gov/36841084/',5 => array (0 => 'autism',),),
-    array (0 => '2022',1 => 'Ezedinma et al.',2 => 'Individual alpha frequency guided rTMS in children with ASD: a retrospective chart review',3 => 'Evidence on the efficacy and safety of α-rTMS in improving ASD symptoms, quality of life, and comorbid sleep troubles in children. However, these findings should be interpreted as preliminary.',4 => 'https://pubmed.ncbi.nlm.nih.gov/36367616/',5 => array (0 => 'autism',),),
+    array (0 => '2022',1 => 'Ezedinma et al.',2 => 'Individual alpha frequency guided rTMS in children with ASD: a retrospective chart review',3 => 'Evidence on the efficacy and safety of Î±-rTMS in improving ASD symptoms, quality of life, and comorbid sleep troubles in children. However, these findings should be interpreted as preliminary.',4 => 'https://pubmed.ncbi.nlm.nih.gov/36367616/',5 => array (0 => 'autism',),),
     array (0 => '2022',1 => 'Pilot study',2 => 'Impact of rTMS on the directed connectivity of autism EEG signals',3 => 'rTMS provides changes in connectivity and behavior, suggesting its potential use as a viable treatment option for ASD individuals.',4 => 'https://pubmed.ncbi.nlm.nih.gov/36282407/',5 => array (0 => 'autism',),),
     array (0 => '2020',1 => 'PMC',2 => 'TMS in autism spectrum disorders: neuropathological underpinnings and clinical correlations',3 => 'Recent reviews of the literature suggest that TMS is safe and effective when used in ASD.',4 => 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7477302/',5 => array (0 => 'autism',),),
     array (0 => '2015',1 => 'PubMed',2 => 'Autism spectrum disorders: linking neuropathological findings to treatment with TMS',3 => 'Several rTMS trials in ASD have shown marked improvements in motor symptomatology, attention and perceptual binding.',4 => 'https://pubmed.ncbi.nlm.nih.gov/25626149/',5 => array (0 => 'autism',),),
@@ -213,6 +214,12 @@ $reading = [
     ['Your results are your own', 'Studies report group averages. Your clinician will explain what the evidence means for you, based on your brain map and history.'],
 ];
 
+$researchFaqs = [
+    ['Which conditions have FDA-cleared TMS clinical trials?', 'Standard repetitive Transcranial Magnetic Stimulation (rTMS) holds FDA clearance for adult Major Depressive Disorder (MDD, since 2008) and as an adjunct for Obsessive-Compulsive Disorder (OCD), supported by decades of randomized controlled trials.'],
+    ['How is MeRT research different from fixed-frequency TMS studies?', 'MeRT personalizes stimulation frequency and cortical targeting from each patient’s quantitative EEG (qEEG) brain map and EKG. Published peer-reviewed studies explore EEG-guided rTMS in PTSD, autism spectrum disorder, traumatic brain injury, anxiety, ADHD, insomnia, and cognitive decline on an off-label clinical basis.'],
+    ['Can clinicians or families review original study sources?', 'Yes. Every citation in Novara Healthcare’s Research Library links directly to the published peer-reviewed journal or PubMed abstract and clearly distinguishes FDA-cleared indications from off-label investigational protocols.'],
+];
+
 /* ---------- Structured data ---------- */
 $schema = [
     '@context' => 'https://schema.org',
@@ -240,6 +247,10 @@ $schema = [
             'logo'      => $site['logo'],
             'telephone' => $site['phone_raw'],
             'address'   => ['@type' => 'PostalAddress', 'streetAddress' => '5501 Cabrera Dr Suite 503', 'addressLocality' => 'Sugar Land', 'addressRegion' => 'TX', 'postalCode' => '77479', 'addressCountry' => 'US'],
+        ],
+        [
+            '@type'      => 'FAQPage',
+            'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $researchFaqs),
         ],
         [
             '@type' => 'BreadcrumbList',
@@ -364,7 +375,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/tricare-insurance/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="is-solid fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -407,6 +418,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
                         '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
                         '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/tricare-insurance/' => ['TRICARE & military benefits verification', 'card'],
                         '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
                         '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
@@ -684,6 +696,8 @@ include __DIR__ . '/partials/aeo-summary.php';
         </ul>
     </div>
 </section>
+
+<?php novara_render_faq_section($researchFaqs, 'Understanding clinical evidence.', 'Research FAQ', 'bg-sand-50'); ?>
 
 <?php
 $consultCfg = [

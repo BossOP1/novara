@@ -7,9 +7,10 @@
 $mert = ['@type' => 'MedicalTherapy', 'name' => 'Magnetic eResonance Therapy (MeRT)', 'url' => 'https://novarahc.com/healthcare-services/magnetic-eresonance-therapy/'];
 $c = [
     'path'  => 'healthcare-services/adhd-treatment/',
-    'title' => 'ADHD Treatment with MeRT | Sugar Land, TX & Gambrills, MD',
-    'desc'  => 'Drug-free, EEG-guided MeRT for ADHD in children and adults in Sugar Land (Houston), TX & Gambrills, MD. Support for focus and impulse control. Free consult.',
-    'keywords' => 'ADHD treatment Sugar Land TX, MeRT for ADHD Gambrills MD, non-medication ADHD therapy Houston, EEG-guided brain stimulation ADHD, child adult ADHD care, Novara Healthcare',
+    'title' => 'ADHD Treatment & qEEG Care | Houston TX & Gambrills MD',
+    'desc'  => 'Non-stimulant qEEG brain mapping & MeRT for ADHD in children (3+) and adults at Sugar Land (Houston), TX & Gambrills, MD. Free consult.',
+    'keywords' => 'ADHD psychiatry Sugar Land TX, ADHD medication management Houston, ADHD & depression evaluation Gambrills MD, TRICARE ADHD care TX & MD, TMS brain mapping for ADHD',
+    'local_strip' => ['ADHD Care', '/locations/houston-sugar-land-tx/adhd-mert-treatment/', '/locations/washington-dc-metro/adhd-mert-treatment/', '/adhd-treatment-near-me/', 'qEEG Brain Mapping Near Me', '/qeeg-brain-mapping-near-me/'],
     'aeo' => [
         'bg'       => 'bg-sand-50',
         'label'    => 'Quick Answer · ADHD & MeRT',

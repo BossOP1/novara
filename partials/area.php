@@ -52,6 +52,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -102,7 +103,8 @@ $page = [
     'desc'  => novara_fit_desc('TMS and MeRT therapy near ' . $cityZip . '. Our ' . $hub['short'] . ' clinic is ' . $area['distance'] . ' (' . $area['drive_time'] . ') away. Book a consultation.'),
     'image' => rtrim($site['url'], '/') . $hub['img'],
 ];
-$seoKeywords = 'TMS therapy near ' . $area['city'] . ' ' . $area['zip'] . ', MeRT treatment near ' . $area['city'] . ' ' . $area['state'] . ', depression therapy ' . $area['zip'] . ', autism brain stimulation ' . $area['city'] . ', ' . $hub['city'] . ' TMS clinic directions';
+$kwPlace = $area['city'] . ' ' . $area['state'] . ' ' . $area['zip'];
+$seoKeywords = 'psychiatry near ' . $kwPlace . ', medication management ' . $area['city'] . ' ' . $area['state'] . ', depression treatment near ' . $area['zip'] . ', TRICARE PTSD psychiatry ' . $hub['city'] . ', TMS therapy near ' . $kwPlace;
 
 $localFaqs = [
     [

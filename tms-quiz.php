@@ -44,6 +44,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -92,6 +93,12 @@ $page = [
     'image' => $site['url'] . 'assets/img/about/team-community.jpg',
 ];
 
+$quizFaqs = [
+    ['Who should take the TMS & MeRT pre-screening quiz?', 'Adults experiencing depression, OCD, anxiety, PTSD, insomnia, or post-concussion symptoms—and parents exploring non-invasive qEEG-guided MeRT for autism or ADHD—can complete the 2-minute quiz to see which pathway may fit best.'],
+    ['Does submitting the quiz confirm medical eligibility?', 'No. The 8-question quiz provides preliminary orientation only. Board-certified Medical Director Gabriel N. Agbanyim, MD and our clinical team confirm safety screening (such as checking for metal implants in the head or seizure risk) during evaluation.'],
+    ['What happens after I submit the screening quiz?', 'Our New Patient Coordinator follows up during weekday clinic hours to discuss your goals, verify Texas or Maryland insurance coverage for TMS if applicable, and answer cost questions with zero obligation.'],
+];
+
 /* ---------- Structured data ---------- */
 $schema = [
     '@context' => 'https://schema.org',
@@ -107,6 +114,10 @@ $schema = [
             'dateModified'=> '2026-12-05',
         ],
         [
+            '@type'      => 'FAQPage',
+            'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $quizFaqs),
+        ],
+        [
             '@type' => 'BreadcrumbList',
             'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $site['url']],
@@ -115,7 +126,7 @@ $schema = [
         ],
     ],
 ];
-$seoKeywords = 'TMS candidacy quiz, am I a candidate for TMS or MeRT, brain stimulation screening quiz, autism depression PTSD TMS quiz, Sugar Land TX Gambrills MD';
+$seoKeywords = 'psychiatry screening quiz, medication management vs non-drug evaluation, depression assessment TX & MD, TRICARE PTSD care screening, TMS candidacy quiz';
 $schema = novara_enrich_schema($schema, $seoKeywords);
 ?>
 <!DOCTYPE html>
@@ -228,7 +239,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/tricare-insurance/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="is-solid fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -271,6 +282,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
                         '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
                         '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/tricare-insurance/' => ['TRICARE & military benefits verification', 'card'],
                         '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
                         '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
@@ -480,6 +492,8 @@ include __DIR__ . '/partials/aeo-summary.php';
         <p class="mt-6 text-sm leading-relaxed text-slate-500"><strong class="text-slate-700">Disclaimer:</strong> This questionnaire is for preliminary screening only. It does not provide a diagnosis or confirm eligibility for TMS or MeRT therapy. A qualified healthcare professional will determine treatment suitability following an individual clinical evaluation. Your answers and contact details are shared with Novara Healthcare’s patient team so we can follow up with you. See our <a href="/disclaimer/" class="font-semibold text-brand-700 hover:text-brand-900">medical disclaimer</a>.</p>
     </div>
 </section>
+
+<?php novara_render_faq_section($quizFaqs, 'Quiz & screening answers.', 'Candidacy Quiz FAQ', 'bg-sand-50'); ?>
 
 </main>
 

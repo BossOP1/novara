@@ -6,7 +6,7 @@
  *      router.php serves /blog/<slug>/ from that file on the live server (build.php only matters for Netlify).
  * 'draft' => true keeps a post out of search engines and the public blog index.
  */
-return [
+$latest = [
     // BLOG-SCHEDULER:CARDS
 /* data-post-slug="tms-therapy-sugar-land-houston-what-a-course-involves" */
     'tms-therapy-sugar-land-houston-what-a-course-involves' => [
@@ -16,10 +16,10 @@ return [
         'category'  => 'TMS & Brain Stimulation',
         'read_time' => '7 min read',
         'draft'     => false,
-        'keywords'  => 'TMS therapy Sugar Land TX, Novara Healthcare, TMS therapy Sugar Land TX, TMS therapy Gambrills MD',
+        'keywords'  => 'psychiatry Sugar Land TX, medication management Houston TX, depression care Sugar Land, TRICARE PTSD Gambrills MD, TMS therapy Sugar Land TX',
         'excerpt'   => 'What a TMS course involves at Novara Healthcare in Sugar Land, who it is for, and the steps from the first call to your first session.',
-        'img'       => '/assets/img/about/sugarland-consult-800.jpg',
-        'alt'       => 'Clinician talking with a patient at the Novara Healthcare clinic in Sugar Land, Texas',
+        'img'       => '/assets/img/apollo/apollo-clinician-session-800.jpg',
+        'alt'       => 'Clinician guiding a TMS therapy session at the Novara Healthcare clinic in Sugar Land, Texas',
         'toc'       => [
             ['what-tms-is-and-what-the-fda-has-cleared-it-for', 'What TMS is, and what the FDA has cleared it for'],
             ['who-usually-considers-it', 'Who usually considers it'],
@@ -30,6 +30,9 @@ return [
             ['questions-worth-asking-on-the-first-call', 'Questions worth asking on the first call'],
             ['living-with-the-schedule', 'Living with the schedule'],
             ['what-it-costs-and-how-insurance-fits-in', 'What it costs and how insurance fits in'],
+            ['psychiatric-oversight-and-medication-management', 'Psychiatric oversight and medication management'],
+            ['tms-vs-mert-during-sugar-land-evaluation', 'Standard TMS vs. qEEG-guided MeRT in Sugar Land'],
+            ['how-tricare-and-va-ccn-are-handled', 'TRICARE benefits verification vs. VA Community Care'],
             ['faqs', 'Frequently Asked Questions'],
         ],
         'faqs'      => [
@@ -37,6 +40,8 @@ return [
             ['How long is a full course of TMS?', 'Sessions are typically five days a week for several weeks, each lasting about 20 to 40 minutes. Your clinician sets the exact plan after your consultation.'],
             ['Can I keep taking my medication during TMS?', 'Many people continue their medicine during a course. Your prescriber should guide any change, so do not stop or adjust a medication on your own.'],
             ['Do I need a referral to start?', 'Check with the clinic and your insurance plan. Requirements differ by plan, and the patient coordinator can tell you what yours asks for.'],
+            ['Does Novara Sugar Land verify TRICARE benefits for depression TMS?', 'Yes. Under Medical Director Gabriel N. Agbanyim, MD, our Sugar Land team verifies TRICARE West (TriWest) benefits for eligible adult depression TMS and keeps VA Community Care (VA CCN) guidance separate.'],
+            ['What if I travel from Katy, Pearland, or out of town for treatment?', 'Our Sugar Land suite at 5501 Cabrera Dr opens at 7:00 AM weekdays for commuters and also provides a dedicated local Hotels & Lodging guide for out-of-town patients.'],
         ],
         'body'      => <<<'HTML'
 <p>If you live around Houston and your depression has not lifted with medication, you have probably heard of TMS. The harder part is knowing what it asks of you: how many visits, how long each one takes, and what happens before the first session. This guide walks through it for the Novara Healthcare clinic in Sugar Land.</p>
@@ -85,6 +90,16 @@ return [
 <p>If you hit a snag, such as a missed day, a headache or a scheduling conflict, tell the team early. They would rather adjust the plan than have you quietly drop out.</p>
 <h2 id="what-it-costs-and-how-insurance-fits-in">What it costs and how insurance fits in</h2>
 <p>Coverage depends on your plan, so the clinic reviews your benefits and tells you what to expect before you start. The site lists plans the Texas clinic works with, including Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE, and also accepts HSA funds and CareCredit financing. Whether your own plan pays is something only your plan can confirm.</p>
+<p>During your initial <a href="/tms-covered-by-insurance/">insurance and cost review</a>, our Sugar Land patient coordinator checks your policy’s deductible status, specialist copay or coinsurance rules, and prior-authorization documentation (such as dates and doses of previous antidepressant medications and counseling). Because medical necessity rules vary across employers and health plans, getting benefits verified in writing before sitting down for session one helps prevent unexpected bills.</p>
+<h2 id="psychiatric-oversight-and-medication-management">Psychiatric oversight and medication management</h2>
+<p>Unlike impersonal high-volume clinics where patients rarely see a specialist physician, care in Sugar Land is overseen by board-certified psychiatrist and Medical Director <strong>Gabriel N. Agbanyim, MD</strong>. Your intake evaluation looks closely at your broader <a href="/healthcare-services/depression-therapy/">depression treatment history</a>—including whether current prescriptions are causing daytime brain fog, emotional blunting, weight shifts, or disrupted sleep.</p>
+<p>If you currently take an antidepressant managed by a primary care clinician or external psychiatrist, you do not have to discontinue it prematurely to start TMS. In fact, clinical guidance from the <a href="https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies" target="_blank" rel="noopener">National Institute of Mental Health (NIMH)</a> highlights that neuromodulation frequently pairs alongside stable pharmacotherapy and evidence-based psychotherapy. Any gradual prescription adjustments remain coordinated carefully with your prescribing doctor so you never experience avoidable withdrawal symptoms mid-course.</p>
+<h2 id="tms-vs-mert-during-sugar-land-evaluation">Standard TMS vs. qEEG-guided MeRT in Sugar Land</h2>
+<p>During your consultation, clinicians also clarify whether standard FDA-cleared repetitive TMS (`rTMS`) or individualized <a href="/healthcare-services/magnetic-eresonance-therapy/">Magnetic eResonance Therapy (MeRT)</a> aligns best with your goals. Standard `rTMS` applies established depression protocols eligible for commercial insurance and Medicare verification. MeRT builds on a 10-minute quantitative EEG (`qEEG`) and EKG recording to personalize stimulation frequency and target placement—an off-label, self-pay pathway often discussed with families or veterans navigating <a href="/healthcare-services/ptsd-treatment-with-mert/">PTSD</a>, autism spectrum disorder, anxiety, sleep issues, or concussion recovery.</p>
+<p>Reviewing both pathways side by side lets Greater Houston patients make an informed decision with full transparency around clinical evidence, FDA-clearance distinctions, and exact weekly budgeting—including <a href="/mert-therapy-cost/">transparent self-pay financing options</a> where applicable.</p>
+<h2 id="how-tricare-and-va-ccn-are-handled">TRICARE benefits verification vs. VA Community Care</h2>
+<p>Military service members, spouses, retirees, and veterans across Fort Bend County and Greater Houston should know that TRICARE and VA Community Care Network (VA CCN) follow separate authorization tracks. Our Sugar Land clinic offers complimentary <a href="/tricare-insurance/">TRICARE benefits verification</a> under TRICARE West (TriWest) rules for qualifying adults diagnosed with Major Depressive Disorder, whereas VA CCN requires an existing approved consult issued directly through a VA medical center prior to external scheduling. Calling ahead helps ensure your referral paperwork routes accurately the first time.</p>
+<p>Out-of-area patients commuting across Texas can also explore nearby hotels, dining, and family resources in our <a href="/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/">Sugar Land lodging and travel guide</a>.</p>
 <h2 id="if-you-are-in-crisis">If you are in crisis</h2>
 <div class="my-6 rounded-[1.5rem] bg-sand-50 p-6 ring-1 ring-brand-900/10">
     <p class="text-sm leading-relaxed text-slate-700">If you are thinking about harming yourself, or you are in crisis, call or text <strong>988</strong> (the Suicide &amp; Crisis Lifeline) at any time. Veterans and service members can call 988 and press 1. In an emergency, call 911.</p>
@@ -109,7 +124,7 @@ HTML,
         'read_time' => '11 min read',
         'draft'     => false,
         'reviewed'  => true,
-        'keywords'  => 'what does TMS therapy help with, TMS therapy benefits, FDA-cleared TMS depression OCD, TMS for anxiety PTSD, TMS therapy Sugar Land TX, Gambrills MD TMS',
+        'keywords'  => 'psychiatry depression treatment, medication management alternatives, major depressive disorder care, TRICARE PTSD mental health, what does TMS therapy help with',
         'meta_desc' => 'FDA-cleared TMS for major depression and OCD: what TMS therapy helps with, who may benefit, what sessions involve and what to ask first.',
         'excerpt'   => 'TMS therapy uses targeted magnetic pulses to stimulate mood-regulating brain circuits—FDA-cleared for major depressive disorder, OCD, and smoking cessation, without anesthesia or systemic medication.',
         'img'       => '/assets/img/apollo/apollo-system-800.jpg',
@@ -334,7 +349,7 @@ HTML,
         'read_time' => '10 min read',
         'draft'     => false,
         'reviewed'  => true,
-        'keywords'  => 'can you get disability for depression, SSDI depression eligibility, SSI for depression, SSA Listing 12.04 depression, treatment-resistant depression disability, MeRT depression treatment Sugar Land TX',
+        'keywords'  => 'depression disability SSDI SSI, psychiatry documentation depression, medication management depression, PTSD TRICARE mental health, TMS treatment-resistant depression',
         'meta_desc' => 'Can severe depression qualify for SSDI or SSI? How the SSA evaluates it, what evidence helps and how to apply.',
         'excerpt'   => 'Severe depression can qualify for Social Security disability (SSDI or SSI) under SSA Listing 12.04 when symptoms prevent substantial gainful activity and are supported by medical documentation.',
         'img'       => '/assets/img/depression/dep-hope-sunlight.jpg',
@@ -541,3 +556,4 @@ HTML,
 HTML,
     ],
 ];
+return array_merge($latest, require __DIR__ . '/blog-posts-archive.php');

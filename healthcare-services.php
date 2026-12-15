@@ -17,9 +17,9 @@ $site = [
 ];
 $page = [
     'url'      => $site['url'] . 'healthcare-services/',
-    'title'    => 'Healthcare Services: TMS & MeRT | Sugar Land, TX & Gambrills, MD',
-    'desc'     => 'TMS and EEG-guided MeRT for depression, autism, PTSD, anxiety and more at Novara Healthcare in Sugar Land (Houston), TX & Gambrills, MD. Free consultation.',
-    'keywords' => 'TMS therapy services, MeRT therapy services, brain stimulation clinic Sugar Land TX, EEG-guided MeRT Gambrills MD, depression autism PTSD anxiety ADHD treatment, Novara Healthcare',
+    'title'    => 'Mental Health, TMS & MeRT Services | TX & MD | Novara',
+    'desc'     => 'Psychiatrist-led TMS, MeRT & qEEG brain mapping for depression, autism, PTSD, anxiety, OCD, ADHD & dementia in Houston/Sugar Land, TX & Gambrills, MD.',
+    'keywords' => 'psychiatry services Sugar Land TX, medication management Gambrills MD, depression treatment Houston TX, TRICARE PTSD care TX & MD, TMS therapy clinic',
     'image'    => $site['url'] . 'assets/img/apollo/apollo-psychotherapy.jpg',
 ];
 
@@ -52,6 +52,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -104,6 +105,7 @@ $help = [
     ['ADHD', '/healthcare-services/adhd-treatment/'],
     ['OCD', '/healthcare-services/ocd-treatment/'],
     ['Memory & cognitive decline', '/healthcare-services/memory-cognitive-decline-treatment/'],
+    ['Parkinson’s disease support', '/healthcare-services/parkinsons-treatment/'],
     ['Sleep disorders', '/healthcare-services/sleep-disorders-treatment/'],
 ];
 
@@ -115,14 +117,14 @@ $treatments = [
 $clinics = [
     ['Depression Clinic', 'Overcome the weight of depression', 'Relieving depression improves mood, health, relationships and productivity. TMS and MeRT offer drug-free options when medication hasn’t been enough.', '/assets/img/depression/dep-hope-sunlight.jpg', 'A woman raising her arms in the sunlight', '/healthcare-services/depression-therapy/'],
     ['ASD Clinic', 'A safe, sensory-friendly space', 'Designed to minimize distractions and promote comfort, our autism clinic uses MeRT to help improve communication, focus and behavior.', '/assets/img/autism/aut-bubbles.jpg', 'A girl blowing a giant soap bubble', '/healthcare-services/autism-therapy/'],
-    ['PTSD Treatment', 'Trusted by veterans & families', 'EEG-guided MeRT helps restore healthier brainwave patterns. TRICARE and VA Community Care accepted.', '/assets/img/ptsd/ptsd-lake-calm.jpg', 'A man looking out over a calm mountain lake', '/healthcare-services/ptsd-treatment-with-mert/'],
+    ['PTSD Treatment', 'Trusted by veterans & families', 'qEEG-guided MeRT and FDA-cleared depression TMS options, with dedicated TRICARE benefits verification and separate VA Community Care guidance.', '/assets/img/ptsd/ptsd-lake-calm.jpg', 'A man looking out over a calm mountain lake', '/healthcare-services/ptsd-treatment-with-mert/'],
 ];
 
 $faqs = [
     ['Which treatment is right for me, TMS or MeRT?', 'TMS is a proven, standardized protocol that is FDA-cleared for depression. MeRT is an evolution of TMS that personalizes treatment to your qEEG brain map and is used for autism, PTSD, anxiety and more. We’ll help you choose at your free consultation.'],
     ['Do you treat children?', 'Yes. Our ASD clinic is designed for children and families, and MeRT may be considered for children, teens and adults. TMS for depression is for adults.'],
     ['Is treatment FDA-cleared?', 'TMS (rTMS) is FDA-cleared for major depressive disorder and OCD. MeRT for autism, PTSD, TBI and other conditions is an off-label use and not FDA-cleared. Results vary.'],
-    ['Is it covered by insurance?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
+    ['Is it covered by insurance?', 'Our team verifies your plan benefits and network status before care begins. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare, and TRICARE (West / TriWest benefits verification). Maryland (Gambrills): Humana, Aetna, Medicare, and TRICARE (East / Humana Military). VA Community Care Network (VA CCN) is handled as a separate VA-referred pathway. Coverage depends on your plan, your condition, and whether care involves FDA-cleared TMS or off-label MeRT. Visit our TRICARE & Insurance Benefits page (/tricare-insurance/) to Check Your Benefits. We also accept HSA, CareCredit, and credit and debit cards.'],
     ['How do I get started?', 'Book a free consultation with our New Patient Coordinator. Next comes a painless qEEG brain scan and EKG, then a consultation with our clinician to review results. You decide whether to move forward.'],
 ];
 
@@ -303,7 +305,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/tricare-insurance/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -346,6 +348,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
                         '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
                         '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/tricare-insurance/' => ['TRICARE & military benefits verification', 'card'],
                         '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
                         '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
@@ -723,6 +726,8 @@ include __DIR__ . '/partials/aeo-summary.php';
         </div>
     </div>
 </section>
+
+<?php novara_local_care_strip('TMS & MeRT Care', '/locations/houston-sugar-land-tx/', '/locations/washington-dc-metro/', '/mental-health-clinic-near-me/', 'Compare MeRT Cost & Insurance', '/mert-therapy-cost/'); ?>
 
 <!-- ===================== Final CTA + form ===================== -->
 <section id="consult" class="scroll-mt-24 bg-white px-3 pb-3 sm:px-5 sm:pb-5" aria-labelledby="cta-title">

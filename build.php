@@ -20,6 +20,11 @@ $root = __DIR__;
 // Child mode: render one page in a fresh PHP process so pages can't clash
 // (each page declares its own helpers and variables).
 if (($argv[1] ?? '') === '--render') {
+    if (str_starts_with($argv[2], '@blog:')) {
+        $slug = substr($argv[2], 6);
+        include $root . '/partials/blog.php';
+        exit(0);
+    }
     chdir(dirname($root . '/' . $argv[2]));
     include $root . '/' . $argv[2];
     exit(0);
@@ -77,6 +82,7 @@ $pages = [
     'autism-therapy.php'          => 'healthcare-services/autism-therapy/index.html',
     'aba-mert.php'                => 'aba-and-mert-for-autism/index.html',
     'mert-plus.php'               => 'healthcare-services/mert-plus-therapies/index.html',
+    'parkinsons-treatment.php'    => 'healthcare-services/parkinsons-treatment/index.html',
     'areas/missouri-city-tx-77459.php' => 'areas-served/missouri-city-tx-77459/index.html',
     'areas/missouri-city-tx-77489.php' => 'areas-served/missouri-city-tx-77489/index.html',
     'areas/stafford-tx-77477.php'      => 'areas-served/stafford-tx-77477/index.html',
@@ -120,6 +126,11 @@ $pages = [
     'kw-qeeg-near-me.php'         => 'qeeg-brain-mapping-near-me/index.html',
     'kw-tms-insurance.php'        => 'tms-covered-by-insurance/index.html',
     'kw-tms-houston.php'          => 'tms-clinic-houston-texas/index.html',
+    'kw-mert-cost.php'            => 'mert-therapy-cost/index.html',
+    'kw-tms-gambrills.php'        => 'tms-clinic-gambrills-maryland/index.html',
+    'kw-mental-health-near-me.php'=> 'mental-health-clinic-near-me/index.html',
+    'kw-dementia-near-me.php'     => 'dementia-cognitive-treatment-near-me/index.html',
+    'tricare-insurance.php'       => 'tricare-insurance/index.html',
     'condloc/sugar-land-depression.php' => 'locations/houston-sugar-land-tx/tms-depression-treatment/index.html',
     'condloc/sugar-land-autism.php'     => 'locations/houston-sugar-land-tx/autism-mert-therapy/index.html',
     'condloc/sugar-land-ptsd.php'       => 'locations/houston-sugar-land-tx/ptsd-treatment/index.html',
@@ -128,6 +139,8 @@ $pages = [
     'condloc/sugar-land-adhd.php'       => 'locations/houston-sugar-land-tx/adhd-mert-treatment/index.html',
     'condloc/sugar-land-tbi.php'        => 'locations/houston-sugar-land-tx/tbi-concussion-treatment/index.html',
     'condloc/sugar-land-sleep.php'      => 'locations/houston-sugar-land-tx/sleep-insomnia-treatment/index.html',
+    'condloc/sugar-land-memory.php'     => 'locations/houston-sugar-land-tx/memory-dementia-care/index.html',
+    'condloc/sugar-land-parkinsons.php' => 'locations/houston-sugar-land-tx/parkinsons-treatment/index.html',
     'condloc/gambrills-depression.php'  => 'locations/washington-dc-metro/tms-depression-treatment/index.html',
     'condloc/gambrills-autism.php'      => 'locations/washington-dc-metro/autism-mert-therapy/index.html',
     'condloc/gambrills-ptsd.php'        => 'locations/washington-dc-metro/ptsd-treatment/index.html',
@@ -136,10 +149,20 @@ $pages = [
     'condloc/gambrills-adhd.php'        => 'locations/washington-dc-metro/adhd-mert-treatment/index.html',
     'condloc/gambrills-tbi.php'         => 'locations/washington-dc-metro/tbi-concussion-treatment/index.html',
     'condloc/gambrills-sleep.php'       => 'locations/washington-dc-metro/sleep-insomnia-treatment/index.html',
+    'condloc/gambrills-memory.php'      => 'locations/washington-dc-metro/memory-dementia-care/index.html',
+    'condloc/gambrills-parkinsons.php'  => 'locations/washington-dc-metro/parkinsons-treatment/index.html',
     'lp/tms/index.php'            => 'lp/tms/index.html',
     'lp/tms/thank-you.php'        => 'lp/tms/thank-you/index.html',
     'lp/tms-sugar-land/index.php' => 'lp/tms-sugar-land/index.html',
 ];
+$_allPosts = require $root . '/partials/blog-posts.php';
+foreach ($_allPosts as $_bSlug => $_bPost) {
+    if (!empty($_bPost['draft'])) continue;
+    $_bDest = 'blog/' . $_bSlug . '/index.html';
+    if (!in_array($_bDest, $pages, true)) {
+        $pages['@blog:' . $_bSlug] = $_bDest;
+    }
+}
 
 foreach ($pages as $src => $dest) {
     $cmd  = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' --render ' . escapeshellarg($src);
@@ -298,8 +321,12 @@ $llmsTxt = <<<'LLMS'
 - [Traumatic Brain Injury & Concussion](https://novarahc.com/healthcare-services/traumatic-brain-injury-treatment/)
 - [Sleep Disorders & Insomnia](https://novarahc.com/healthcare-services/sleep-disorders-treatment/)
 - [Memory & Cognitive Decline](https://novarahc.com/healthcare-services/memory-cognitive-decline-treatment/)
+- [Parkinson’s Disease Adjunctive Care](https://novarahc.com/healthcare-services/parkinsons-treatment/)
 
 ## Key Patient Resources
+- [MeRT Therapy Cost & Financing](https://novarahc.com/mert-therapy-cost/)
+- [Is TMS Covered by Insurance?](https://novarahc.com/tms-covered-by-insurance/)
+- [TRICARE Insurance & PTSD Care](https://novarahc.com/tricare-insurance/)
 - [Research Library](https://novarahc.com/research/): Peer-reviewed clinical studies with direct PubMed & journal citations
 - [FAQ](https://novarahc.com/faq/): Sessions, safety, side effects, sleep tips, insurance, CareCredit & HSA
 - [Patient Reviews & Stories](https://novarahc.com/reviews/)
@@ -328,6 +355,11 @@ $llmsTxt .= "\n\n## Condition x Clinic Location Pages\n";
 foreach ($condLocPages as $clInfo) {
     $hName = $areaHubs[$clInfo['hub']]['short'];
     $llmsTxt .= "- [{$clInfo['cond']['short']} in {$hName}](https://novarahc.com/{$clInfo['path']})\n";
+}
+$llmsTxt .= "\n\n## Full Clinical Blog Library\n";
+foreach ($_allPosts as $_bSlug => $_bPost) {
+    if (!empty($_bPost['draft'])) continue;
+    $llmsTxt .= "- [{$_bPost['title']} ({$_bPost['date']})](https://novarahc.com/blog/{$_bSlug}/)\n";
 }
 file_put_contents($dist . '/llms.txt', $llmsTxt);
 echo "✓ llms.txt\n";

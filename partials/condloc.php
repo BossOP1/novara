@@ -52,6 +52,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -90,13 +91,24 @@ $mapEmbed = $cl['hub'] === 'tx'
     : 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3099.139685784053!2d-76.68409112458758!3d39.03493443857802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7ef9955077e4f%3A0x5cc97512c91327a3!2s2401%20Brandermill%20Blvd%20%23330%2C%20Gambrills%2C%20MD%2021054%2C%20USA!5e0!3m2!1sen!2sus!4v1';
 $mapLink = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($hub['full_addr']);
 
+$metroLabel = $cl['hub'] === 'tx' ? 'Houston TX' : 'Gambrills MD';
+$seoKeywords = implode(', ', [
+    $c['short'] . ' psychiatry ' . $metroLabel,
+    'medication management ' . $hub['city'] . ' ' . $hub['state'],
+    ($c['short'] === 'Depression' ? 'major depressive disorder care ' : 'depression care ') . $metroLabel,
+    'TRICARE PTSD psychiatry ' . $hub['city'],
+    'TMS therapy ' . $metroLabel . ' ' . $hub['zip'],
+]);
+
 $page = [
     'url'   => $site['url'] . $cl['path'],
-    'title' => novara_fit_title($c['short'] . ' Treatment in ' . $hub['city'] . ', ' . $hub['state'] . ' | Novara Healthcare'),
-    'desc'  => novara_fit_desc($c['short'] . ' care in ' . $hub['short'] . ': ' . $c['therapy'] . ' at Novara Healthcare. Call to book a consultation.'),
+    'title' => novara_fit_title($c['short'] . ' Treatment in ' . ($cl['hub'] === 'tx' ? 'Houston & Sugar Land TX' : 'Gambrills MD & DC') . ' | Novara'),
+    'desc'  => novara_fit_desc($c['short'] . ' care in ' . ($cl['hub'] === 'tx' ? 'Sugar Land & Houston, TX' : 'Gambrills, MD & DC') . ': ' . $c['therapy'] . ' at Novara Healthcare. Verify coverage & book free.'),
     'image' => rtrim($site['url'], '/') . $c['img'],
 ];
-$seoKeywords = $c['short'] . ' treatment ' . $hub['city'] . ' ' . $hub['state'] . ', ' . $c['therapy'] . ' ' . $hub['zip'] . ', non-drug ' . strtolower($c['short']) . ' clinic ' . $hub['state_full'] . ', Novara Healthcare ' . $hub['city'];
+
+$extraFaqQ = str_replace('%C%', $hub['city'], $c['extra_faq'][0] ?? '');
+$extraFaqA = str_replace('%C%', $hub['city'], $c['extra_faq'][1] ?? '');
 
 $faqs = [
     [
@@ -115,6 +127,10 @@ $faqs = [
         'How long do sessions last and can I drive home afterward?',
         'Visits take roughly 20–45 minutes while you remain fully awake without anesthesia or sedation, so you can immediately drive home across ' . ($cl['hub'] === 'tx' ? 'Greater Houston and Fort Bend County' : 'Anne Arundel County and the Washington DC metro') . '.',
     ],
+    [
+        $extraFaqQ ?: 'Who supervises ' . strtolower($c['short']) . ' protocols in ' . $hub['city'] . '?',
+        $extraFaqA ?: 'All clinical evaluations, qEEG interpretations, and TMS/MeRT protocols are overseen by board-certified psychiatrist and Medical Director Gabriel N. Agbanyim, MD.',
+    ],
 ];
 
 $schema = [
@@ -130,6 +146,7 @@ $schema = [
             'about'       => [
                 ['@type' => 'MedicalCondition', 'name' => $c['name']],
                 ['@type' => 'MedicalTherapy', 'name' => $c['therapy']],
+                ['@type' => 'Service', 'name' => $c['short'] . ' Care in ' . $hub['city'], 'provider' => ['@id' => $site['url'] . '#clinic-' . $cl['hub']], 'areaServed' => $cl['hub'] === 'tx' ? 'Houston & Sugar Land, TX' : 'Gambrills & Washington DC Metro, MD'],
             ],
             'primaryImageOfPage' => $page['image'],
         ],
@@ -361,7 +378,7 @@ include __DIR__ . '/aeo-summary.php';
     <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
         <div class="lg:col-span-6">
             <?php section_label('Who we help', $c['name']); ?>
-            <h2 id="sym-title" class="mt-6 text-balance font-display text-4xl font-normal leading-[1.06] text-brand-950">How <?= e($hub['city']) ?> clinicians support <em class="text-teal-600"><?= e(strtolower($c['short'])) ?> recovery.</em></h2>
+            <h2 id="sym-title" class="mt-6 text-balance font-display text-4xl font-normal leading-[1.06] text-brand-950"><?= e($c['h2_angle'] ?? ($c['short'] . ' Specialists')) ?> in <em class="text-teal-600"><?= e($hub['city']) ?>, <?= e($hub['state']) ?></em></h2>
             <p class="mt-4 leading-relaxed text-slate-600"><?= e($c['summary']) ?></p>
             <div class="mt-6 rounded-[1.5rem] bg-sand-50 p-5 text-sm leading-relaxed text-slate-600 ring-1 ring-brand-900/10">
                 <strong class="text-brand-950">Clinical Transparency:</strong> <?= e($c['fda']) ?> Results vary individually; treatment candidacy is determined following an in-person clinical evaluation supervised by Gabriel N. Agbanyim, MD.
@@ -369,7 +386,10 @@ include __DIR__ . '/aeo-summary.php';
             </div>
             <div class="mt-7 flex flex-wrap gap-3">
                 <a href="<?= e($c['core_url']) ?>" class="inline-flex rounded-full bg-brand-700 px-6 py-3 text-sm font-extrabold text-white hover:bg-brand-800">Full <?= e($c['short']) ?> Clinical Guide &rarr;</a>
-                <a href="<?= e($hub['hub_url']) ?>" class="inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-900 ring-1 ring-brand-900/15 hover:bg-brand-50">All <?= e($hub['city']) ?> Clinic Details</a>
+                <?php if (!empty($c['near_url'])): ?>
+                <a href="<?= e($c['near_url']) ?>" class="inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-900 ring-1 ring-brand-900/15 hover:bg-brand-50"><?= e($c['short']) ?> Near Me &rarr;</a>
+                <?php endif; ?>
+                <a href="<?= e($hub['hub_url']) ?>" class="inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-900 ring-1 ring-brand-900/15 hover:bg-brand-50">All <?= e($hub['city']) ?> Details</a>
             </div>
         </div>
 

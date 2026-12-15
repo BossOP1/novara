@@ -7,9 +7,10 @@
  */
 $c = [
     'path'  => 'healthcare-services/ocd-treatment/',
-    'title' => 'OCD Treatment with TMS & MeRT | Sugar Land, TX & Gambrills, MD',
-    'desc'  => 'TMS and EEG-guided MeRT for obsessive-compulsive disorder in Sugar Land (Houston), TX & Gambrills, MD. A non-invasive option alongside therapy. Free consult.',
-    'keywords' => 'OCD treatment Sugar Land TX, TMS for OCD Gambrills MD, MeRT obsessive-compulsive disorder Houston, FDA-cleared OCD TMS, ERP complementary therapy, Novara Healthcare',
+    'title' => 'OCD Treatment with TMS & MeRT | Houston TX & Gambrills MD',
+    'desc'  => 'FDA-cleared TMS and qEEG-guided MeRT for obsessive-compulsive disorder in Sugar Land (Houston), TX & Gambrills, MD alongside ERP therapy. Free consult.',
+    'keywords' => 'OCD psychiatry Houston TX, OCD medication management Sugar Land, OCD & depression treatment Gambrills MD, TRICARE OCD & PTSD mental health, TMS for OCD Houston & Gambrills',
+    'local_strip' => ['OCD Treatment', '/locations/houston-sugar-land-tx/ocd-tms-treatment/', '/locations/washington-dc-metro/ocd-tms-treatment/', '/ocd-treatment-near-me/', 'Is TMS Covered by Insurance?', '/tms-covered-by-insurance/'],
     'aeo' => [
         'bg'       => 'bg-sand-50',
         'label'    => 'Quick Answer · OCD Care',

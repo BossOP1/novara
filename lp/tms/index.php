@@ -59,7 +59,7 @@ lp_head($lp, $title, $desc,
         .hl { background: linear-gradient(transparent 62%, #a2eadd 62%, #a2eadd 92%, transparent 92%); }
     </style>
     <script>document.documentElement.classList.add('js')</script>",
-    'TMS therapy Gambrills MD, depression TMS treatment Maryland, FDA cleared TMS Annapolis Crofton, drug-free depression therapy Novara Healthcare'
+    'psychiatry Gambrills MD, medication management Maryland, depression treatment Annapolis Crofton, TRICARE PTSD care Gambrills MD, TMS therapy Gambrills MD'
 );
 ?>
 <body class="bg-white font-sans text-slate-700 antialiased">
@@ -78,7 +78,7 @@ lp_head($lp, $title, $desc,
                 <?= e($lp['street']) ?>, <?= e($lp['city']) ?>
             </p>
             <h1 id="hero-title" class="hero-in mt-5 text-balance text-[2.5rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-brand-950 [animation-delay:.06s] sm:text-[3.4rem]">
-                Advanced TMS Treatment for <span class="hl">Depression</span>
+                Advanced TMS Treatment for <span class="hl">Depression in Gambrills, MD</span>
             </h1>
             <p class="hero-in mt-5 max-w-xl text-lg leading-relaxed text-slate-600 [animation-delay:.12s]">
                 Explore TMS therapy, a non-invasive approach using gentle magnetic pulses to support depression treatment. No medication or sedation required.

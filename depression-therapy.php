@@ -18,9 +18,9 @@ $site = [
 ];
 $page = [
     'url'      => $site['url'] . 'healthcare-services/depression-therapy/',
-    'title'    => 'Depression Treatment in Sugar Land, TX & Gambrills, MD | Novara',
-    'desc'     => 'Drug-free depression treatment with TMS and EEG-guided MeRT in Sugar Land (Houston), TX & Gambrills, MD. For depression medication hasn’t helped. Free consult.',
-    'keywords' => 'depression treatment Sugar Land TX, TMS for depression Gambrills MD, treatment-resistant depression Houston, MeRT for major depressive disorder, drug-free depression therapy, Novara Healthcare',
+    'title'    => 'Depression Treatment & TMS | Houston TX & Gambrills MD',
+    'desc'     => 'FDA-cleared TMS & EEG-guided MeRT depression treatment in Sugar Land (Houston), TX & Gambrills, MD when antidepressants fail. Insurance check free.',
+    'keywords' => 'depression treatment Houston TX, depression psychiatry Sugar Land TX, antidepressant medication management Gambrills MD, TRICARE PTSD & depression care, TMS for depression Houston & Gambrills',
     'image'    => $site['url'] . 'assets/img/depression/dep-hope-sunlight.jpg',
 ];
 
@@ -53,6 +53,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -303,7 +304,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/tricare-insurance/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -346,6 +347,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
                         '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
                         '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/tricare-insurance/' => ['TRICARE & military benefits verification', 'card'],
                         '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
                         '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
@@ -788,10 +790,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                     <?php endforeach; ?>
                 </dl>
                 <div class="reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <a href="tel:<?= e($site['phone_raw']) ?>" class="group inline-flex items-center gap-3 rounded-full bg-brand-700 py-2 pl-6 pr-2 font-bold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-800">
-                        Check My Coverage
+                    <a href="/tricare-insurance/#consult" class="group inline-flex items-center gap-3 rounded-full bg-brand-700 py-2 pl-6 pr-2 font-bold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-800">
+                        Check Your Benefits
                         <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><?= $arrow ?></span>
                     </a>
+                    <a href="/tms-covered-by-insurance/" class="font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">Full Insurance Guide</a>
                     <a href="https://www.carecredit.com/go/527JCK/" target="_blank" rel="noopener" class="font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">CareCredit (TX) ↗</a>
                     <a href="https://www.carecredit.com/go/586HNV/" target="_blank" rel="noopener" class="font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">CareCredit (MD) ↗</a>
                 </div>
@@ -834,6 +837,8 @@ include __DIR__ . '/partials/aeo-summary.php';
         </div>
     </div>
 </section>
+
+<?php novara_local_care_strip('Depression Treatment', '/locations/houston-sugar-land-tx/tms-depression-treatment/', '/locations/washington-dc-metro/tms-depression-treatment/', '/depression-treatment-near-me/', 'Is TMS Covered by Insurance?', '/tms-covered-by-insurance/'); ?>
 
 <!-- ===================== Final CTA + form ===================== -->
 <section id="consult" class="scroll-mt-24 bg-white px-3 pb-3 sm:px-5 sm:pb-5" aria-labelledby="cta-title">

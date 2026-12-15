@@ -40,6 +40,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -83,6 +84,7 @@ $nav = [
 
 $posts = require __DIR__ . '/blog-posts.php';
 $publishedPosts = array_filter($posts, fn($p) => empty($p['draft']));
+uasort($publishedPosts, fn($a, $b) => strcmp($b['date'] ?? '', $a['date'] ?? ''));
 $post  = $slug === null ? null : $posts[$slug];
 $page  = [
     'url'   => $site['url'] . 'blog/' . ($post ? $slug . '/' : ''),
@@ -92,8 +94,8 @@ $page  = [
     'draft' => $post ? !empty($post['draft']) : !count($publishedPosts),
 ];
 $seoKeywords = $post
-    ? ($post['keywords'] ?? 'Novara Healthcare blog, MeRT therapy insights, TMS therapy education, Sugar Land TX, Gambrills MD')
-    : 'Novara Healthcare blog, TMS therapy articles, MeRT brain stimulation guide, depression disability SSDI, Sugar Land TX Gambrills MD';
+    ? ($post['keywords'] ?? 'psychiatry Sugar Land TX, medication management Houston TX, depression treatment Gambrills MD, TRICARE PTSD psychiatry, TMS therapy')
+    : 'psychiatry blog Sugar Land TX, medication management insights, depression recovery guide, TRICARE PTSD resources, TMS therapy blog';
 
 $clinicNode = [
     '@type'     => 'MedicalClinic',
@@ -104,6 +106,11 @@ $clinicNode = [
     'telephone' => $site['phone_raw'],
     'email'     => $site['email'],
     'address'   => ['@type' => 'PostalAddress', 'streetAddress' => '5501 Cabrera Dr Suite 503', 'addressLocality' => 'Sugar Land', 'addressRegion' => 'TX', 'postalCode' => '77479', 'addressCountry' => 'US'],
+];
+
+$blogIndexFaqs = [
+    ['Who writes and medically reviews Novara Healthcare’s blog guides?', 'Guides on TMS therapy, MeRT brain mapping, depression benefits, and pediatric care are clinically reviewed for accuracy under Medical Director Gabriel N. Agbanyim, MD and cite peer-reviewed sources where applicable.'],
+    ['Where can I ask specific clinical or insurance questions after reading an article?', 'Call (713) 818-4809 or fill out the consultation form at the bottom of any article to speak with our Texas or Maryland patient care coordinator.'],
 ];
 
 if ($post) {
@@ -174,6 +181,10 @@ if ($post) {
             ], $publishedPosts, array_keys($publishedPosts))),
         ],
         $clinicNode,
+        [
+            '@type'      => 'FAQPage',
+            'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $blogIndexFaqs),
+        ],
         [
             '@type' => 'BreadcrumbList',
             'itemListElement' => [
@@ -303,7 +314,7 @@ $schema = novara_enrich_schema(['@context' => 'https://schema.org', '@graph' => 
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/tricare-insurance/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="is-solid fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -346,6 +357,7 @@ $schema = novara_enrich_schema(['@context' => 'https://schema.org', '@graph' => 
                         '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
                         '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
                         '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/tricare-insurance/' => ['TRICARE & military benefits verification', 'card'],
                         '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
                         '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
@@ -617,6 +629,7 @@ if (!empty($post['aeo'])) {
                     <li><a href="/healthcare-services/tms-therapy/" class="flex items-center justify-between hover:text-teal-700"><span>FDA-Cleared TMS Therapy</span><span aria-hidden="true">&rarr;</span></a></li>
                     <li><a href="/healthcare-services/magnetic-eresonance-therapy/" class="flex items-center justify-between hover:text-teal-700"><span>Personalized MeRT Therapy</span><span aria-hidden="true">&rarr;</span></a></li>
                     <li><a href="/healthcare-services/depression-therapy/" class="flex items-center justify-between hover:text-teal-700"><span>Depression Treatment</span><span aria-hidden="true">&rarr;</span></a></li>
+                    <li><a href="/tricare-insurance/" class="flex items-center justify-between hover:text-teal-700"><span>TRICARE &amp; Insurance Benefits</span><span aria-hidden="true">&rarr;</span></a></li>
                     <li><a href="/locations/houston-sugar-land-tx/" class="flex items-center justify-between hover:text-teal-700"><span>Sugar Land / Houston Clinic</span><span aria-hidden="true">&rarr;</span></a></li>
                     <li><a href="/locations/washington-dc-metro/" class="flex items-center justify-between hover:text-teal-700"><span>Gambrills / DC Metro Clinic</span><span aria-hidden="true">&rarr;</span></a></li>
                 </ul>
@@ -650,10 +663,12 @@ if (!empty($post['aeo'])) {
             </div>
         </div>
         <ul class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
-            <?php foreach ($publishedPosts as $s => $p): ?>
+            <?php $cardIdx = 0; foreach ($publishedPosts as $s => $p): $cardIdx++; ?>
             <li>
                 <a href="/blog/<?= e($s) ?>/" class="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white ring-1 ring-brand-900/10 transition hover:-translate-y-1 hover:shadow-soft hover:ring-brand-400">
-                    <img src="<?= e($p['img']) ?>" alt="<?= e($p['alt']) ?>" loading="lazy" class="aspect-[16/10] w-full object-cover">
+                    <div class="aspect-[16/10] w-full overflow-hidden bg-brand-950/5">
+                        <img src="<?= e($p['img']) ?>" alt="<?= e($p['alt']) ?>" loading="<?= $cardIdx <= 2 ? 'eager' : 'lazy' ?>" decoding="async" class="h-full w-full object-cover object-[50%_25%] transition duration-500 group-hover:scale-[1.03]">
+                    </div>
                     <div class="flex flex-1 flex-col p-7 sm:p-8">
                         <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-teal-600">
                             <span><?= e($p['category'] ?? 'Guide') ?></span>
@@ -669,6 +684,7 @@ if (!empty($post['aeo'])) {
         </ul>
     </div>
 </section>
+<?php novara_render_faq_section($blogIndexFaqs, 'Blog & clinical resource FAQ.', 'Journal FAQ', 'bg-white'); ?>
 <?php endif; ?>
 <?php
 $consultCfg = [

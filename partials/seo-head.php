@@ -7,7 +7,7 @@
 
 if (!function_exists('novara_seo_meta')) {
     function novara_seo_meta(array $opts = []): void {
-        $keywords = trim((string) ($opts['keywords'] ?? 'TMS therapy, MeRT therapy, Magnetic eResonance Therapy, qEEG brain mapping, Sugar Land TX, Houston TX, Gambrills MD, Washington DC Metro, Novara Healthcare'));
+        $keywords = trim((string) ($opts['keywords'] ?? 'psychiatry Sugar Land TX, medication management Houston TX, depression treatment Gambrills MD, TRICARE PTSD psychiatry, TMS therapy'));
         $geoRegion = (string) ($opts['geo_region'] ?? 'US-TX;US-MD');
         $geoPlace  = (string) ($opts['geo_place'] ?? 'Sugar Land, TX; Gambrills, MD');
         $geoPos    = (string) ($opts['geo_pos'] ?? '29.5526033;-95.5847319');
@@ -107,7 +107,7 @@ if (!function_exists('novara_enrich_schema')) {
      * - speakable (SpeakableSpecification on WebPage/MedicalWebPage/AboutPage/CollectionPage/ContactPage/FAQPage)
      * - reviewedBy (Medical Director Gabriel N. Agbanyim, MD on MedicalWebPage)
      */
-    if (!defined('NOVARA_UPDATED')) define('NOVARA_UPDATED', '2026-12-05'); // site-wide content review date: schema dateModified + visible "Updated" lines
+    if (!defined('NOVARA_UPDATED')) define('NOVARA_UPDATED', '2026-12-15'); // site-wide content review date: schema dateModified + visible "Updated" lines
     function novara_enrich_schema(array $schema, string $keywords, string $dateModified = NOVARA_UPDATED): array {
         $speakable = [
             '@type'       => 'SpeakableSpecification',
@@ -115,19 +115,22 @@ if (!function_exists('novara_enrich_schema')) {
         ];
         $reviewer = [
             '@type'             => 'Physician',
+            '@id'               => 'https://novarahc.com/#physician',
             'name'              => 'Gabriel N. Agbanyim, MD',
             'jobTitle'          => 'Medical Director',
             'medicalSpecialty'  => ['Neurologic', 'Psychiatric'],
             'worksFor'          => ['@type' => 'MedicalClinic', '@id' => 'https://novarahc.com/#clinic', 'name' => 'Novara Healthcare'],
         ];
 
-        $pageTypes = ['WebPage', 'MedicalWebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'FAQPage'];
+        $pageTypes = ['WebPage', 'MedicalWebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'FAQPage', 'Blog'];
 
         novara_enrich_video_objects($schema);
 
         if (isset($schema['@graph']) && is_array($schema['@graph'])) {
+            $hasOrg = false;
             foreach ($schema['@graph'] as &$node) {
                 $t = $node['@type'] ?? '';
+                if ($t === 'Organization') $hasOrg = true;
                 if (in_array($t, $pageTypes, true)) {
                     $node['inLanguage']   = $node['inLanguage'] ?? 'en-US';
                     $node['dateModified'] = $node['dateModified'] ?? $dateModified;
@@ -137,18 +140,77 @@ if (!function_exists('novara_enrich_schema')) {
                         $node['reviewedBy'] = $reviewer;
                     }
                 }
-                if ($t === 'MedicalClinic' && !isset($node['areaServed'])) {
-                    $node['areaServed'] = [
-                        ['@type' => 'City', 'name' => 'Sugar Land, TX'],
-                        ['@type' => 'City', 'name' => 'Houston, TX'],
-                        ['@type' => 'City', 'name' => 'Gambrills, MD'],
-                        ['@type' => 'AdministrativeArea', 'name' => 'Washington DC Metro'],
-                    ];
+                if ($t === 'MedicalClinic') {
+                    if (!isset($node['additionalType'])) {
+                        $node['additionalType'] = 'https://schema.org/MedicalBusiness';
+                    }
+                    if (!isset($node['areaServed'])) {
+                        $node['areaServed'] = [
+                            ['@type' => 'City', 'name' => 'Sugar Land, TX'],
+                            ['@type' => 'City', 'name' => 'Houston, TX'],
+                            ['@type' => 'City', 'name' => 'Gambrills, MD'],
+                            ['@type' => 'AdministrativeArea', 'name' => 'Washington DC Metro'],
+                        ];
+                    }
+                    if (!isset($node['employee'])) {
+                        $node['employee'] = $reviewer;
+                    }
                 }
             }
             unset($node);
+            if (!$hasOrg) {
+                $schema['@graph'][] = [
+                    '@type' => 'Organization',
+                    '@id'   => 'https://novarahc.com/#organization',
+                    'name'  => 'Novara Healthcare',
+                    'url'   => 'https://novarahc.com/',
+                    'logo'  => 'https://novarahc.com/assets/img/novara-logo.png',
+                    'telephone' => '+17138184809',
+                    'sameAs' => [
+                        'https://www.instagram.com/novarahealthcare/',
+                        'https://www.facebook.com/novarahealthcare/',
+                        'https://www.youtube.com/@novarahealthcare',
+                    ],
+                ];
+            }
         }
         return $schema;
+    }
+}
+
+if (!function_exists('novara_local_care_strip')) {
+    /**
+     * Renders a contextual internal-linking strip connecting national condition/treatment guides
+     * to Sugar Land/Houston TX, Gambrills/DC Metro MD, Near-Me, and cost/insurance pages.
+     */
+    function novara_local_care_strip(string $label, string $txHref, string $mdHref, string $nearHref, string $extraLabel = 'MeRT Therapy Cost & Financing', string $extraHref = '/mert-therapy-cost/'): void {
+        $esc = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+        echo '<aside class="mx-auto my-8 max-w-7xl px-4 sm:px-6" aria-label="Local clinic links for ' . $esc($label) . '">' . "\n"
+           . '  <div class="rounded-3xl bg-sand-50 p-6 ring-1 ring-brand-900/10 sm:p-8">' . "\n"
+           . '    <div class="flex flex-wrap items-center justify-between gap-2 pb-4">' . "\n"
+           . '      <h2 class="font-display text-xl font-normal text-brand-950 sm:text-2xl">' . $esc($label) . ' — Clinics Near You</h2>' . "\n"
+           . '      <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">Houston TX &middot; Washington DC Metro</span>' . "\n"
+           . '    </div>' . "\n"
+           . '    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' . "\n"
+           . '      <a href="' . $esc($txHref) . '" class="rounded-2xl bg-white p-4 ring-1 ring-brand-900/10 transition hover:ring-brand-600">' . "\n"
+           . '        <span class="block text-[11px] font-bold uppercase tracking-[0.18em] text-teal-700">Houston / Sugar Land, TX</span>' . "\n"
+           . '        <span class="mt-1 block text-sm font-bold text-brand-950">' . $esc($label) . ' in Houston &amp; Sugar Land &rarr;</span>' . "\n"
+           . '      </a>' . "\n"
+           . '      <a href="' . $esc($mdHref) . '" class="rounded-2xl bg-white p-4 ring-1 ring-brand-900/10 transition hover:ring-brand-600">' . "\n"
+           . '        <span class="block text-[11px] font-bold uppercase tracking-[0.18em] text-teal-700">Gambrills, MD / DC Metro</span>' . "\n"
+           . '        <span class="mt-1 block text-sm font-bold text-brand-950">' . $esc($label) . ' in Gambrills, MD &rarr;</span>' . "\n"
+           . '      </a>' . "\n"
+           . '      <a href="' . $esc($nearHref) . '" class="rounded-2xl bg-white p-4 ring-1 ring-brand-900/10 transition hover:ring-brand-600">' . "\n"
+           . '        <span class="block text-[11px] font-bold uppercase tracking-[0.18em] text-brand-700">Quick Clinic Locator</span>' . "\n"
+           . '        <span class="mt-1 block text-sm font-bold text-brand-950">' . $esc($label) . ' Near Me &rarr;</span>' . "\n"
+           . '      </a>' . "\n"
+           . '      <a href="' . $esc($extraHref) . '" class="rounded-2xl bg-white p-4 ring-1 ring-brand-900/10 transition hover:ring-brand-600">' . "\n"
+           . '        <span class="block text-[11px] font-bold uppercase tracking-[0.18em] text-brand-700">Insurance &amp; Cost</span>' . "\n"
+           . '        <span class="mt-1 block text-sm font-bold text-brand-950">' . $esc($extraLabel) . ' &rarr;</span>' . "\n"
+           . '      </a>' . "\n"
+           . '    </div>' . "\n"
+           . '  </div>' . "\n"
+           . '</aside>' . "\n";
     }
 }
 
@@ -174,5 +236,31 @@ if (!function_exists('novara_fit_title')) {
         $cut = novara_substr($d, 0, $max + 1);
         if (preg_match('/^(.{60,}[.!?])\s/us', $cut, $m) && novara_strlen($m[1]) <= $max) return $m[1];
         return rtrim(preg_replace('/\s+\S*$/u', '', novara_substr($d, 0, $max - 1)), " ,;:&-") . '…';
+    }
+}
+
+if (!function_exists('novara_render_faq_section')) {
+    /**
+     * Renders an accessible FAQ accordion matching FAQPage JSON-LD schema.
+     * @param array<int,array{0:string,1:string}> $faqs
+     */
+    function novara_render_faq_section(array $faqs, string $heading = 'Questions, answered.', string $eyebrow = 'Frequently Asked Questions', string $bg = 'bg-sand-50'): void {
+        if (!$faqs) return;
+        $esc = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+        echo '<section class="' . $esc($bg) . ' py-16 lg:py-20" aria-label="' . $esc($eyebrow) . '">' . "\n"
+           . '  <div class="mx-auto max-w-4xl px-4 sm:px-6">' . "\n"
+           . '    <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-teal-700">' . $esc($eyebrow) . '</p>' . "\n"
+           . '    <h2 class="mt-3 font-display text-3xl font-normal tracking-[-0.02em] text-brand-950 sm:text-4xl">' . $esc($heading) . '</h2>' . "\n"
+           . '    <div class="mt-8 space-y-3">' . "\n";
+        foreach ($faqs as $i => [$q, $a]) {
+            $openAttr = $i === 0 ? ' open' : '';
+            echo '      <details class="group rounded-2xl bg-white ring-1 ring-brand-900/10"' . $openAttr . '>' . "\n"
+               . '        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-display text-lg text-brand-950">' . $esc($q) . '<span class="shrink-0 text-teal-600 transition group-open:rotate-45">+</span></summary>' . "\n"
+               . '        <div class="border-t border-brand-900/5 px-6 pb-5 pt-3 text-[15px] leading-relaxed text-slate-600">' . $esc($a) . '</div>' . "\n"
+               . '      </details>' . "\n";
+        }
+        echo '    </div>' . "\n"
+           . '  </div>' . "\n"
+           . '</section>' . "\n";
     }
 }

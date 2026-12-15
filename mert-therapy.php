@@ -18,9 +18,9 @@ $site = [
 ];
 $page = [
     'url'      => $site['url'] . 'healthcare-services/magnetic-eresonance-therapy/',
-    'title'    => 'MeRT Therapy in Sugar Land, TX & Gambrills, MD | Novara',
-    'desc'     => 'EEG-guided MeRT (Magnetic eResonance Therapy) in Sugar Land (Houston), TX & Gambrills, MD. Personalized, non-invasive care for autism, depression, PTSD & more.',
-    'keywords' => 'MeRT therapy Sugar Land TX, Magnetic eResonance Therapy Gambrills MD, qEEG brain mapping Houston, MeRT for autism PTSD depression TBI, personalized TMS, Novara Healthcare',
+    'title'    => 'MeRT Therapy & Brain Mapping | Houston TX & Gambrills MD',
+    'desc'     => 'Discover what MeRT brain therapy is at Novara Healthcare: qEEG-guided magnetic stimulation in Sugar Land (Houston), TX & Gambrills, MD. Free consult.',
+    'keywords' => 'psychiatry MeRT Sugar Land TX, medication management coordination Houston, depression brain mapping Gambrills MD, TRICARE PTSD mental health, TMS & MeRT therapy near me',
     'image'    => $site['url'] . 'assets/img/mert/mert-brain.jpg',
 ];
 
@@ -53,6 +53,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -111,7 +112,7 @@ $faqs = [
     ['How do I know if I’m a candidate?', 'Candidacy is determined through a simple, non-invasive evaluation that includes a qEEG brain map and an EKG. Certain medical implants (such as cochlear implants or metal in the skull) may affect eligibility.'],
     ['Is MeRT painful or time-consuming?', 'Sessions are non-invasive and typically well-tolerated. Most patients describe a gentle tapping or clicking near the scalp. Each session lasts about 30–45 minutes, generally five days a week over several weeks, with no anesthesia or recovery time.'],
     ['What results can I expect, and how soon?', 'Results vary by individual and condition. Many patients begin noticing changes in sleep quality, mood, focus or energy within the first 2–3 weeks, while others see more gradual changes after completing a full protocol. A follow-up qEEG is typically performed mid-treatment to track changes objectively.'],
-    ['Is insurance accepted?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
+    ['Is insurance accepted?', 'Our team verifies plan benefits and network status before care starts. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare, and TRICARE (West / TriWest benefits verification). Maryland (Gambrills): Humana, Aetna, Medicare, and TRICARE (East / Humana Military), plus VA Community Care Network (VA CCN) as a separate VA-referred pathway. FDA-cleared depression TMS may qualify for insurance benefits, while personalized MeRT is self-pay. Visit /tricare-insurance/ to Check Your Benefits, or ask about HSA, CareCredit, and card payments.'],
 ];
 
 $reviews = [
@@ -311,7 +312,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/tricare-insurance/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -354,6 +355,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
                         '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
                         '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/tricare-insurance/' => ['TRICARE & military benefits verification', 'card'],
                         '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
                         '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
@@ -578,11 +580,11 @@ include __DIR__ . '/partials/aeo-summary.php';
         <div class="mt-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-6">
                 <h2 id="what-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-6xl">
-                    Magnetic therapy, personalized to <em class="text-brand-600">your</em> brain.
+                    What is MeRT brain therapy, and how does it work?
                 </h2>
                 <div class="reveal mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
                     <p>Magnetic e-Resonance Therapy (MeRT) is an advanced, non-invasive brain stimulation technique that uses highly individualized protocols to optimize brain function. By analyzing a patient’s unique brainwave patterns through an EEG, MeRT targets areas of dysregulation with precisely tuned magnetic pulses to encourage neural connectivity and balance.</p>
-                    <p>Developed as an evolution of repetitive Transcranial Magnetic Stimulation (rTMS), MeRT builds on decades of research into brainwave modulation, offering a more personalized alternative to one-size-fits-all protocols.</p>
+                    <p>Developed as an evolution of repetitive Transcranial Magnetic Stimulation (rTMS), MeRT builds on decades of research into brainwave modulation, offering a more personalized alternative to one-size-fits-all protocols. Review <a href="/mert-therapy-cost/" class="font-bold text-brand-700 underline decoration-teal-300 underline-offset-4 hover:text-brand-900">MeRT therapy cost &amp; CareCredit options</a> or compare <a href="/healthcare-services/tms-therapy/" class="font-bold text-brand-700 underline decoration-teal-300 underline-offset-4 hover:text-brand-900">FDA-cleared TMS therapy</a>.</p>
                 </div>
                 <a href="/research/" class="reveal mt-8 inline-flex font-bold text-brand-700 underline decoration-teal-300 decoration-2 underline-offset-8 hover:text-brand-900">View our research studies</a>
             </div>
@@ -911,6 +913,8 @@ include __DIR__ . '/partials/aeo-summary.php';
         </div>
     </div>
 </section>
+
+<?php novara_local_care_strip('MeRT Therapy', '/locations/houston-sugar-land-tx/', '/locations/washington-dc-metro/', '/mert-therapy-near-me/', 'MeRT Therapy Cost & Financing', '/mert-therapy-cost/'); ?>
 
 <!-- ===================== Final CTA + form ===================== -->
 <section id="consult" class="scroll-mt-24 bg-white px-3 pb-3 sm:px-5 sm:pb-5" aria-labelledby="cta-title">

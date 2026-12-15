@@ -44,7 +44,7 @@ if (!function_exists('e')) {
     function e($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
 }
 
-function lp_head(array $lp, string $title, string $desc, string $extraHead = '', string $keywords = 'TMS therapy Maryland, TMS depression Gambrills MD, transcranial magnetic stimulation Anne Arundel, FDA-cleared depression treatment'): void { ?>
+function lp_head(array $lp, string $title, string $desc, string $extraHead = '', string $keywords = 'psychiatry Maryland, medication management Gambrills MD, depression treatment Anne Arundel, TRICARE PTSD psychiatry, TMS therapy Maryland'): void { ?>
 <!DOCTYPE html>
 <html lang="en-US" class="scroll-smooth">
 <head>

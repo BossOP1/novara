@@ -18,9 +18,9 @@ $site = [
 ];
 $page = [
     'url'      => $site['url'] . 'healthcare-services/ptsd-treatment-with-mert/',
-    'title'    => 'PTSD Treatment with MeRT | Sugar Land, TX & Gambrills, MD',
-    'desc'     => 'Drug-free, EEG-guided MeRT for PTSD in Sugar Land (Houston), TX & Gambrills, MD. Trusted by veterans; TRICARE & VA CCN accepted. Free consult.',
-    'keywords' => 'PTSD treatment Sugar Land TX, MeRT for PTSD Gambrills MD, veteran PTSD brain therapy Houston, TRICARE MeRT coverage, VA Community Care TMS, trauma brain stimulation, Novara Healthcare',
+    'title'    => 'PTSD Treatment with MeRT | Houston TX & Gambrills MD',
+    'desc'     => 'Drug-free qEEG-guided MeRT for PTSD in Sugar Land (Houston), TX & Gambrills, MD. Serving veterans, first responders & trauma survivors. TRICARE accepted.',
+    'keywords' => 'PTSD treatment Houston TX, PTSD psychiatry Sugar Land TX, PTSD medication management Gambrills MD, TRICARE PTSD & depression care, TMS therapy veterans TX & MD',
     'image'    => $site['url'] . 'assets/img/ptsd/ptsd-lake-calm.jpg',
 ];
 
@@ -53,6 +53,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -102,7 +103,7 @@ $faqs = [
     ['How is MeRT different from standard TMS?', 'Standard TMS stimulates a fixed brain region at a preset frequency. MeRT uses a quantitative EEG (qEEG) and EKG to map your brainwave activity, then tailors the frequency, location and intensity of stimulation to your brain.'],
     ['What happens at the first visit?', 'A detailed assessment with our trained neuro-technician, including a qEEG and EKG and a brief questionnaire about your symptoms and history. It typically takes 45 minutes to an hour. At a follow-up visit of about 45 minutes, a provider reviews your results and walks you through a potential treatment plan, with no obligation to move forward.'],
     ['How long does treatment take?', 'Sessions are brief, about 30–45 minutes, Monday through Friday, typically over several weeks. Your clinician confirms the schedule for your protocol.'],
-    ['Does Tricare cover MeRT?', 'Yes. We accept TRICARE at both clinics: TRICARE / TriWest / VACCN in Texas, and TRICARE / TriEast / VACCN and Humana Military in Maryland. Benefits depend on your policy and medical condition, and our New Patient Coordinator will help verify them before you start. We also accept Aetna, Medicare and, depending on location, Blue Cross Blue Shield of Texas, Cigna and Humana.'],
+    ['Does TRICARE cover TMS or MeRT for PTSD?', 'TRICARE benefit policies generally cover FDA-cleared repetitive TMS for qualifying adults with Major Depressive Disorder (MDD)—including when depression overlaps with PTSD—subject to network and prior-authorization confirmation. Individualized qEEG-guided MeRT is off-label and is not typically covered directly by TRICARE. VA Community Care (VA CCN) is evaluated as a separate VA-referral pathway. Visit our TRICARE benefits page or call so we can verify your eligibility for Sugar Land, TX or Gambrills, MD before you begin.'],
     ['Does it hurt? Are there side effects?', 'MeRT is non-invasive and typically well-tolerated. Most people feel a gentle tapping near the scalp. A mild headache at the treatment site is the most commonly reported side effect. No anesthesia or recovery time is needed.'],
     ['What if I’m in crisis?', 'MeRT is not an emergency treatment. If you or someone you know is in crisis, call or text 988 to reach the Suicide & Crisis Lifeline, available 24/7. Veterans can press 1 to reach the Veterans Crisis Line.'],
 ];
@@ -293,7 +294,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/tricare-insurance/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -336,6 +337,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
                         '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
                         '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/tricare-insurance/' => ['TRICARE & military benefits verification', 'card'],
                         '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
                         '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
@@ -720,18 +722,21 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <figcaption class="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-xs font-bold text-brand-950 shadow backdrop-blur">Serving those who served</figcaption>
             </figure>
             <div class="lg:col-span-6 lg:col-start-7">
-                <h2 id="tricare-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-5xl">Your benefits may cover <em class="text-brand-600">MeRT.</em></h2>
-                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">We accept TRICARE and VA Community Care (VACCN) at both clinics. Your plan may offer benefits for MeRT treatment, for yourself or a family member, depending on your individual policy and medical condition.</p>
+                <h2 id="tricare-title" class="reveal text-balance font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-brand-950 sm:text-5xl">Verify <em class="text-brand-600">TRICARE benefits</em> first.</h2>
+                <p class="reveal mt-6 text-lg leading-relaxed text-slate-600">With Medical Director Gabriel N. Agbanyim, MD welcoming TRICARE patients, our teams in Sugar Land, TX and Gambrills, MD provide complimentary benefits verification before you start. While individualized MeRT for PTSD is off-label and typically self-pay, FDA-cleared depression TMS may be covered when Major Depressive Disorder co-occurs and plan criteria are met.</p>
+                <p class="reveal mt-4 text-sm leading-relaxed text-slate-500"><strong class="text-brand-950">TRICARE vs. VA Community Care:</strong> VA Community Care Network (VA CCN) requires a separate VA-provider consult (processed via TriWest in TX or Optum/TriEast in MD) distinct from TRICARE beneficiary plans.</p>
                 <ul class="reveal mt-6 flex flex-wrap gap-2">
-                    <?php foreach (['TRICARE / TriWest (TX)', 'TRICARE / TriEast (MD)', 'VA Community Care (VACCN)', 'Humana Military (MD)'] as $p): ?>
+                    <?php foreach (['TRICARE West / TriWest (TX)', 'TRICARE East / Humana Military (MD)', 'VA Community Care (Separate VA Referral)', 'FSA / HSA / CareCredit'] as $p): ?>
                     <li class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-900 ring-1 ring-brand-900/10"><?= e($p) ?></li>
                     <?php endforeach; ?>
                 </ul>
-                <p class="reveal mt-6 text-slate-600">We also accept Aetna and Medicare at both clinics, Blue Cross Blue Shield of Texas and Cigna in Sugar Land, and Humana in Gambrills, plus HSA, CareCredit, and credit and debit cards.</p>
-                <a href="tel:<?= e($site['phone_raw']) ?>" class="reveal group mt-8 inline-flex items-center gap-3 rounded-full bg-brand-700 py-2 pl-6 pr-2 font-bold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-800">
-                    Check My Benefits: <?= e($site['phone']) ?>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><?= $arrow ?></span>
-                </a>
+                <div class="reveal mt-8 flex flex-wrap items-center gap-3">
+                    <a href="/tricare-insurance/#consult" class="group inline-flex items-center gap-3 rounded-full bg-brand-700 py-2 pl-6 pr-2 font-bold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-800">
+                        Check Your Benefits
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5"><?= $arrow ?></span>
+                    </a>
+                    <a href="/tricare-insurance/" class="inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-900 ring-1 ring-brand-900/15 hover:bg-brand-50">TRICARE &amp; VA CCN Details &rarr;</a>
+                </div>
             </div>
         </div>
     </div>
@@ -838,6 +843,8 @@ include __DIR__ . '/partials/aeo-summary.php';
         </div>
     </div>
 </section>
+
+<?php novara_local_care_strip('PTSD Treatment', '/locations/houston-sugar-land-tx/ptsd-treatment/', '/locations/washington-dc-metro/ptsd-treatment/', '/ptsd-treatment-near-me/', 'MeRT Therapy Cost & TRICARE', '/mert-therapy-cost/'); ?>
 
 <!-- ===================== Final CTA + form ===================== -->
 <section id="consult" class="scroll-mt-24 bg-white px-3 pb-3 sm:px-5 sm:pb-5" aria-labelledby="cta-title">

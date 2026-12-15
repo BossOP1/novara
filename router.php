@@ -54,15 +54,23 @@ if (isset($routes[$path])) {
     return true;
 }
 
-// Blog posts added after build.php was written: /blog/<slug>/ → blog-<slug>.php
-if (preg_match('#^/blog/([a-z0-9-]+)(/?)$#', $path, $m) && is_file($root . '/blog-' . $m[1] . '.php')) {
-    if ($m[2] === '') {
-        header('Location: ' . $path . '/', true, 301);
+// Blog posts added in partials/blog-posts.php or as blog-<slug>.php
+if (preg_match('#^/blog/([a-z0-9-]+)(/?)$#', $path, $m)) {
+    $allBlogPosts = require $root . '/partials/blog-posts.php';
+    if (is_file($root . '/blog-' . $m[1] . '.php') || (!empty($allBlogPosts[$m[1]]) && empty($allBlogPosts[$m[1]]['draft']))) {
+        if ($m[2] === '') {
+            header('Location: ' . $path . '/', true, 301);
+            return true;
+        }
+        chdir($root);
+        if (is_file($root . '/blog-' . $m[1] . '.php')) {
+            require $root . '/blog-' . $m[1] . '.php';
+        } else {
+            $slug = $m[1];
+            require $root . '/partials/blog.php';
+        }
         return true;
     }
-    chdir($root);
-    require $root . '/blog-' . $m[1] . '.php';
-    return true;
 }
 require $root . '/404.php';
 return true;

@@ -66,7 +66,13 @@ $faEsc = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
                         ['Sleep Disorder Treatment Near Me', '/sleep-disorder-treatment-near-me/'],
                         ['qEEG Brain Mapping Near Me', '/qeeg-brain-mapping-near-me/'],
                         ['TMS Insurance Coverage', '/tms-covered-by-insurance/'],
+                        ['TRICARE & PTSD Benefits', '/tricare-insurance/'],
+                        ['MeRT Therapy Cost', '/mert-therapy-cost/'],
                         ['Houston TX TMS Clinic', '/tms-clinic-houston-texas/'],
+                        ['Gambrills MD TMS Clinic', '/tms-clinic-gambrills-maryland/'],
+                        ['Mental Health Clinic Near Me', '/mental-health-clinic-near-me/'],
+                        ['Dementia & Memory Care Near Me', '/dementia-cognitive-treatment-near-me/'],
+                        ['Parkinson’s Adjunctive Care', '/healthcare-services/parkinsons-treatment/'],
                     ] as [$kLabel, $kHref]): ?>
                     <li><a href="<?= $faEsc($kHref) ?>" class="inline-flex rounded-full bg-sand-50 px-3.5 py-1.5 font-semibold text-brand-900 ring-1 ring-brand-900/10 transition hover:bg-brand-700 hover:text-white"><?= $faEsc($kLabel) ?></a></li>
                     <?php endforeach; ?>
@@ -76,3 +82,4 @@ $faEsc = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
     </details>
 </div>
 <div class="tmslist-badge" style="display:flex;justify-content:center;padding:20px 0 4px"><a href="https://tmslist.com/clinic/novara-healthcare-sugar-land-tx/" title="Novara Healthcare on TMS List" style="display:inline-block;line-height:0"><img src="https://tmslist.com/badge/novara-healthcare-sugar-land-tx.svg?type=verified&amp;layout=pill" width="192" height="40" alt="Novara Healthcare is a verified TMS clinic on TMS List" loading="lazy" style="border:0;max-width:100%;height:auto"></a></div>
+<?php include __DIR__ . '/consult-popup.php'; ?>

@@ -18,9 +18,9 @@ $site = [
 ];
 $page = [
     'url'      => $site['url'] . 'healthcare-services/autism-therapy/',
-    'title'    => 'Autism Therapy with MeRT | Sugar Land, TX & Gambrills, MD',
-    'desc'     => 'Gentle, drug-free MeRT autism therapy for children, teens & adults in Sugar Land (Houston), TX & Gambrills, MD. Personalized to each brain. Free consultation.',
-    'keywords' => 'autism therapy Sugar Land TX, MeRT for autism Houston, autism brain treatment Gambrills MD, ASD clinic sensory friendly, qEEG autism therapy, drug-free autism support, Novara Healthcare',
+    'title'    => 'MeRT Therapy for Autism | Houston TX & Gambrills MD',
+    'desc'     => 'Gentle, qEEG-guided MeRT therapy for autism in Sugar Land (Houston), TX & Gambrills, MD. Co-founded by autism parents; pairs with ABA. Free consult.',
+    'keywords' => 'autism psychiatry Houston TX, autism medication management coordination, autism mood & depression care Gambrills MD, TRICARE autism families Sugar Land, TMS & MeRT therapy for autism',
     'image'    => $site['url'] . 'assets/img/autism/aut-bubbles.jpg',
 ];
 
@@ -53,6 +53,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -114,7 +115,7 @@ $faqs = [
 $studies = [
     ['2024', 'Heliyon', 'A systematic review of TMS treatment for autism spectrum disorder', 'After TMS intervention, discernible enhancements across a spectrum of scales are evident in stereotyped behavior, repetitive behavior, and verbal social domains.', 'https://www.cell.com/heliyon/fulltext/S2405-8440(24)08282-3'],
     ['2023', 'PubMed', 'rTMS modulates long-range functional connectivity in autism spectrum disorder', 'High-frequency rTMS over the parietal lobe is potentially an effective strategy to improve core symptoms by enhancing long-range connectivity reorganization in ASD.', 'https://pubmed.ncbi.nlm.nih.gov/36841084/'],
-    ['2022', 'Ezedinma et al.', 'Individual alpha frequency guided rTMS in children with ASD: a retrospective chart review', 'Evidence on the efficacy and safety of α-rTMS in improving ASD symptoms, quality of life, and comorbid sleep troubles in children. However, these findings should be interpreted as preliminary.', 'https://pubmed.ncbi.nlm.nih.gov/36367616/'],
+    ['2022', 'Ezedinma et al.', 'Individual alpha frequency guided rTMS in children with ASD: a retrospective chart review', 'Evidence on the efficacy and safety of Î±-rTMS in improving ASD symptoms, quality of life, and comorbid sleep troubles in children. However, these findings should be interpreted as preliminary.', 'https://pubmed.ncbi.nlm.nih.gov/36367616/'],
     ['2022', 'Pilot study', 'Impact of rTMS on the directed connectivity of autism EEG signals', 'rTMS provides changes in connectivity and behavior, suggesting its potential use as a viable treatment option for ASD individuals.', 'https://pubmed.ncbi.nlm.nih.gov/36282407/'],
     ['2020', 'PMC', 'TMS in autism spectrum disorders: neuropathological underpinnings and clinical correlations', 'Recent reviews of the literature suggest that TMS is safe and effective when used in ASD.', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7477302/'],
     ['2015', 'PubMed', 'Autism spectrum disorders: linking neuropathological findings to treatment with TMS', 'Several rTMS trials in ASD have shown marked improvements in motor symptomatology, attention and perceptual binding.', 'https://pubmed.ncbi.nlm.nih.gov/25626149/'],
@@ -303,7 +304,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/tricare-insurance/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -346,6 +347,7 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                         '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
                         '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
                         '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/tricare-insurance/' => ['TRICARE & military benefits verification', 'card'],
                         '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
                         '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],
@@ -857,6 +859,8 @@ include __DIR__ . '/partials/aeo-summary.php';
         </div>
     </div>
 </section>
+
+<?php novara_local_care_strip('Autism MeRT Therapy', '/locations/houston-sugar-land-tx/autism-mert-therapy/', '/locations/washington-dc-metro/autism-mert-therapy/', '/autism-treatment-near-me/', 'ABA & MeRT Guide', '/aba-and-mert-for-autism/'); ?>
 
 <!-- ===================== Final CTA + form ===================== -->
 <section id="consult" class="scroll-mt-24 bg-white px-3 pb-3 sm:px-5 sm:pb-5" aria-labelledby="cta-title">

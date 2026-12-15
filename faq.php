@@ -44,6 +44,7 @@ $nav = [
         ['Magnetic eResonance Therapy (MeRT)', '/healthcare-services/magnetic-eresonance-therapy/'],
         ['ABA and MeRT for Autism', '/aba-and-mert-for-autism/'],
         ['MeRT Plus Therapies', '/healthcare-services/mert-plus-therapies/'],
+        ['TRICARE & Insurance Benefits', '/tricare-insurance/'],
     ]],
     ['Conditions', null, [
         ['Depression', '/healthcare-services/depression-therapy/'],
@@ -87,11 +88,11 @@ $nav = [
 
 $page = [
     'url'   => $site['url'] . 'faq/',
-    'title' => 'MeRT & TMS FAQ: Sessions, Safety & Cost | Novara Healthcare',
+    'title' => 'MeRT & TMS FAQ: Sessions, Safety & Cost | Novara',
     'desc'  => 'Answers to common questions about MeRT and TMS at Novara Healthcare: how sessions work, side effects, results, sleep tips, safety, insurance and payment.',
     'image' => $site['url'] . 'assets/img/apollo/apollo-clinician-consult.jpg',
 ];
-$seoKeywords = 'MeRT FAQ, TMS FAQ, MeRT therapy side effects safety, is TMS covered by insurance, MeRT cost CareCredit, Sugar Land TX TMS questions, Gambrills MD MeRT answers';
+$seoKeywords = 'psychiatry FAQ Sugar Land TX, medication management FAQ, depression & PTSD treatment questions, TRICARE insurance benefits FAQ, TMS therapy safety & coverage';
 
 /* ---------- FAQ content ----------
    MeRT answers: novarahc.com/faq/ (wording kept, typos fixed). TMS answers: the TMS therapy page.
@@ -143,8 +144,8 @@ $groups = [
         ['What are the relative contraindications?', 'Relative contraindications require closer protocol attention and may or may not disqualify someone from receiving cortical MeRT treatment, depending on the doctor’s discretion and the person’s individual condition. These include:', ['History of seizure or seizure disorder', 'Titanium shunts/stents', 'Spinal cord stimulator', 'Hearing aids', 'Ferrous cortical implants', 'Magnetic ink tattoo', 'Bipolar disorder type I/II', 'Baha implant', 'Suicidal ideation']],
     ]],
     'cost' => ['Cost & insurance', 'Coverage and payment', [
-        ['Which insurance plans do you accept?', 'Plans we currently accept by location:', ['Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare, TRICARE / TriWest / VACCN', 'Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN, Humana Military', 'We also accept HSA, CareCredit, and credit and debit cards']],
-        ['Does insurance cover MeRT and TMS?', 'Coverage depends on your plan, your condition and the treatment. Our team will verify your benefits before you start, so you know what to expect.'],
+        ['Which insurance plans do you accept?', 'Coverage and network status depend on your plan, condition, and treatment. Our team verifies benefits before your first session:', ['Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare, and TRICARE (West / TriWest benefits verification)', 'Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE (East / Humana Military), and VA Community Care Network (with VA authorization)', 'Separate veteran pathway: VA Community Care Network (VA CCN) requires an approved VA referral prior to care—see our dedicated TRICARE & Insurance Benefits page (/tricare-insurance/)', 'We also accept HSA, CareCredit, and credit and debit cards']],
+        ['Does insurance cover MeRT and TMS?', 'Coverage depends on your plan, your condition, and the treatment. FDA-cleared repetitive TMS for qualifying Major Depressive Disorder may qualify for insurance or TRICARE benefits verification, while personalized MeRT for off-label indications is self-pay. Our team will check your benefits before you start so you know what to expect.'],
         ['What payment forms do you accept?', 'Health Savings Accounts (HSA), CareCredit, credit cards, and debit cards.'],
         ['Is the first consultation free?', 'Yes. Your first consultation is free and there’s no obligation. It’s a chance to ask questions and find out whether MeRT or TMS may be a fit.'],
     ]],
@@ -298,7 +299,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-800 focus:shadow">Skip to content</a>
 
 <!-- ===================== Header ===================== -->
-<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
+<?php $chev = '<svg class="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>'; $navLive = fn($h) => (bool) preg_match('#^(/|/about/|/tms-quiz/|/referral/|/blog/|/healthcare-services/|/healthcare-services/depression-therapy/|/healthcare-services/postpartum-depression-treatment/|/healthcare-services/ptsd-treatment-with-mert/|/healthcare-services/autism-therapy/|/healthcare-services/adhd-treatment/|/healthcare-services/anxiety-treatment/|/healthcare-services/ocd-treatment/|/healthcare-services/traumatic-brain-injury-treatment/|/healthcare-services/sleep-disorders-treatment/|/healthcare-services/memory-cognitive-decline-treatment/|/healthcare-services/tms-therapy/|/healthcare-services/magnetic-eresonance-therapy/|/tricare-insurance/|/aba-and-mert-for-autism/|/healthcare-services/mert-plus-therapies/|/research/|/video-resources/|/reviews/|/faq/|/events-specials/|/locations/houston-sugar-land-tx/|/locations/washington-dc-metro/|/places-to-stay-and-things-to-see-and-do-in-sugar-land-texas/|/contact/(\#.*)?|tel:.*|https://novarahealthcare\.clientsecure\.me/|https://mymert\.health/|https://www\.carecredit\.com/go/(527JCK|586HNV)/)$#', (string) $h); ?>
 <header id="site-header" class="is-solid fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
     <nav class="nav-shell mx-auto flex max-w-[88rem] items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 sm:pl-6" aria-label="Main navigation">
         <a href="/" class="flex shrink-0 items-center" aria-label="Novara Healthcare home">
@@ -341,6 +342,7 @@ $schema = novara_enrich_schema($schema, $seoKeywords);
                         '/healthcare-services/magnetic-eresonance-therapy/' => ['Personalized by your qEEG brain map', 'wave'],
                         '/aba-and-mert-for-autism/' => ['Two therapies working together', 'puzzle'],
                         '/healthcare-services/mert-plus-therapies/' => ['MeRT with complementary therapies', 'spark'],
+                        '/tricare-insurance/' => ['TRICARE & military benefits verification', 'card'],
                         '/healthcare-services/depression-therapy/' => ['Including treatment-resistant depression', ''],
                         '/healthcare-services/postpartum-depression-treatment/' => ['A non-medication option for new mothers', ''],
                         '/healthcare-services/ptsd-treatment-with-mert/' => ['Veterans, first responders & survivors', ''],

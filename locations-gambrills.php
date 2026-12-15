@@ -5,9 +5,9 @@
  */
 $loc = [
     'path'   => 'locations/washington-dc-metro/',
-    'title'  => 'MeRT & TMS Brain Treatment Center in Gambrills, MD | DC Metro',
-    'desc'   => 'Novara Healthcare in Gambrills, MD offers MeRT, TMS and qEEG brain mapping for autism, depression, anxiety, PTSD and TBI for the DC metro area.',
-    'keywords' => 'MeRT therapy Gambrills MD, TMS therapy Washington DC metro, brain treatment center Annapolis Crofton Baltimore, autism MeRT Northern Virginia, depression TMS Maryland, TRICARE MeRT Maryland, Novara Healthcare Gambrills',
+    'title'  => 'TMS, MeRT & Mental Health Clinic | Gambrills, MD (DC)',
+    'desc'   => 'Psychiatrist-led TMS, MeRT & qEEG brain treatment center in Gambrills, MD 21054 serving Washington DC, Annapolis, Crofton & Fort Meade. Free consultation.',
+    'keywords' => 'psychiatry Gambrills MD, medication management Washington DC metro, depression treatment Gambrills 21054, TRICARE PTSD Fort Meade MD, TMS therapy Gambrills MD',
     'aeo' => [
         'bg'       => 'bg-sand-50',
         'label'    => 'Local Clinic Snapshot · Gambrills, MD / DC Metro',
@@ -26,7 +26,7 @@ $loc = [
     'crumb'  => 'Washington DC Metro',
     'city'   => 'Gambrills, MD', 'short' => 'Gambrills',
     'eyebrow'=> 'Washington DC Metro Area',
-    'h1'     => 'Brain treatment center serving the <em class="text-teal-200">greater Washington DC</em> area',
+    'h1'     => 'TMS, MeRT &amp; Brain Treatment Clinic in <em class="text-teal-200">Gambrills, MD (DC Metro)</em>',
     'lead'   => 'From our Gambrills, MD clinic: MeRT therapy, TMS therapy and qEEG brain mapping for autism, depression, anxiety, PTSD, traumatic brain injury and other neurological and developmental conditions.',
     'hero'   => '/assets/img/locations/md-building.jpg', 'heroPos' => 'object-[50%_40%]',
     'street' => '2401 Brandermill Blvd Suite 330', 'cityline' => 'Gambrills, MD 21054',
@@ -71,8 +71,8 @@ $loc = [
     'condTitle' => 'A wide range of conditions <em class="text-teal-300">treated with MeRT.</em>',
     'condLead'  => 'Our Washington DC metro clinic treats a variety of neurological and mental health conditions using personalized MeRT protocols.',
     'conditions' => [
-        ['Autism spectrum disorder', '/healthcare-services/autism-therapy/'], ['Depression & MDD', '/healthcare-services/depression-therapy/'], ['Anxiety', '/healthcare-services/anxiety-treatment/'], ['PTSD', '/healthcare-services/ptsd-treatment-with-mert/'], ['Traumatic brain injury', '/healthcare-services/traumatic-brain-injury-treatment/'], ['Post-concussive syndrome', '/healthcare-services/traumatic-brain-injury-treatment/'], ['Chronic sleep issues', '/healthcare-services/sleep-disorders-treatment/'],
-        ['OCD', '/healthcare-services/ocd-treatment/'], ['Tinnitus', null], ['Long COVID effects', null], ['Cognitive decline', '/healthcare-services/memory-cognitive-decline-treatment/'], ['Memory loss', '/healthcare-services/memory-cognitive-decline-treatment/'], ['Learning disabilities', null], ['After-effects of stroke', null], ['Parkinson’s disease', null],
+        ['Autism spectrum disorder', '/locations/washington-dc-metro/autism-mert-therapy/'], ['Depression & MDD', '/locations/washington-dc-metro/tms-depression-treatment/'], ['Anxiety disorders', '/locations/washington-dc-metro/anxiety-treatment/'], ['PTSD & trauma', '/locations/washington-dc-metro/ptsd-treatment/'], ['Traumatic brain injury', '/locations/washington-dc-metro/tbi-concussion-treatment/'], ['Post-concussive syndrome', '/locations/washington-dc-metro/tbi-concussion-treatment/'], ['Chronic sleep issues', '/locations/washington-dc-metro/sleep-insomnia-treatment/'],
+        ['OCD', '/locations/washington-dc-metro/ocd-tms-treatment/'], ['ADHD & focus', '/locations/washington-dc-metro/adhd-mert-treatment/'], ['Cognitive decline', '/locations/washington-dc-metro/memory-dementia-care/'], ['Memory & dementia support', '/locations/washington-dc-metro/memory-dementia-care/'], ['Parkinson’s disease', '/locations/washington-dc-metro/parkinsons-treatment/'], ['ABA + MeRT coordination', '/aba-and-mert-for-autism/'], ['After-effects of stroke', null],
     ],
     'apollo' => false,
     'stories' => [
@@ -89,11 +89,12 @@ $loc = [
         ['Is MeRT treatment safe and FDA-cleared?', 'All equipment used for MeRT is FDA-cleared, and TMS is FDA-cleared for depression. MeRT’s personalized protocols for other conditions are off-label. The treatment is noninvasive — only magnetic pulses are used to gently stimulate brain activity, with no drugs, anesthetics, or surgical procedures.'],
         ['What areas does the Washington DC clinic serve?', 'Our clinic in Gambrills, MD serves the entire greater Washington DC metro area, including Annapolis, Crofton, Baltimore, Northern Virginia, and surrounding communities. We also welcome national and international patients who travel for this specialized treatment.'],
         ['How long does a typical MeRT treatment course last?', 'A typical treatment course involves sessions five days a week for two to four weeks. Each session lasts approximately 45 minutes to one hour. Progress is monitored through follow-up EEGs, and additional treatment rounds may be recommended based on your results.'],
-        ['Can MeRT be used alongside other therapies?', 'Yes. MeRT is designed to complement other therapies such as ABA therapy, speech therapy, occupational therapy, and more. Many patients find that MeRT enhances their existing treatment programs.'],
+        ['Can MeRT be used alongside other therapies?', 'Yes. MeRT is designed to complement ABA therapy, speech therapy, occupational therapy, and talk counseling across Anne Arundel County, Annapolis, and DC.'],
+        ['Does the Gambrills, MD clinic verify TRICARE, VA Community Care, and Medicare benefits?', 'Yes. For eligible FDA-cleared TMS therapy, our Gambrills clinic verifies Humana, Aetna, Medicare, and TRICARE East / Humana Military benefits, and coordinates separately with VA Community Care Network (VA CCN) for veterans holding a VA referral—plus HSA and CareCredit. Visit /tricare-insurance/ to Check Your Benefits.'],
     ],
     'ctaLead' => 'Talk to our New Patient Coordinator to learn more about MeRT therapy and how it may help you or your loved one. There is no obligation — just answers to your questions.',
     'other'   => ['Houston / Sugar Land, TX', '/locations/houston-sugar-land-tx/'],
-    'insurance' => ['Humana', 'Aetna', 'Medicare', 'TRICARE / TriEast / VACCN', 'Humana Military'],
+    'insurance' => ['Humana', 'Aetna', 'Medicare', 'TRICARE / Humana Military', 'VA Community Care (VA CCN)'],
     'book'      => [['TMS consultation', 'https://api.leadconnectorhq.com/widget/booking/A0eQzWdFpKn7EFnBzXkp?utm_source=website&utm_medium=booking&utm_content=tms'], ['MeRT consultation', 'https://api.leadconnectorhq.com/widget/booking/A0eQzWdFpKn7EFnBzXkp?utm_source=website&utm_medium=booking&utm_content=mert']],
     'carecredit'=> 'https://www.carecredit.com/go/586HNV/',
 ];

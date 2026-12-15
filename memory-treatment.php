@@ -7,9 +7,10 @@
  */
 $c = [
     'path'  => 'healthcare-services/memory-cognitive-decline-treatment/',
-    'title' => 'Memory Loss & Cognitive Decline | Sugar Land, TX & Gambrills, MD',
-    'desc'  => 'Non-invasive, EEG-guided MeRT for memory loss, mild cognitive impairment and early dementia in Sugar Land (Houston), TX & Gambrills, MD. Free consultation.',
-    'keywords' => 'memory loss treatment Sugar Land TX, cognitive decline MeRT Gambrills MD, mild cognitive impairment brain therapy Houston, early dementia rTMS research, Novara Healthcare',
+    'title' => 'Memory, Dementia & Cognitive Care | Sugar Land & Gambrills',
+    'desc'  => 'Non-invasive qEEG-guided MeRT supporting memory loss, MCI & early dementia alongside your Houston or Gambrills neurologist. Book a free family consult.',
+    'keywords' => 'geriatric psychiatry Sugar Land TX, memory & medication management review, late-life depression care Houston TX, TRICARE cognitive & PTSD care Gambrills MD, TMS research memory support',
+    'local_strip' => ['Memory & Dementia Care', '/locations/houston-sugar-land-tx/memory-dementia-care/', '/locations/washington-dc-metro/memory-dementia-care/', '/dementia-cognitive-treatment-near-me/', 'MeRT Therapy Cost & Financing', '/mert-therapy-cost/'],
     'aeo' => [
         'bg'       => 'bg-sand-50',
         'label'    => 'Quick Answer · Memory & Cognition',
