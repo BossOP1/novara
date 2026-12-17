@@ -8,6 +8,100 @@
  */
 $latest = [
     // BLOG-SCHEDULER:CARDS
+/* data-post-slug="winter-low-mood-vs-depression-when-to-get-evaluated" */
+    'winter-low-mood-vs-depression-when-to-get-evaluated' => [
+        'title'     => 'Winter Low Mood or Depression? When to Get an Evaluation',
+        'seo_title' => 'Winter Low Mood vs Depression: When to Get Help',
+        'date'      => '2026-12-17',
+        'category'  => 'Depression & Mood',
+        'read_time' => '6 min read',
+        'draft'     => false,
+        'keywords'  => 'winter depression vs seasonal low mood, Novara Healthcare, TMS therapy Sugar Land TX, TMS therapy Gambrills MD',
+        'excerpt'   => 'Short days can dim anyone\'s mood. Here is how to tell winter blues from depression, and when it is time to talk to a clinician.',
+        'img'       => '/assets/img/depression/dep-sunrise.jpg',
+        'alt'       => 'Sunrise over a quiet landscape on a winter morning',
+        'toc'       => [
+            ['what-winter-low-mood-looks-like', 'What winter low mood looks like'],
+            ['what-depression-looks-like', 'What depression looks like'],
+            ['where-seasonal-affective-disorder-fits', 'Where seasonal affective disorder fits'],
+            ['a-quick-self-check', 'A quick self-check'],
+            ['what-helps-and-who-can-help', 'What helps, and who can help'],
+            ['how-to-prepare-for-an-evaluation', 'How to prepare for an evaluation'],
+            ['small-changes-that-can-support-your-mood', 'Small changes that can support your mood'],
+            ['holidays-can-add-pressure', 'Holidays can add pressure'],
+            ['faqs', 'Frequently Asked Questions'],
+        ],
+        'faqs'      => [
+            ['Is feeling down in winter normal?', 'Yes. Many people notice lower energy and mood when days are short. If it is mild and passes, it is usually not a concern. If it lasts more than two weeks or disrupts your life, get evaluated.'],
+            ['What is the difference between the winter blues and SAD?', 'Winter blues are mild and temporary. Seasonal affective disorder is a form of depression that returns in a seasonal pattern and affects daily functioning. A clinician can tell the two apart.'],
+            ['Can TMS help seasonal depression?', 'The FDA has cleared TMS for adults with major depressive disorder who have not improved with antidepressants. Whether it fits a seasonal pattern is a question for a clinician who knows your history.'],
+            ['When should I see someone right away?', 'Get help immediately if you have thoughts of harming yourself. Call or text 988, or call 911 in an emergency.'],
+        ],
+        'body'      => <<<'HTML'
+<p>December 21 is the shortest day of the year in the Northern Hemisphere. If you feel flatter, slower and more tired than you did in October, you are in good company. Many people notice their mood dip as daylight shrinks. The useful question is whether what you feel is a seasonal slump or something that needs treatment.</p>
+<h2 id="what-winter-low-mood-looks-like">What winter low mood looks like</h2>
+<p>Seasonal low mood is common and usually mild. You might sleep a little more, crave comfort food, skip plans and feel less energetic. It tends to lift on its own as the days lengthen, or when you get more daylight, exercise and time with people.</p>
+<p>The key feature is that you can still function. You get to work, look after your family and enjoy some things, even if you enjoy them less.</p>
+<h2 id="what-depression-looks-like">What depression looks like</h2>
+<p>Depression is more than a bad season. Clinicians usually look for a cluster of symptoms that last most of the day, nearly every day, for at least two weeks. They include:</p>
+<ul>
+    <li>A low or empty mood, or irritability</li>
+    <li>Losing interest in things you normally like</li>
+    <li>Changes in sleep or appetite</li>
+    <li>Trouble concentrating or making decisions</li>
+    <li>Feeling worthless or guilty</li>
+    <li>Feeling slowed down or restless</li>
+    <li>Thoughts of death or of harming yourself</li>
+</ul>
+<p>Having several of these together, and noticing that they get in the way of work, school or relationships, is the point where an evaluation makes sense.</p>
+<h2 id="where-seasonal-affective-disorder-fits">Where seasonal affective disorder fits</h2>
+<p>There is a middle category. Some people have depression that returns in a seasonal pattern, usually starting in fall or winter and easing in spring. Clinicians call this major depression with a seasonal pattern, often shortened to seasonal affective disorder (SAD).</p>
+<p>SAD is a form of depression, not just a stronger version of the winter blues. If your symptoms follow the same pattern year after year and they interfere with daily life, mention that history to a clinician. It helps them choose a plan.</p>
+<h2 id="a-quick-self-check">A quick self-check</h2>
+<p>You do not need a test to start. Ask yourself:</p>
+<ul>
+    <li>Have these feelings lasted more than two weeks?</li>
+    <li>Are they there most days, not just on gray ones?</li>
+    <li>Have I stopped doing things I normally do?</li>
+    <li>Do friends or family say they are worried?</li>
+    <li>Did similar symptoms show up last winter?</li>
+</ul>
+<p>If you answered yes to two or more, book an evaluation rather than waiting for spring. This is not a diagnosis. Only a licensed clinician can make one.</p>
+<h2 id="what-helps-and-who-can-help">What helps, and who can help</h2>
+<p>Clinicians use several approaches for depression, including talk therapy, medicine, and for seasonal patterns, light therapy. A doctor can tell you which fit your situation. Everyday habits help too: regular sleep, morning daylight, movement and staying in touch with people. They support treatment, but they do not replace care when symptoms are serious.</p>
+<p>If you have already tried antidepressants and still do not feel better, ask about other options. One is TMS, a non-invasive treatment the FDA has cleared for adults with major depressive disorder who have not improved enough with medication. Our page on <a href="/healthcare-services/depression-therapy/">depression treatment</a> explains how Novara approaches it, and our <a href="/healthcare-services/tms-therapy/">TMS overview</a> covers what sessions are like. Whether it suits you is a decision for you and a clinician.</p>
+<h2 id="how-to-prepare-for-an-evaluation">How to prepare for an evaluation</h2>
+<p>A few notes make the visit more useful. Before you go, jot down:</p>
+<ul>
+    <li>When the symptoms started and how they have changed</li>
+    <li>Your sleep, appetite and energy over the past month</li>
+    <li>Medicines and supplements you take</li>
+    <li>What you have tried before and what happened</li>
+    <li>Whether similar episodes have happened in other winters</li>
+</ul>
+<p>Bring a family member or friend if that helps. Being honest about the hard parts, including any dark thoughts, lets the clinician help you properly.</p>
+<h2 id="small-changes-that-can-support-your-mood">Small changes that can support your mood</h2>
+<p>Habits do not replace treatment, but they can make a hard season easier to get through. The ones with the best support are simple.</p>
+<p>Get outside in the morning. Even on a cloudy day, outdoor light is brighter than most indoor lighting, and it helps keep your body clock steady. Move your body most days, whether that is a walk, a class or housework done briskly. Keep a regular sleep and wake time, including weekends, because oversleeping can make low mood feel heavier. Eat regular meals, and go easy on alcohol, which often worsens mood and sleep.</p>
+<p>Staying in touch matters just as much. Winter pulls many of us indoors, and low mood makes it easy to cancel plans. Pick one small, standing commitment, such as a weekly call or coffee. It is easier to keep going when someone expects you.</p>
+<h2 id="holidays-can-add-pressure">Holidays can add pressure</h2>
+<p>December brings extra demands: travel, money worries, family tension, grief for people who are no longer here. For some, it is the hardest month of the year. If you are finding it heavy, give yourself permission to do less. Say no to what you can. Tell one trusted person how you are really doing. If you are caring for others, check in on your own needs as well.</p>
+<p>None of this means something is wrong with you. It does mean that if your low mood is lasting, there is no need to push through alone. A conversation with a clinician is a normal, sensible step.</p>
+<h2 id="if-you-are-in-crisis">If you are in crisis</h2>
+<div class="my-6 rounded-[1.5rem] bg-sand-50 p-6 ring-1 ring-brand-900/10">
+    <p class="text-sm leading-relaxed text-slate-700">If you are thinking about harming yourself, or you are in crisis, call or text <strong>988</strong> (the Suicide &amp; Crisis Lifeline) at any time. Veterans and service members can call 988 and press 1. In an emergency, call 911.</p>
+</div>
+<h2 id="get-in-touch">Get in touch</h2>
+<div class="my-8 rounded-[1.75rem] bg-brand-950 p-7 text-white sm:p-8">
+    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-300">Novara Healthcare</p>
+    <p class="mt-2 font-display text-2xl font-normal leading-snug">Questions about TMS? Start with a conversation.</p>
+    <p class="mt-2 text-sm text-brand-100/80">A patient coordinator can explain the first steps and review your insurance benefits. Coverage depends on your plan.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+        <a href="/contact/" class="inline-flex items-center justify-center rounded-full bg-teal-300 px-6 py-3 text-sm font-bold text-brand-950 transition hover:bg-white">Contact Novara Healthcare</a>
+    </div>
+</div>
+HTML,
+    ],
 /* data-post-slug="tms-therapy-sugar-land-houston-what-a-course-involves" */
     'tms-therapy-sugar-land-houston-what-a-course-involves' => [
         'title'     => 'TMS Therapy in Sugar Land and Houston: What a Course Involves',
