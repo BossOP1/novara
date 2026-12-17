@@ -30,11 +30,11 @@ if (!function_exists('novara_seo_meta')) {
 
 if (!function_exists('novara_google_tag')) {
     /**
-     * Outputs the Google tag (GTM-WVCFP6GM) right after consent.js at the top of <head>.
+     * Outputs the Google tag (GTM-MNCLPG2V) right after consent.js at the top of <head>.
      */
     function novara_google_tag(): void {
         echo <<<'HTML'
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WVCFP6GM"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MNCLPG2V"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
