@@ -641,7 +641,7 @@ include __DIR__ . '/partials/aeo-summary.php';
 
 <!-- Flyer lightbox -->
 <dialog id="flyer-dialog" class="m-auto max-h-[92vh] w-auto max-w-[92vw] bg-transparent p-0 backdrop:bg-brand-950/85" aria-label="Event flyer">
-    <img id="flyer-img" src="" alt="" class="max-h-[88vh] w-auto rounded-2xl">
+    <img id="flyer-img" src="" alt="Event flyer" class="max-h-[88vh] w-auto rounded-2xl">
     <button type="button" id="flyer-close" class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand-950/70 text-white ring-1 ring-white/25 hover:bg-brand-950" aria-label="Close flyer">✕</button>
 </dialog>
 <?php endif; ?>

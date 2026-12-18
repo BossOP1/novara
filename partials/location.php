@@ -579,7 +579,7 @@ if (!empty($loc['aeo'])) {
 <!-- Photo lightbox -->
 <dialog id="photo-dialog" class="m-auto max-h-[94vh] w-[min(94vw,72rem)] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-brand-950/90" aria-label="Clinic photos">
     <figure class="relative">
-        <img id="photo-img" src="" alt="" class="mx-auto max-h-[82vh] w-auto rounded-2xl object-contain">
+        <img id="photo-img" src="" alt="Location photo" class="mx-auto max-h-[82vh] w-auto rounded-2xl object-contain">
         <figcaption class="mt-4 flex items-center justify-between gap-4 text-white">
             <span id="photo-cap" class="font-display text-xl"></span>
             <span id="photo-count" class="text-sm text-white/60"></span>
