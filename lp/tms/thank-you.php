@@ -72,28 +72,6 @@ lp_head($lp, 'Thank you | Novara Healthcare Maryland', 'Thanks for contacting No
             <a href="https://novarahc.com/healthcare-services/tms-therapy/" class="inline-flex items-center justify-center rounded-full bg-brand-950 px-7 py-4 font-extrabold text-white shadow-lg transition hover:bg-brand-800">Explore FDA-Cleared TMS Therapy &rarr;</a>
             <a href="/tms-quiz/" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-4 font-bold text-brand-900 ring-1 ring-brand-900/15 transition hover:bg-brand-50">Take the 2-Min Quiz</a>
         </div>
-
-        <!-- Quick question / callback time preference form -->
-        <section id="consult" class="hero-in mx-auto mt-14 max-w-xl rounded-[2rem] bg-white p-7 text-left shadow-xl ring-1 ring-brand-900/10 [animation-delay:.36s] sm:p-9" aria-labelledby="ty-form-title">
-            <h2 id="ty-form-title" class="font-display text-2xl font-extrabold text-brand-950">Want to add a note or preferred callback window?</h2>
-            <p class="mt-2 text-sm text-slate-600">Optional: share questions about insurance, scheduling, or preferred hours so our Maryland coordinator is ready when we call.</p>
-            <form name="lp-callback-note" method="POST" action="/lp/tms/thank-you/" class="mt-5 grid gap-3">
-                <input type="hidden" name="form-name" value="lp-callback-note">
-                <div>
-                    <label for="ty-time" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Preferred Callback Window</label>
-                    <select id="ty-time" name="preferred_time" class="mt-1 w-full rounded-xl border-slate-200 text-sm font-medium text-brand-950">
-                        <option value="Morning (9 AM - 12 PM)">Morning (9:00 AM – 12:00 PM)</option>
-                        <option value="Afternoon (12 PM - 5 PM)">Afternoon (12:00 PM – 5:00 PM)</option>
-                        <option value="First Available">Any clinic hours (Mon–Fri, 9–5)</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="ty-msg" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Additional Questions or Insurance Carrier</label>
-                    <textarea id="ty-msg" name="notes" rows="3" placeholder="e.g., Aetna coverage question or Gambrills location inquiry..." class="mt-1 w-full rounded-xl border-slate-200 text-sm text-brand-950"></textarea>
-                </div>
-                <button type="submit" class="mt-2 w-full rounded-xl bg-teal-400 px-6 py-3.5 text-sm font-extrabold text-brand-950 transition hover:bg-teal-300">Send Note to Maryland Care Team</button>
-            </form>
-        </section>
     </div>
 </main>
 
