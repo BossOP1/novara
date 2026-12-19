@@ -133,10 +133,6 @@ lp_head($lp, $title, $desc,
                         <label for="lp-email" class="block text-sm font-bold text-brand-950">Email <span class="text-rose-600" aria-hidden="true">*</span></label>
                         <input id="lp-email" name="email" type="email" autocomplete="email" required placeholder="your@email.com" class="mt-1.5 block w-full rounded-xl border-slate-300 px-4 py-3 text-base text-brand-950 placeholder:text-slate-400 focus:border-brand-500 focus:ring-brand-500">
                     </div>
-                    <label class="flex items-start gap-3 text-xs leading-relaxed text-slate-500">
-                        <input type="checkbox" name="sms_consent" value="Yes" class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-brand-700 focus:ring-brand-500">
-                        <span>I agree to receive promotional calls and text messages from Novara Health. Consent is optional and not required to receive services. Message and data rates may apply. Reply STOP to opt out.</span>
-                    </label>
                     <!-- Where the lead came from (filled in from the page address) -->
                     <input type="hidden" name="landing_page" value="TMS landing page – Gambrills, MD">
                     <?php foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'] as $k): ?><input type="hidden" name="<?= $k ?>" data-url-param="<?= $k ?>">
