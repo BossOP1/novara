@@ -102,7 +102,7 @@ lp_head($lp, 'Thank you | Novara Healthcare Maryland', 'Thanks for contacting No
 <script>
 // Conversion event for Google Ads / GTM (fires once per page load)
 <?php if ($sent): ?>
-(window.dataLayer = window.dataLayer || []).push({ event: 'lp_lead', lead_source: 'tms-lp-sugar-land' });
+(window.dataLayer = window.dataLayer || []).push({ event: 'lp_lead', lead_source: 'tms-lp-gambrills' });
 <?php endif; ?>
 </script>
 <script src="https://mykohi.com/site-capture.js" data-token="cmxiziaw60002j4buwssfzvfg" data-forms="direct" data-cc="1" async></script><!-- bp-site-capture -->
