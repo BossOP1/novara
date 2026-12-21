@@ -34,6 +34,7 @@ if (!function_exists('novara_google_tag')) {
      */
     function novara_google_tag(): void {
         echo <<<'HTML'
+    <meta name="google-site-verification" content="2DqTJbzbOrBtG8GymnSJncu8KWzeS6982Wec0lqJllM" />
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MNCLPG2V"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
