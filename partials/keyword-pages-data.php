@@ -148,11 +148,14 @@ $kwPages = [
             ['When Antidepressants Aren’t Enough (TRD)', 'Millions of adults cycle through SSRIs and SNRIs experiencing partial relief or fatiguing side effects. Stimulating hypoactive left dorsolateral prefrontal cortex (DLPFC) pathways directly helps restore healthier mood circuitry without medication entering the bloodstream.'],
             ['Two Evidence-Backed Options Under One Roof', 'Start with insurance-eligible FDA-cleared Apollo rTMS, or explore quantitative EEG-guided MeRT when depression overlaps with severe insomnia, trauma/PTSD, anxiety, or post-concussive symptoms.'],
             ['Same-Week Consultation & Insurance Check', 'Reach out to either TX (`(281) 249-9445`) or MD (`(301) 381-0293`)—our team verifies medical-necessity benefits and handles prior authorization paperwork for you.'],
+            ['When to Get Help for Depression', 'See a doctor if low mood or loss of interest lasts two weeks or more, or if it affects your sleep, work or relationships. Many people start with therapy, medication or both. TMS is usually considered when those have not helped enough. If you have thoughts of suicide, call or text 988 now.'],
         ],
         'faqs'     => [
             ['How many antidepressants must I try before insurance covers TMS?', 'Many commercial insurers look for 1 to 4 prior medication trials plus talk therapy; our coordinator checks your exact policy requirements free of charge.'],
             ['Can I keep taking my current medication during TMS?', 'Yes. Patients remain under their prescribing physician’s care and never stop medication without medical supervision.'],
             ['How quickly do depression patients start feeling better?', 'Many patients notice gradual shifts in morning energy, sleep quality, and motivation between weeks 2 and 4 of weekday sessions.'],
+            ['Who should not have TMS?', 'TMS may not be safe if you have metal or an electronic device in or near your head, such as a cochlear implant or aneurysm clips. Tell the team about any implant, past seizures and all the medicines you take.'],
+            ['What are the side effects of TMS?', 'The most common are scalp discomfort and mild headache, which usually pass. A seizure is the most serious risk and is very rare. Tell your care team the same day if your mood gets worse.'],
         ],
     ],
     'ptsd-treatment-near-me' => [
@@ -445,11 +448,15 @@ $kwPages = [
             ['Dedicated TRICARE & Military Family Verification', 'Medical Director Gabriel N. Agbanyim, MD welcomes TRICARE patients at our Sugar Land, TX and Gambrills, MD locations. Visit our dedicated TRICARE insurance guide to check your TRICARE eligibility separately from VA Community Care (VA CCN).'],
             ['What About MeRT & Off-Label Conditions?', 'Because personalized MeRT for autism, PTSD, anxiety, TBI, ADHD, or insomnia is currently an off-label protocol, insurance plans typically do not reimburse MeRT directly. Many families utilize HSA/FSA funds or 0%-promotional monthly payment options through CareCredit.'],
             ['Zero Surprise Billing', 'You receive a clear breakdown of expected copays, deductibles, or self-pay rates before ever sitting in a treatment chair.'],
+            ['What to Ask Your Insurance Plan', 'Call the member number on your card and ask four things. Is TMS covered for my diagnosis? How many antidepressants must I have tried? Do I need prior authorization? What are my deductible and my copay for each session? Write down the date, the name of the person and a reference number.'],
         ],
         'faqs'     => [
             ['How long does TMS insurance verification take?', 'Initial benefit checks typically take 1 to 3 business days once we collect your policy information during your free consultation.'],
             ['Can I apply for CareCredit directly online?', 'Yes—visit CareCredit for Texas (`carecredit.com/go/527JCK`) or Maryland (`carecredit.com/go/586HNV`) with soft-pull prequalification options.'],
             ['Does Medicare cover TMS therapy?', 'Yes, Original Medicare covers FDA-cleared repetitive TMS for severe major depressive disorder that meets clinical guidelines.'],
+            ['What records do I need for TMS approval?', 'Plans often ask for your diagnosis, a list of the medicines you have tried with doses and dates, and notes on any therapy. Bring what you have to your consultation. Missing papers should not stop you from booking.'],
+            ['What can I do if my plan says no to TMS?', 'Ask the plan for the reason in writing and the deadline to appeal. Your clinician may be able to send more records or speak with the plan. Our team can also explain self-pay and financing options.'],
+            ['Is MeRT covered by insurance?', 'Usually not. MeRT is used off-label and is not FDA-cleared, so most plans do not pay for it. Ask for the full price in writing before you start.'],
         ],
     ],
     'tms-clinic-houston-texas' => [
@@ -487,6 +494,10 @@ $kwPages = [
             ['Do I have to live inside Sugar Land to visit Novara Healthcare?', 'No—most patients commute cleanly from Missouri City, Katy, Richmond, Stafford, Pearland, Alief, Bellaire, Cypress, The Woodlands, and greater Houston.'],
             ['How does Bellaire or SW Houston reach your Sugar Land clinic?', 'Head southwest on I-69 / US-59 to Highway 6 South (typically 14–22 minutes against rush-hour flow).'],
             ['Do you accept BCBS of Texas, Aetna, and Cigna?', 'Yes, all three plus Medicare and TRICARE / TriWest / VACCN for eligible FDA-cleared TMS therapy.'],
+            ['What happens at the first visit?', 'You talk through your symptoms, the treatments you have tried and your goals. The clinical team also checks for metal or implants in or near your head and for any history of seizures before deciding if TMS is suitable.'],
+            ['How often would I need to drive to the clinic?', 'Sessions last about 20 to 40 minutes, typically five days a week for several weeks. Your clinician confirms the exact schedule, so ask about session times that fit your work and commute.'],
+            ['Can I drive home after a TMS session?', 'Most people can, because TMS does not need sedation. If you feel dizzy or unwell, wait and tell the staff before you leave.'],
+            ['What should I do in a crisis?', 'Call or text 988 at any time to reach the Suicide and Crisis Lifeline. Call 911 if anyone is in immediate danger. Do not wait for a TMS consultation.'],
         ],
     ],
     'mert-therapy-cost' => [

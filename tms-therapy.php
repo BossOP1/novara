@@ -104,6 +104,8 @@ $faqs = [
     ['Is TMS right for me?', 'That’s decided by our clinical team after an assessment. TMS isn’t suitable for everyone, for example people with certain implants or metal in or near the head. A free consultation is the first step to finding out.'],
     ['Is insurance accepted?', 'We accept the following plans. Texas (Sugar Land): Aetna, Blue Cross Blue Shield of Texas, Cigna, Medicare and TRICARE / TriWest / VACCN. Maryland (Gambrills): Humana, Aetna, Medicare, TRICARE / TriEast / VACCN and Humana Military. Coverage depends on your plan, your condition and the treatment, so our team will verify your benefits before you start. We also accept HSA, CareCredit, and credit and debit cards.'],
     ['What’s the difference between TMS and MeRT?', 'TMS is a proven, standardized protocol that stimulates the brain’s mood centers. MeRT is an evolution of TMS that personalizes location, frequency and intensity using your own qEEG brain map. MeRT is not FDA-cleared, and results vary. We’ll talk through which fits you at your consultation.'],
+    ['Can I keep taking my medication during TMS?', 'Many people do. Give the clinical team a full list of your medicines, because some can raise seizure risk. Do not stop or change a medicine without the person who prescribes it.'],
+    ['What should I do if I feel worse during TMS?', 'Tell your care team the same day about a severe or lasting headache, a change in hearing or a drop in mood. Call 911 for a seizure or any emergency. Call or text 988 at any time if you have thoughts of suicide.'],
 ];
 
 $reviews = [
