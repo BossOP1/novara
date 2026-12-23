@@ -48,7 +48,7 @@ lp_head($lp, 'Thank you | Novara Healthcare Maryland', 'Thanks for contacting No
             <svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
         </span>
         <h1 class="hero-in mt-8 text-balance font-display text-5xl leading-[1.05] text-brand-950 [animation-delay:.08s] sm:text-6xl">Thank you. <em class="text-brand-600">We’ve got it.</em></h1>
-        <p class="hero-in mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-600 [animation-delay:.16s]">A member of our Maryland team will call you back during clinic hours (<?= e($lp['hours']) ?>) to answer your questions and talk through next steps.</p>
+        <p class="hero-in mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-600 [animation-delay:.16s]">A member of our team will call you back during clinic hours to answer your questions and talk through next steps.</p>
         <?php else: ?>
         <h1 class="hero-in font-display text-5xl leading-[1.05] text-brand-950">Sorry, something went wrong.</h1>
         <p class="hero-in mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-600">We couldn’t send your enquiry. Please email us at <a href="mailto:<?= e($lp['email']) ?>" class="font-bold text-brand-700 underline"><?= e($lp['email']) ?></a> and we’ll be glad to help.</p>
@@ -81,6 +81,8 @@ lp_head($lp, 'Thank you | Novara Healthcare Maryland', 'Thanks for contacting No
 // Conversion event for Google Ads / GTM (fires once per page load)
 <?php if ($sent): ?>
 (window.dataLayer = window.dataLayer || []).push({ event: 'lp_lead', lead_source: 'tms-lp-gambrills' });
+// Google Ads conversion action "Google Ads - TMS Lead"
+gtag('event', 'conversion', { send_to: 'AW-18581161072/sEVMCNL519AdEPCImJxF' });
 <?php endif; ?>
 </script>
 <script src="https://mykohi.com/site-capture.js" data-token="cmxiziaw60002j4buwssfzvfg" data-forms="direct" data-cc="1" async></script><!-- bp-site-capture -->
