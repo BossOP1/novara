@@ -54,6 +54,8 @@ lp_head($lp, $title, $desc,
     '<link rel="preload" as="image" href="' . $img . 'apollo-system-800.jpg">'
     . "\n    <script type=\"application/ld+json\">" . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>'
     . "\n    <style>
+        /* LeadConnector form: sit above the loading note once shown */
+        #inline-VTaPJ2RsmQibnG0BVy7i { z-index: 1; background: #fff !important; }
         .hl { background: linear-gradient(transparent 62%, #a2eadd 62%, #a2eadd 92%, transparent 92%); }
     </style>
     <script>document.documentElement.classList.add('js')</script>",
@@ -106,39 +108,39 @@ lp_head($lp, $title, $desc,
             </div>
         </div>
 
-        <!-- Enquiry form (posts to Formester) -->
+        <!-- Enquiry form (LeadConnector embed) -->
         <div id="consult" class="hero-in scroll-mt-32 [animation-delay:.1s] lg:sticky lg:top-32">
             <div class="overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-brand-900/10">
                 <div class="bg-brand-700 px-6 py-4 text-white sm:px-7">
                     <p class="text-lg font-extrabold">See if TMS is right for you</p>
                     <p class="text-sm text-white/75">Takes 30 seconds · Free · No obligation</p>
                 </div>
-                <!-- Formester form: submissions, notifications and the page shown after sending are set up in Formester. -->
-                <form accept-charset="UTF-8" action="https://app.formester.com/forms/uLdcZajqm/submissions" method="POST" class="grid gap-4 p-6 sm:p-7">
-                    <div class="grid gap-4 sm:grid-cols-2">
-                        <div>
-                            <label for="lp-first" class="block text-sm font-bold text-brand-950">First name</label>
-                            <input id="lp-first" name="first_name" type="text" autocomplete="given-name" placeholder="Enter your first name" class="mt-1.5 block w-full rounded-xl border-slate-300 px-4 py-3 text-base text-brand-950 placeholder:text-slate-400 focus:border-brand-500 focus:ring-brand-500">
-                        </div>
-                        <div>
-                            <label for="lp-last" class="block text-sm font-bold text-brand-950">Last name</label>
-                            <input id="lp-last" name="last_name" type="text" autocomplete="family-name" placeholder="Enter your last name" class="mt-1.5 block w-full rounded-xl border-slate-300 px-4 py-3 text-base text-brand-950 placeholder:text-slate-400 focus:border-brand-500 focus:ring-brand-500">
-                        </div>
-                    </div>
-                    <div>
-                        <label for="lp-phone" class="block text-sm font-bold text-brand-950">Phone <span class="text-rose-600" aria-hidden="true">*</span></label>
-                        <input id="lp-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(555) 000-0000" class="mt-1.5 block w-full rounded-xl border-slate-300 px-4 py-3 text-base text-brand-950 placeholder:text-slate-400 focus:border-brand-500 focus:ring-brand-500">
-                    </div>
-                    <div>
-                        <label for="lp-email" class="block text-sm font-bold text-brand-950">Email <span class="text-rose-600" aria-hidden="true">*</span></label>
-                        <input id="lp-email" name="email" type="email" autocomplete="email" required placeholder="your@email.com" class="mt-1.5 block w-full rounded-xl border-slate-300 px-4 py-3 text-base text-brand-950 placeholder:text-slate-400 focus:border-brand-500 focus:ring-brand-500">
-                    </div>
-                    <!-- Where the lead came from (filled in from the page address) -->
-                    <input type="hidden" name="landing_page" value="TMS landing page – Gambrills, MD">
-                    <?php foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'] as $k): ?><input type="hidden" name="<?= $k ?>" data-url-param="<?= $k ?>">
-                    <?php endforeach; ?>
-                    <button type="submit" class="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800 disabled:opacity-60">Get my free consultation <?= $arrow ?></button>
-                </form>
+                <!-- LeadConnector (GoHighLevel) form. Submissions, notifications and the thank-you step are managed in LeadConnector. -->
+                <div class="relative min-h-[560px] p-3 sm:p-4">
+                    <p class="absolute inset-x-0 top-24 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400" aria-hidden="true">
+                        <span class="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-teal-500"></span> Loading form…
+                    </p>
+                    <iframe
+                        src="https://api.leadconnectorhq.com/widget/form/VTaPJ2RsmQibnG0BVy7i"
+                        style="width:100%;height:100%;min-height:560px;border:none;border-radius:8px"
+                        id="inline-VTaPJ2RsmQibnG0BVy7i"
+                        data-layout="{'id':'INLINE'}"
+                        data-trigger-type="alwaysShow"
+                        data-trigger-value=""
+                        data-activation-type="alwaysActivated"
+                        data-activation-value=""
+                        data-deactivation-type="neverDeactivate"
+                        data-deactivation-value=""
+                        data-form-name="Novara TMS landing page"
+                        data-height="undefined"
+                        data-layout-iframe-id="inline-VTaPJ2RsmQibnG0BVy7i"
+                        data-form-id="VTaPJ2RsmQibnG0BVy7i"
+                        data-cookie-consent="true"
+                        data-cookie-consent-provider="auto"
+                        title="See if TMS is right for you: enquiry form">
+                    </iframe>
+                    <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+                </div>
                 <div class="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 px-6 py-4 text-sm sm:px-7">
                     <span class="flex items-center gap-1.5 text-slate-500">
                         <svg class="h-4 w-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
@@ -421,15 +423,6 @@ lp_head($lp, $title, $desc,
 <script>
 (function () {
     var dl = window.dataLayer = window.dataLayer || [];
-    // Enquiry form: copy ad tracking details (UTM tags, gclid) from the page address into the hidden fields
-    var qs = new URLSearchParams(location.search);
-    document.querySelectorAll('[data-url-param]').forEach(function (i) { i.value = qs.get(i.dataset.urlParam) || ''; });
-    document.querySelectorAll('#consult form').forEach(function (f) {
-        f.addEventListener('submit', function () {
-            var b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Sending…';
-            dl.push({ event: 'lp_form_submit', lead_source: 'tms-lp-gambrills' });
-        });
-    });
     // Video stories: swap the thumbnail for a YouTube (privacy-enhanced) player on click
     document.querySelectorAll('[data-yt]').forEach(function (b) {
         b.addEventListener('click', function () {
