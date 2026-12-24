@@ -62,8 +62,8 @@ $esc = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
                 </div>
 
                 <dl class="mt-9 divide-y divide-white/10 border-y border-white/10 text-sm">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-3.5"><dt class="text-white/55">Sugar Land, TX</dt><dd class="font-semibold">5501 Cabrera Dr Suite 503 · <a href="tel:+12812499445" class="text-teal-300 hover:underline">(281) 249-9445</a></dd></div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-3.5"><dt class="text-white/55">Gambrills, MD</dt><dd class="font-semibold">2401 Brandermill Blvd Suite 330 · <a href="tel:+13013810293" class="text-teal-300 hover:underline">(301) 381-0293</a></dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-3.5"><dt class="text-white/55">Sugar Land, TX</dt><dd class="font-semibold">5501 Cabrera Dr Suite 503 · <a href="tel:+17138184809" class="text-teal-300 hover:underline">(713) 818-4809</a></dd></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 py-3.5"><dt class="text-white/55">Gambrills, MD</dt><dd class="font-semibold">2401 Brandermill Blvd Suite 330 · <a href="tel:+13014791341" class="text-teal-300 hover:underline">(301) 479-1341</a></dd></div>
                     <div class="flex flex-wrap items-baseline justify-between gap-2 py-3.5"><dt class="text-white/55">Hours</dt><dd class="font-semibold">Mon–Fri, 9:00am–5:00pm (TX from 7am)</dd></div>
                 </dl>
                 <p class="mt-5 text-xs text-white/50">In crisis? Call or text <a href="tel:988" class="font-bold text-white/80 underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline, 24/7). MeRT &amp; TMS are not emergency treatments.</p>

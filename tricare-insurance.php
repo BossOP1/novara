@@ -110,10 +110,10 @@ $tricarePlans = [
 $faqs = [
     ['Does TRICARE cover TMS therapy for depression at Novara Healthcare?', 'TRICARE benefit guidelines cover FDA-cleared repetitive Transcranial Magnetic Stimulation (rTMS) for qualifying adults diagnosed with Major Depressive Disorder (MDD) who meet medical-necessity and prior-treatment criteria. Because payer network status and plan rules vary by location and policy, our coordinator runs a complimentary benefits verification before you schedule treatment.'],
     ['Does TRICARE cover MeRT therapy or standalone PTSD care?', 'Individualized Magnetic eResonance Therapy (MeRT) is an off-label protocol and is not typically covered as a standalone TRICARE medical benefit—and TRICARE generally does not reimburse TMS for standalone PTSD outside qualifying depression criteria. However, when PTSD overlaps with diagnosed Major Depressive Disorder, our clinician evaluates whether FDA-cleared depression TMS benefits apply alongside any self-pay MeRT options.'],
-    ['Which clinic can TRICARE families visit in Texas and Maryland?', 'In Texas, Medical Director Gabriel N. Agbanyim, MD oversees TRICARE patient evaluations at our Sugar Land / Houston clinic (5501 Cabrera Dr Suite 503, Sugar Land, TX 77479; (281) 249-9445; Mon–Fri 7am–6pm). In Maryland, our Gambrills / DC Metro clinic (2401 Brandermill Blvd Suite 330, Gambrills, MD 21054; (301) 381-0293; Mon–Fri 9am–5pm) also verifies TRICARE East / Humana Military and local service options.'],
+    ['Which clinic can TRICARE families visit in Texas and Maryland?', 'In Texas, Medical Director Gabriel N. Agbanyim, MD oversees TRICARE patient evaluations at our Sugar Land / Houston clinic (5501 Cabrera Dr Suite 503, Sugar Land, TX 77479; (713) 818-4809; Mon–Fri 7am–6pm). In Maryland, our Gambrills / DC Metro clinic (2401 Brandermill Blvd Suite 330, Gambrills, MD 21054; (301) 479-1341; Mon–Fri 9am–5pm) also verifies TRICARE East / Humana Military and local service options.'],
     ['How is TRICARE different from VA Community Care (VA CCN)?', 'TRICARE is the military health benefit for active-duty families, retirees, Guard/Reserve members, and dependents (administered via TriWest in TX and Humana Military in MD), whereas VA Community Care Network (VA CCN) is a separate VA referral pathway for veterans enrolled in VA healthcare who obtain a community-care consult from their VA provider. Call our team so we can verify whichever program applies to you cleanly.'],
     ['Do active-duty members or TRICARE Prime patients need a referral?', 'Depending on your TRICARE plan option (such as TRICARE Prime versus TRICARE Select), a Primary Care Manager (PCM) referral or regional contractor prior authorization may be required. Our coordinator explains exact steps during your benefits verification.'],
-    ['What does it cost to check my TRICARE benefits at Novara Healthcare?', 'Checking your benefits is 100% free and carries zero obligation to begin treatment. Request a callback online below or call Sugar Land at (281) 249-9445 or Gambrills at (301) 381-0293.'],
+    ['What does it cost to check my TRICARE benefits at Novara Healthcare?', 'Checking your benefits is 100% free and carries zero obligation to begin treatment. Request a callback online below or call Sugar Land at (713) 818-4809 or Gambrills at (301) 479-1341.'],
 ];
 
 $quotes = [
@@ -146,14 +146,14 @@ $schema = [
             'name'      => $site['name'],
             'url'       => $site['url'],
             'logo'      => $site['logo'],
-            'telephone' => '+12812499445',
+            'telephone' => '+17138184809',
             'paymentAccepted' => 'TRICARE (Benefits Verified), HSA, CareCredit, Credit Card, Debit Card',
             'address'   => ['@type' => 'PostalAddress', 'streetAddress' => '5501 Cabrera Dr Suite 503', 'addressLocality' => 'Sugar Land', 'addressRegion' => 'TX', 'postalCode' => '77479', 'addressCountry' => 'US'],
             'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '07:00', 'closes' => '18:00']],
             'department' => [[
                 '@type' => 'MedicalClinic',
                 'name'  => 'Novara Healthcare — Washington DC Metro',
-                'telephone' => '+13013810293',
+                'telephone' => '+13014791341',
                 'address' => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
         ],
@@ -360,8 +360,8 @@ $schema = novara_enrich_schema($schema, $page['keywords']);
                     Check Your Benefits
                     <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition group-hover:translate-x-0.5 group-hover:bg-brand-700"><?= $arrow ?></span>
                 </a>
-                <a href="tel:+12812499445" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">
-                    Call Sugar Land: (281) 249-9445
+                <a href="tel:+17138184809" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-extrabold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">
+                    Call Sugar Land: (713) 818-4809
                 </a>
             </div>
             <p class="hero-in mt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-200/90 [animation-delay:.35s]">Free TRICARE Benefits Verification · TX (TriWest) &amp; MD (Humana Military) · Zero Obligation</p>
@@ -392,8 +392,8 @@ $aeo = [
     'answer'   => 'TRICARE benefit guidelines generally cover FDA-cleared repetitive TMS (rTMS) for qualifying adults with Major Depressive Disorder (MDD)—including military members and veterans whose depression overlaps with PTSD—when medical-necessity criteria are met. Individualized qEEG-guided MeRT is an off-label protocol not typically covered by TRICARE. Because network participation and authorizations are being confirmed by plan and location, <strong class="font-semibold text-brand-950">our team checks your exact TRICARE benefits upfront at zero cost.</strong>',
     'facts'    => [
         ['Clinical Oversight', 'Gabriel N. Agbanyim, MD (Board-Certified Psychiatrist)'],
-        ['Sugar Land, TX (77479)', '(281) 249-9445 · TMS & MeRT · Early 7 AM visits'],
-        ['Gambrills, MD (21054)', '(301) 381-0293 · Minutes from Fort Meade · TMS & MeRT'],
+        ['Sugar Land, TX (77479)', '(713) 818-4809 · TMS & MeRT · Early 7 AM visits'],
+        ['Gambrills, MD (21054)', '(301) 479-1341 · Minutes from Fort Meade · TMS & MeRT'],
         ['Separate VA Track', 'VA Community Care (VA CCN) handled independently below'],
     ],
     'cta'      => ['Check Your Benefits', '#consult'],
@@ -485,7 +485,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <p class="mt-3 leading-relaxed text-slate-600">With <strong class="text-brand-950">Gabriel N. Agbanyim, MD</strong> welcoming TRICARE patients in Fort Bend County and Greater Houston, our Sugar Land clinic offers FDA-cleared Apollo TMS for depression &amp; OCD alongside sensory-friendly, off-label MeRT for PTSD, trauma sleep disruption, and TBI.</p>
                 <dl class="mt-6 space-y-2 border-y border-brand-900/10 py-4 text-sm">
                     <div class="flex justify-between gap-4"><dt class="text-slate-500">Address</dt><dd class="font-semibold text-brand-950">5501 Cabrera Dr Suite 503, Sugar Land, TX 77479</dd></div>
-                    <div class="flex justify-between gap-4"><dt class="text-slate-500">Direct Phone</dt><dd><a href="tel:+12812499445" class="font-bold text-brand-700 hover:underline">(281) 249-9445</a></dd></div>
+                    <div class="flex justify-between gap-4"><dt class="text-slate-500">Direct Phone</dt><dd><a href="tel:+17138184809" class="font-bold text-brand-700 hover:underline">(713) 818-4809</a></dd></div>
                     <div class="flex justify-between gap-4"><dt class="text-slate-500">Hours</dt><dd class="font-semibold">Mon–Fri, 7:00am–6:00pm (Early appts)</dd></div>
                     <div class="flex justify-between gap-4"><dt class="text-slate-500">Commercial &amp; Fed Plans</dt><dd class="text-right font-semibold">Aetna, BCBS TX, Cigna, Medicare, TRICARE benefits verified</dd></div>
                 </dl>
@@ -505,7 +505,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <p class="mt-3 leading-relaxed text-slate-600">Conveniently located 10 minutes south of Fort Meade off MD-3, our Maryland office serves military families, veterans, and civilian residents across Annapolis, Crofton, Odenton, Bowie, and Washington, DC with TMS therapy and qEEG-guided MeRT.</p>
                 <dl class="mt-6 space-y-2 border-y border-brand-900/10 py-4 text-sm">
                     <div class="flex justify-between gap-4"><dt class="text-slate-500">Address</dt><dd class="font-semibold text-brand-950">2401 Brandermill Blvd Suite 330, Gambrills, MD 21054</dd></div>
-                    <div class="flex justify-between gap-4"><dt class="text-slate-500">Direct Phone</dt><dd><a href="tel:+13013810293" class="font-bold text-brand-700 hover:underline">(301) 381-0293</a></dd></div>
+                    <div class="flex justify-between gap-4"><dt class="text-slate-500">Direct Phone</dt><dd><a href="tel:+13014791341" class="font-bold text-brand-700 hover:underline">(301) 479-1341</a></dd></div>
                     <div class="flex justify-between gap-4"><dt class="text-slate-500">Hours</dt><dd class="font-semibold">Mon–Fri, 9:00am–5:00pm</dd></div>
                     <div class="flex justify-between gap-4"><dt class="text-slate-500">Commercial &amp; Fed Plans</dt><dd class="text-right font-semibold">Humana, Aetna, Medicare, TRICARE East / Humana Military verified</dd></div>
                 </dl>
@@ -569,7 +569,7 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-4">
                 <div class="lg:sticky lg:top-32">
                     <h2 id="tricare-faq-title" class="reveal text-balance font-display text-4xl font-normal text-brand-950 sm:text-5xl">Questions, <em class="text-brand-600">answered.</em></h2>
-                    <p class="reveal mt-5 text-slate-600">Want us to verify your TRICARE policy today? Call Sugar Land at <a href="tel:+12812499445" class="font-bold text-brand-700 underline">(281) 249-9445</a> or Gambrills at <a href="tel:+13013810293" class="font-bold text-brand-700 underline">(301) 381-0293</a>.</p>
+                    <p class="reveal mt-5 text-slate-600">Want us to verify your TRICARE policy today? Call Sugar Land at <a href="tel:+17138184809" class="font-bold text-brand-700 underline">(713) 818-4809</a> or Gambrills at <a href="tel:+13014791341" class="font-bold text-brand-700 underline">(301) 479-1341</a>.</p>
                 </div>
             </div>
             <div class="border-b border-brand-900/10 lg:col-span-8">
@@ -632,8 +632,8 @@ include __DIR__ . '/partials/consult-form.php';
             <div class="lg:col-span-3">
                 <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Visit</h2>
                 <address class="mt-5 space-y-4 not-italic text-brand-950">
-                    <p>5501 Cabrera Dr Suite 503<br>Sugar Land, TX 77479<br><a href="tel:+12812499445" class="font-bold text-brand-700 hover:underline">(281) 249-9445</a></p>
-                    <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054<br><a href="tel:+13013810293" class="font-bold text-brand-700 hover:underline">(301) 381-0293</a></p>
+                    <p>5501 Cabrera Dr Suite 503<br>Sugar Land, TX 77479<br><a href="tel:+17138184809" class="font-bold text-brand-700 hover:underline">(713) 818-4809</a></p>
+                    <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054<br><a href="tel:+13014791341" class="font-bold text-brand-700 hover:underline">(301) 479-1341</a></p>
                 </address>
             </div>
         </div>
@@ -655,7 +655,7 @@ include __DIR__ . '/partials/consult-form.php';
 
 <!-- Mobile sticky CTA -->
 <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-brand-100 bg-white/95 p-3 backdrop-blur sm:hidden">
-    <a href="tel:+12812499445" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call TX Clinic</a>
+    <a href="tel:+17138184809" class="rounded-full border border-brand-200 py-3 text-center text-sm font-bold text-brand-800">Call TX Clinic</a>
     <a href="#consult" class="rounded-full bg-brand-700 py-3 text-center text-sm font-extrabold text-white">Check Your Benefits</a>
 </div>
 <div class="h-20 sm:hidden" aria-hidden="true"></div>

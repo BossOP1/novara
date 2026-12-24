@@ -229,7 +229,7 @@ $schema = [
             'department' => [[
                 '@type' => 'MedicalClinic',
                 'name'  => 'Novara Healthcare — Washington DC Metro',
-                'telephone' => '+13013810293',
+                'telephone' => '+13014791341',
                 'address' => [
                     '@type' => 'PostalAddress',
                     'streetAddress'   => '2401 Brandermill Suite 330',
@@ -678,8 +678,8 @@ $aeo = [
     'question' => 'What treatments does Novara Healthcare offer in Sugar Land, TX and Gambrills, MD?',
     'answer'   => 'Novara Healthcare provides non-invasive, drug-free brain stimulation using <strong class="font-semibold text-brand-950">Transcranial Magnetic Stimulation (TMS)</strong>—FDA-cleared for major depressive disorder and OCD—and <strong class="font-semibold text-brand-950">Magnetic eResonance Therapy (MeRT)</strong>, an EEG-guided, off-label protocol personalized via qEEG and EKG for autism, PTSD, anxiety, traumatic brain injury, ADHD, and sleep disorders.',
     'facts'    => [
-        ['Texas Clinic', '5501 Cabrera Dr Suite 503, Sugar Land, TX 77479 · (281) 249-9445'],
-        ['Maryland Clinic', '2401 Brandermill Suite 330, Gambrills, MD 21054 · (301) 381-0293'],
+        ['Texas Clinic', '5501 Cabrera Dr Suite 503, Sugar Land, TX 77479 · (713) 818-4809'],
+        ['Maryland Clinic', '2401 Brandermill Suite 330, Gambrills, MD 21054 · (301) 479-1341'],
         ['Insurance & Pay', 'Aetna, BCBS TX, Cigna, Humana, Medicare, TRICARE/VA, HSA & CareCredit'],
         ['First Step', 'Free 15-minute consultation · No sedation or downtime'],
     ],

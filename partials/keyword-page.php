@@ -123,7 +123,7 @@ $schema = [
             'department'=> [[
                 '@type'     => 'MedicalClinic',
                 'name'      => 'Novara Healthcare — Gambrills / Washington DC Metro',
-                'telephone' => '+13013810293',
+                'telephone' => '+13014791341',
                 'address'   => ['@type' => 'PostalAddress', 'streetAddress' => '2401 Brandermill Blvd Suite 330', 'addressLocality' => 'Gambrills', 'addressRegion' => 'MD', 'postalCode' => '21054', 'addressCountry' => 'US'],
             ]],
             'employee'  => ['@type' => 'Physician', 'name' => 'Gabriel N. Agbanyim, MD', 'jobTitle' => 'Medical Director'],
@@ -325,7 +325,7 @@ include __DIR__ . '/aeo-summary.php';
                 [
                     'Houston / Sugar Land, TX (77479)',
                     '5501 Cabrera Dr Suite 503, Sugar Land, TX 77479',
-                    '(281) 249-9445', '+12812499445', 'Mon–Fri, 7:00am–6:00pm',
+                    '(713) 818-4809', '+17138184809', 'Mon–Fri, 7:00am–6:00pm',
                     'Aetna, BCBS TX, Cigna, Medicare, TRICARE / TriWest / VACCN',
                     '/locations/houston-sugar-land-tx/',
                     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3470.7558637132643!2d-95.58730682446496!3d29.55260327517493!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8640e5be51dbad1f%3A0x813d7578a8551bac!2s5501%20Cabrera%20Dr%20Suite%20503%2C%20Sugar%20Land%2C%20TX%2077479%2C%20USA!5e0!3m2!1sen!2sus!4v1',
@@ -333,7 +333,7 @@ include __DIR__ . '/aeo-summary.php';
                 [
                     'Washington DC Metro / Gambrills, MD (21054)',
                     '2401 Brandermill Blvd Suite 330, Gambrills, MD 21054',
-                    '(301) 381-0293', '+13013810293', 'Mon–Fri, 9:00am–5:00pm',
+                    '(301) 479-1341', '+13014791341', 'Mon–Fri, 9:00am–5:00pm',
                     'Humana, Aetna, Medicare, TRICARE / TriEast / VACCN, Humana Military',
                     '/locations/washington-dc-metro/',
                     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3099.139685784053!2d-76.68409112458758!3d39.03493443857802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7ef9955077e4f%3A0x5cc97512c91327a3!2s2401%20Brandermill%20Blvd%20%23330%2C%20Gambrills%2C%20MD%2021054%2C%20USA!5e0!3m2!1sen!2sus!4v1',
