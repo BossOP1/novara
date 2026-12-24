@@ -27,7 +27,7 @@
                     Check Your Benefits &rarr;
                 </a>
             </div>
-            <p class="mt-4 text-center text-xs text-slate-500">Free 15-minute call · TX (281) 249-9445 · MD (301) 381-0293</p>
+            <p class="mt-4 text-center text-xs text-slate-500">Free 15-minute call · TX (713) 818-4809 · MD (301) 479-1341</p>
         </div>
     </div>
 </dialog>

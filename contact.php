@@ -111,7 +111,7 @@ $next = [
 
 $locations = [
     [
-        'id' => 'tx', 'region' => 'Houston area · Texas', 'city' => 'Sugar Land, TX',
+        'id' => 'tx', 'region' => 'Houston area · Texas', 'city' => 'Sugar Land, TX', 'phone' => '(713) 818-4809', 'phone_raw' => '+17138184809',
         'addr' => '5501 Cabrera Dr Suite 503<br>Sugar Land, TX 77479',
         'img' => '/assets/img/about/sugarland-consult-800.jpg', 'w' => 675, 'h' => 900,
         'alt' => 'Consultation room at Novara Healthcare in Sugar Land, TX',
@@ -120,7 +120,7 @@ $locations = [
         'page' => '/locations/houston-sugar-land-tx/',
     ],
     [
-        'id' => 'md', 'region' => 'Washington DC Metro · Maryland', 'city' => 'Gambrills, MD',
+        'id' => 'md', 'region' => 'Washington DC Metro · Maryland', 'city' => 'Gambrills, MD', 'phone' => '(301) 479-1341', 'phone_raw' => '+13014791341',
         'addr' => '2401 Brandermill Suite 330<br>Gambrills, MD 21054',
         'img' => '/assets/img/about/maryland-reception.jpg', 'w' => 765, 'h' => 1020,
         'alt' => 'Reception desk at Novara Healthcare in Gambrills, MD',
@@ -658,7 +658,7 @@ include __DIR__ . '/partials/aeo-summary.php';
                         <h3 id="loc-<?= e($loc['id']) ?>" class="mt-3 font-display text-3xl text-brand-950"><?= e($loc['city']) ?></h3>
                         <address class="mt-4 not-italic leading-relaxed text-slate-600"><?= $loc['addr'] ?></address>
                         <dl class="mt-5 space-y-2 text-sm">
-                            <div class="flex gap-3"><dt class="w-14 shrink-0 text-slate-400">Phone</dt><dd><a href="tel:<?= e($site['phone_raw']) ?>" class="font-semibold text-brand-800 hover:text-teal-600"><?= e($site['phone']) ?></a></dd></div>
+                            <div class="flex gap-3"><dt class="w-14 shrink-0 text-slate-400">Phone</dt><dd><a href="tel:<?= e($loc['phone_raw']) ?>" class="font-semibold text-brand-800 hover:text-teal-600"><?= e($loc['phone']) ?></a></dd></div>
                             <div class="flex gap-3"><dt class="w-14 shrink-0 text-slate-400">Hours</dt><dd class="font-semibold text-brand-950">Mon–Fri, 9:00am–5:00pm</dd></div>
                         </dl>
                         <div class="mt-6 flex flex-wrap gap-2">

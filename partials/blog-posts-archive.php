@@ -226,7 +226,7 @@ HTML,
 <p>Occasionally, a regional TRICARE administrator (TriWest in Texas or Humana Military in Maryland) sends back a request for clinical clarification—most often asking for exact dates of earlier prescriptions tried while stationed at another base or through an off-base primary care physician. Rather than leaving you stuck hunting down old archives alone, Novara Healthcare’s coordination staff tells you exactly which chart summary or pharmacy printout fulfills the reviewer’s checklist so prior authorization stays moving.</p>
 
 <h2 id="check-your-benefits">Step-by-Step Complimentary Verification</h2>
-<p>Ready to find out exactly what your policy covers? Complete our brief <a href="/tricare-insurance/#consult">TRICARE benefits request form</a> or call <strong>(281) 249-9445</strong> (Sugar Land, TX) or <strong>(301) 381-0293</strong> (Gambrills, MD). To help our verification coordinator check your benefits smoothly within 1 to 3 business days, keep four quick items handy:</p>
+<p>Ready to find out exactly what your policy covers? Complete our brief <a href="/tricare-insurance/#consult">TRICARE benefits request form</a> or call <strong>(713) 818-4809</strong> (Sugar Land, TX) or <strong>(301) 479-1341</strong> (Gambrills, MD). To help our verification coordinator check your benefits smoothly within 1 to 3 business days, keep four quick items handy:</p>
 <ul>
     <li><strong>Military sponsor status &amp; TRICARE card details:</strong> Prime, Select, Reserve Select, Young Adult, or TRICARE For Life identification.</li>
     <li><strong>Primary clinical symptoms:</strong> Noting whether you carry a diagnosed depressive disorder alongside PTSD, anxiety, or sleep difficulty.</li>

@@ -147,7 +147,7 @@ $kwPages = [
         'sections' => [
             ['When Antidepressants Aren’t Enough (TRD)', 'Millions of adults cycle through SSRIs and SNRIs experiencing partial relief or fatiguing side effects. Stimulating hypoactive left dorsolateral prefrontal cortex (DLPFC) pathways directly helps restore healthier mood circuitry without medication entering the bloodstream.'],
             ['Two Evidence-Backed Options Under One Roof', 'Start with insurance-eligible FDA-cleared Apollo rTMS, or explore quantitative EEG-guided MeRT when depression overlaps with severe insomnia, trauma/PTSD, anxiety, or post-concussive symptoms.'],
-            ['Same-Week Consultation & Insurance Check', 'Reach out to either TX (`(281) 249-9445`) or MD (`(301) 381-0293`)—our team verifies medical-necessity benefits and handles prior authorization paperwork for you.'],
+            ['Same-Week Consultation & Insurance Check', 'Reach out to either TX (`(713) 818-4809`) or MD (`(301) 479-1341`)—our team verifies medical-necessity benefits and handles prior authorization paperwork for you.'],
             ['When to Get Help for Depression', 'See a doctor if low mood or loss of interest lasts two weeks or more, or if it affects your sleep, work or relationships. Many people start with therapy, medication or both. TMS is usually considered when those have not helped enough. If you have thoughts of suicide, call or text 988 now.'],
         ],
         'faqs'     => [
@@ -224,7 +224,7 @@ $kwPages = [
         'sections' => [
             ['How qEEG Mapping Guides Local Anxiety Treatment', 'A 10-minute resting EEG detects excessive high-beta stress oscillations or frontal asymmetry before our clinicians tailor calm weekday neuromodulation visits.'],
             ['FDA Clearance & Honest Off-Label Disclosure', 'Standard rTMS is FDA-cleared for major depression and OCD; individualized MeRT protocols targeting generalized anxiety or panic symptoms are off-label clinical care.'],
-            ['Schedule Easily in TX or MD', 'Call Sugar Land ((281) 249-9445) or Gambrills ((301) 381-0293) for a free consultation to review anxiety symptoms and prior treatments.'],
+            ['Schedule Easily in TX or MD', 'Call Sugar Land ((713) 818-4809) or Gambrills ((301) 479-1341) for a free consultation to review anxiety symptoms and prior treatments.'],
         ],
         'faqs'     => [
             ['Can TMS or MeRT help if anxiety occurs alongside depression?', 'Yes. When major depression and anxiety co-occur, many patients qualify for insurance-covered depression TMS or explore personalized MeRT protocols.'],
@@ -475,7 +475,7 @@ $kwPages = [
             'label'    => 'Quick Answer · Houston Metro Care',
             'right'    => 'Free Surface Parking · 7 AM Weekday Opens',
             'question' => 'Where is Novara Healthcare’s TMS & MeRT clinic for Greater Houston?',
-            'answer'   => 'Our Houston-area brain treatment center is located in neighboring Sugar Land at 5501 Cabrera Dr Suite 503, Sugar Land, TX 77479 ((281) 249-9445), offering easy access via I-69/US-59, Highway 6, and TX-99 Grand Parkway for Bellaire, Katy, Missouri City, Richmond, Pearland, and Alief.',
+            'answer'   => 'Our Houston-area brain treatment center is located in neighboring Sugar Land at 5501 Cabrera Dr Suite 503, Sugar Land, TX 77479 ((713) 818-4809), offering easy access via I-69/US-59, Highway 6, and TX-99 Grand Parkway for Bellaire, Katy, Missouri City, Richmond, Pearland, and Alief.',
             'facts'    => [
                 ['Houston Hub', '5501 Cabrera Dr Suite 503, Sugar Land, TX 77479'],
                 ['Open Early', 'Mon–Fri 7:00 AM – 6:00 PM (great for commuters)'],
@@ -554,7 +554,7 @@ $kwPages = [
             'label'    => 'Quick Answer · Maryland & DC Metro Hub',
             'right'    => 'Free On-Site Parking · Suite 330',
             'question' => 'Where is Novara Healthcare’s TMS & MeRT clinic in Gambrills, MD?',
-            'answer'   => 'Our Maryland clinic is located at 2401 Brandermill Blvd Suite 330, Gambrills, MD 21054 ((301) 381-0293), open Monday–Friday 9:00 AM–5:00 PM near Waugh Chapel and MD-3—minutes from Crofton, Odenton, Fort Meade, Bowie, and Annapolis.',
+            'answer'   => 'Our Maryland clinic is located at 2401 Brandermill Blvd Suite 330, Gambrills, MD 21054 ((301) 479-1341), open Monday–Friday 9:00 AM–5:00 PM near Waugh Chapel and MD-3—minutes from Crofton, Odenton, Fort Meade, Bowie, and Annapolis.',
             'facts'    => [
                 ['MD Address', '2401 Brandermill Blvd Suite 330, Gambrills, MD 21054'],
                 ['Corridors', 'Direct access via MD-3, MD-32, I-97 & US-50'],
@@ -572,7 +572,7 @@ $kwPages = [
         'faqs'     => [
             ['What cities are closest to the Gambrills, MD clinic?', 'Crofton (21114), Odenton (21113), Millersville (21108), Severn (21144), Bowie (20715/20716), Crownsville (21032), Davidsonville (21035), Severna Park (21146), Annapolis (21401/21403), Glen Burnie, Columbia, Baltimore, and DC.'],
             ['Does Novara Gambrills accept TRICARE East and Humana Military?', 'Yes—our Maryland clinic participates with Humana, Aetna, Medicare, TRICARE / TriEast / VACCN, and Humana Military for eligible FDA-cleared TMS therapy.'],
-            ['Can I book a consultation before getting a referral from my therapist?', 'Yes. You can call (301) 381-0293 or request a free 15-minute phone consultation online with no referral required.'],
+            ['Can I book a consultation before getting a referral from my therapist?', 'Yes. You can call (301) 479-1341 or request a free 15-minute phone consultation online with no referral required.'],
         ],
     ],
     'mental-health-clinic-near-me' => [
