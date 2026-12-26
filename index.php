@@ -1234,11 +1234,11 @@ include __DIR__ . '/partials/aeo-summary.php';
                 <div class="mt-8 grid gap-6 sm:grid-cols-2">
                     <address class="not-italic">
                         <p class="text-sm font-bold text-teal-300">Houston / Sugar Land, TX</p>
-                        <p class="mt-1 text-white/75">5501 Cabrera Dr Suite 503<br>Sugar Land, TX 77479</p>
+                        <p class="mt-1 text-white/75">5501 Cabrera Dr Suite 503<br>Sugar Land, TX 77479<br><a href="tel:+17138184809" class="font-semibold text-teal-300 hover:underline">(713) 818-4809</a></p>
                     </address>
                     <address class="not-italic">
                         <p class="text-sm font-bold text-teal-300">Washington DC Metro</p>
-                        <p class="mt-1 text-white/75">2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
+                        <p class="mt-1 text-white/75">2401 Brandermill Suite 330<br>Gambrills, MD 21054<br><a href="tel:+13014791341" class="font-semibold text-teal-300 hover:underline">(301) 479-1341</a></p>
                     </address>
                 </div>
             </div>
@@ -1324,9 +1324,8 @@ include __DIR__ . '/partials/aeo-summary.php';
             <div class="lg:col-span-3">
                 <h2 class="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Visit</h2>
                 <address class="mt-5 space-y-4 not-italic text-brand-950">
-                    <p>5501 Cabrera Dr Suite 503<br>Sugar Land, TX 77479</p>
-                    <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054</p>
-                    <p><a href="tel:<?= e($site['phone_raw']) ?>" class="font-bold hover:text-teal-600"><?= e($site['phone']) ?></a></p>
+                    <p>5501 Cabrera Dr Suite 503<br>Sugar Land, TX 77479<br><a href="tel:+17138184809" class="font-bold text-brand-700 hover:underline">(713) 818-4809</a></p>
+                    <p>2401 Brandermill Suite 330<br>Gambrills, MD 21054<br><a href="tel:+13014791341" class="font-bold text-brand-700 hover:underline">(301) 479-1341</a></p>
                 </address>
                 <a href="https://www.carecredit.com/apply/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-brand-800 ring-1 ring-brand-900/15 transition hover:bg-brand-700 hover:text-white">Apply for CareCredit ↗</a>
             </div>

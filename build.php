@@ -297,12 +297,13 @@ $llmsTxt = <<<'LLMS'
 ## Clinical Leadership & Equipment
 - **Medical Director**: Gabriel N. Agbanyim, MD (Board-certified psychiatrist)
 - **System Used**: neurocare Apollo TMS & qEEG/EKG brain mapping
-- **Main Phone**: (713) 818-4809 · Mon–Fri, 9:00 AM – 5:00 PM
+- **Sugar Land, TX Phone**: (713) 818-4809 · Mon–Fri, 7:00 AM – 6:00 PM
+- **Gambrills, MD Phone**: (301) 479-1341 · Mon–Fri, 9:00 AM – 5:00 PM
 - **Consultations**: Free initial consultation and no-obligation benefits check
 
 ## Clinic Locations
-- **Houston / Sugar Land, TX**: 5501 Cabrera Dr Suite 503, Sugar Land, TX 77479 (`https://novarahc.com/locations/houston-sugar-land-tx/`)
-- **Washington, D.C. Metro / Gambrills, MD**: 2401 Brandermill Suite 330, Gambrills, MD 21054 (`https://novarahc.com/locations/washington-dc-metro/`)
+- **Houston / Sugar Land, TX**: 5501 Cabrera Dr Suite 503, Sugar Land, TX 77479 · `(713) 818-4809` (`https://novarahc.com/locations/houston-sugar-land-tx/`)
+- **Washington, D.C. Metro / Gambrills, MD**: 2401 Brandermill Suite 330, Gambrills, MD 21054 · `(301) 479-1341` (`https://novarahc.com/locations/washington-dc-metro/`)
 
 ## Core Treatments
 - **TMS Therapy (FDA-Cleared)**: `https://novarahc.com/healthcare-services/tms-therapy/` — FDA-cleared for adult Major Depressive Disorder (MDD) and Obsessive-Compulsive Disorder (OCD); often eligible for insurance coverage (TX: Aetna, BCBS TX, Cigna, Medicare, TRICARE/TriWest/VACCN; MD: Humana, Aetna, Medicare, TRICARE/TriEast/VACCN, Humana Military).
